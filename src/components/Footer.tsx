@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function Footer() {
     return (
-        <footer className="bg-[#0C0A09] pt-20 pb-10 border-t border-white/5">
+        <footer className="bg-[#0C0A09] pt-20 pb-10 border-t border-white/5 light:bg-[#1C1917] light:border-gray-200/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-16">
                     {/* Brand */}
@@ -22,7 +22,7 @@ export default function Footer() {
                                 Café Arcadia
                             </span>
                         </div>
-                        <p className="text-gray-500 text-sm leading-relaxed mb-6 font-light">
+                        <p className="text-gray-500 light:text-gray-600 text-sm leading-relaxed mb-6 font-light">
                             Where fantasy meets the finest roast. Experience the magic in
                             every cup, crafted for the brave and the bold.
                         </p>
@@ -55,7 +55,7 @@ export default function Footer() {
                         <h4 className="font-display font-bold text-white uppercase tracking-widest mb-8 text-xs">
                             Locations
                         </h4>
-                        <ul className="space-y-4 text-sm text-gray-500">
+                        <ul className="space-y-4 text-sm text-gray-500 light:text-gray-600">
                             <li className="hover:text-primary transition-colors cursor-pointer">
                                 King&apos;s Landing Square
                             </li>
@@ -73,7 +73,7 @@ export default function Footer() {
                         <h4 className="font-display font-bold text-white uppercase tracking-widest mb-8 text-xs">
                             Guild Hall
                         </h4>
-                        <ul className="space-y-4 text-sm text-gray-500">
+                        <ul className="space-y-4 text-sm text-gray-500 light:text-gray-600">
                             <li>
                                 <Link href="#" className="hover:text-primary transition-colors">
                                     About Us
@@ -102,24 +102,24 @@ export default function Footer() {
                         <h4 className="font-display font-bold text-white uppercase tracking-widest mb-8 text-xs">
                             Opening Hours
                         </h4>
-                        <ul className="space-y-4 text-sm text-gray-500">
-                            <li className="flex justify-between border-b border-white/5 pb-2">
+                        <ul className="space-y-4 text-sm text-gray-500 light:text-gray-600">
+                            <li className="flex justify-between border-b border-white/5 light:border-gray-200/20 pb-2">
                                 <span>Mon - Fri</span>
-                                <span className="text-gray-300">06:00 - 22:00</span>
+                                <span className="text-gray-300 light:text-gray-700">06:00 - 22:00</span>
                             </li>
-                            <li className="flex justify-between border-b border-white/5 pb-2">
+                            <li className="flex justify-between border-b border-white/5 light:border-gray-200/20 pb-2">
                                 <span>Sat - Sun</span>
-                                <span className="text-gray-300">08:00 - 00:00</span>
+                                <span className="text-gray-300 light:text-gray-700">08:00 - 00:00</span>
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center">
-                    <p className="text-gray-600 text-xs mb-4 md:mb-0">
+                <div className="border-t border-white/5 light:border-gray-200/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                    <p className="text-gray-600 light:text-gray-500 text-xs mb-4 md:mb-0">
                         © 2026 Café Arcadia. All rights reserved within the realm.
                     </p>
-                    <div className="flex items-center gap-2 text-xs text-gray-600">
+                    <div className="flex items-center gap-2 text-xs text-gray-600 light:text-gray-500">
                         <span>Forged with</span>
                         <svg
                             className="w-3 h-3 text-red-900"

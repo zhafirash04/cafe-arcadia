@@ -124,37 +124,29 @@ export default function HomePage() {
             className="object-cover scale-110"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-bg-dark" />
-          <div className="absolute inset-0 bg-black/30 mix-blend-multiply" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-bg-dark" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/20" />
         </motion.div>
 
         <motion.div style={{ opacity: heroOpacity }} className="relative z-10 text-center px-4 max-w-5xl mx-auto mt-20">
           <motion.div
-            initial={{ opacity: 0, scaleY: 0 }}
-            animate={{ opacity: 0.8, scaleY: 1 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="mb-8 flex justify-center origin-top"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="mb-8"
           >
-            <div className="w-px h-24 bg-gradient-to-b from-transparent via-primary to-transparent" />
+            <span className="text-primary/80 font-display text-sm tracking-[0.3em] uppercase">
+              Est. in the Age of Myth
+            </span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="font-display text-6xl md:text-8xl lg:text-9xl font-bold text-white mb-8 cinematic-shadow leading-none tracking-tight"
-          >
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="block text-2xl md:text-3xl font-serif italic text-primary/90 mb-4 tracking-widest font-light"
-            >
+          <h1 className="font-display text-6xl md:text-8xl lg:text-9xl font-bold text-white mb-8 cinematic-shadow leading-none tracking-tight">
+            <span className="block text-2xl md:text-3xl font-serif italic text-primary/90 mb-4 tracking-widest font-light">
               Est. in the Age of Myth
-            </motion.span>
+            </span>
             Brewed for <br />
             <span className="text-gradient-gold">Legends</span>
-          </motion.h1>
+          </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -304,7 +296,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════ OUR CRAFT ═══════════ */}
-      <section id="craft" className="py-24 bg-surface-dark relative overflow-hidden">
+      <section id="craft" className="py-32 bg-surface-dark relative overflow-hidden">
         <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -527,7 +519,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════ ORACLE ═══════════ */}
-      <section className="py-24 bg-surface-dark border-t border-gray-800 relative overflow-hidden">
+      <section className="py-32 bg-surface-dark border-t border-gray-800 relative overflow-hidden">
         {/* Background glow */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[140px] opacity-40" />
@@ -599,11 +591,11 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════ TESTIMONIALS ═══════════ */}
-      <section className="py-24 bg-bg-dark border-t border-gray-800">
+      <section className="py-32 bg-bg-dark border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollAnimation>
             <div className="text-center mb-16">
-              <h2 className="font-display text-3xl font-bold text-white mb-2">
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-2">
                 Voices from the Realm
               </h2>
               <p className="text-gray-500 font-serif italic">
@@ -663,7 +655,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════ NEWSLETTER ═══════════ */}
-      <section id="newsletter" className="py-24 bg-surface-dark relative overflow-hidden">
+      <section id="newsletter" className="py-32 bg-surface-dark relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute top-0 left-1/4 w-64 h-64 bg-primary/20 rounded-full blur-[100px] opacity-20" />
           <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-secondary/20 rounded-full blur-[100px] opacity-20" />

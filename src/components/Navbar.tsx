@@ -37,7 +37,7 @@ export default function Navbar() {
                 animate={{ y: 0 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className={`fixed w-full z-40 top-0 transition-all duration-300 ${scrolled
-                        ? "bg-[#0f0c0a]/95 dark:bg-[#0f0c0a]/95 light:bg-white/95 backdrop-blur-md shadow-lg"
+                        ? "bg-[#0f0c0a]/95 backdrop-blur-md shadow-lg"
                         : "bg-transparent"
                     }`}
             >
@@ -237,7 +237,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
                         transition={{ duration: 0.3 }}
-                        className="fixed inset-0 z-30 bg-bg-dark/98 backdrop-blur-xl pt-28 px-8"
+                        className="fixed inset-0 z-30 bg-bg-dark/98 light:bg-white/98 backdrop-blur-xl pt-28 px-8"
                     >
                         <div className="flex flex-col space-y-8">
                             {navLinks.map((link, i) => (

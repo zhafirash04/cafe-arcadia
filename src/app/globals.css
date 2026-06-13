@@ -100,7 +100,15 @@ body {
 }
 
 html.light ::-webkit-scrollbar-track {
-  background: #FDFBF7;
+  background: #F5F0EA;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #C6A87C;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #A88C62;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -133,6 +141,14 @@ html.light ::-webkit-scrollbar-track {
 
   .glow-primary {
     box-shadow: 0 0 15px rgba(198, 168, 124, 0.4);
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  .animate-shimmer {
+    animation: shimmer 1.5s ease-in-out infinite;
   }
 }
 
