@@ -677,7 +677,7 @@ export default function HomePage() {
               className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto bg-white/5 p-2 rounded-full border border-white/10 backdrop-blur-md"
             >
               <input
-                className="flex-1 px-6 py-3 bg-transparent border-none text-white focus:outline-none focus:ring-0 placeholder-gray-400 font-body"
+                className="flex-1 px-6 py-3 bg-transparent border-none text-white rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary placeholder-gray-400 font-body"
                 placeholder="Your raven address (email)"
                 type="email"
                 aria-label="Email address"
@@ -685,7 +685,7 @@ export default function HomePage() {
               />
               <button
                 type="submit"
-                className="px-8 py-3 bg-primary text-bg-dark font-display font-bold uppercase tracking-wider rounded-full hover:bg-white hover:text-accent-brown transition-all duration-300 glow-primary hover:shadow-[0_0_25px_rgba(255,255,255,0.6)]"
+                className="px-8 py-3 bg-primary text-bg-dark font-display font-bold uppercase tracking-wider rounded-full hover:bg-white hover:text-accent-brown focus-visible:ring-2 focus-visible:ring-white focus:outline-none transition-all duration-300 glow-primary hover:shadow-[0_0_25px_rgba(255,255,255,0.6)]"
               >
                 Join Guild
               </button>

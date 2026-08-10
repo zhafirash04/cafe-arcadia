@@ -54,7 +54,7 @@ export default function CartSidebar() {
                             </div>
                             <button
                                 onClick={closeCart}
-                                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors text-gray-400 hover:text-white" aria-label="Close cart"
+                                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors text-gray-400 hover:text-white focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" aria-label="Close cart"
                             >
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -118,7 +118,7 @@ export default function CartSidebar() {
                                                         </div>
                                                         <button
                                                             onClick={() => removeItem(item.id)}
-                                                            className="text-gray-600 hover:text-red-400 transition-colors flex-shrink-0" aria-label={`Remove ${item.name} from cart`}
+                                                            className="text-gray-600 hover:text-red-400 transition-colors flex-shrink-0 rounded-sm focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" aria-label={`Remove ${item.name} from cart`}
                                                         >
                                                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -131,7 +131,7 @@ export default function CartSidebar() {
                                                         <div className="flex items-center gap-2 bg-surface-dark rounded-full border border-primary/10">
                                                             <button
                                                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                                                className="w-7 h-7 flex items-center justify-center text-gray-400 hover:text-primary transition-colors text-sm" aria-label={`Decrease quantity of ${item.name}`}
+                                                                className="w-7 h-7 flex items-center justify-center text-gray-400 hover:text-primary transition-colors text-sm rounded-full focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" aria-label={`Decrease quantity of ${item.name}`}
                                                             >
                                                                 −
                                                             </button>
@@ -140,7 +140,7 @@ export default function CartSidebar() {
                                                             </span>
                                                             <button
                                                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                                                className="w-7 h-7 flex items-center justify-center text-gray-400 hover:text-primary transition-colors text-sm" aria-label={`Increase quantity of ${item.name}`}
+                                                                className="w-7 h-7 flex items-center justify-center text-gray-400 hover:text-primary transition-colors text-sm rounded-full focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" aria-label={`Increase quantity of ${item.name}`}
                                                             >
                                                                 +
                                                             </button>
