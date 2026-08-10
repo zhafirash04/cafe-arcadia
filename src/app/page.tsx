@@ -680,6 +680,8 @@ export default function HomePage() {
                 className="flex-1 px-6 py-3 bg-transparent border-none text-white focus:outline-none focus:ring-0 placeholder-gray-400 font-body"
                 placeholder="Your raven address (email)"
                 type="email"
+                aria-label="Email address"
+                required
               />
               <button
                 type="submit"
