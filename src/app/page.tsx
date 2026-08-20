@@ -2,57 +2,85 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
 import ScrollAnimation from "@/components/ScrollAnimation";
-import { FlaskConical, Leaf, Snowflake, Flame, Mountain, Castle, Scroll as ScrollIcon, Shield } from "lucide-react";
+import MedievalHero21st from "@/components/hero/MedievalHero21st";
+import RoyalReliquaryBento from "@/components/bento/RoyalReliquaryBento";
+import HeraldicMarquee from "@/components/marquee/HeraldicMarquee";
+import AlchemicalCraftTimeline from "@/components/timeline/AlchemicalCraftTimeline";
+import {
+  FlaskConical,
+  Leaf,
+  Snowflake,
+  Flame,
+  Compass,
+  Sparkles,
+  Shield,
+  Feather,
+} from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { useRef } from "react";
-import AlkemisBuilder from "@/components/alkemis/AlkemisBuilder";
 
 /* ── data ────────────────────────────────────────────── */
 const roasts = [
   {
+    id: "dragons-breath",
     name: "Dragon's Breath",
     tag: "Dark Roast",
     tagStyle: "bg-bg-dark text-primary border border-primary/30",
-    desc: "Smoky, intense, with notes of dark chocolate and ash. A brew for the bold.",
+    desc: "Smoky, intense, with notes of dark chocolate and ash. A brew forged for the bold who dare to wield dragon fire.",
+    tastingNotes: ["Dark Chocolate", "Smoky Ash", "Molasses", "Black Pepper"],
     price: "18 Gold Pieces",
-    intensity: 3,
+    priceNum: 18,
+    intensity: 4,
     img: "/images/dark-roast.png",
+    sigil: "🐉",
+    origin: "Northern Volcanic Peaks",
+    realmHref: "/cartography",
   },
   {
+    id: "golden-knight",
     name: "Golden Knight",
-    tag: "Signature",
+    tag: "Signature Blend",
     tagStyle: "bg-primary text-bg-dark",
-    desc: "A balanced medium roast with hints of honey and toasted almond. Smooth as silk armor.",
+    desc: "A balanced medium roast with hints of honey, vanilla, and toasted almond. Smooth as enchanted silk armor.",
+    tastingNotes: ["Wild Honey", "Toasted Almond", "Caramel", "Vanilla Silk"],
     price: "22 Gold Pieces",
+    priceNum: 22,
     intensity: 2,
     img: "/images/latte-art.png",
     featured: true,
+    sigil: "🛡",
+    origin: "The King's Valley",
+    realmHref: "/cartography",
   },
   {
-    name: "Mystic's Essence",
-    tag: "Concentrate",
+    id: "elfs-morning",
+    name: "Elf's Morning",
+    tag: "Light Roast",
     tagStyle: "bg-bg-dark text-primary border border-primary/30",
-    desc: "A concentrated cold brew elixir. Potent energy to power your spells till dawn.",
-    price: "15 Gold Pieces",
-    intensity: 4,
+    desc: "Bright, floral, and impossibly light. A delicate bloom of citrus blossom and chamomile whispers.",
+    tastingNotes: ["Citrus Blossom", "Chamomile", "White Tea", "Bergamot"],
+    price: "20 Gold Pieces",
+    priceNum: 20,
+    intensity: 1,
     img: "/images/espresso-shot.png",
+    sigil: "🌿",
+    origin: "Ancient Forest Canopy",
+    realmHref: "/cartography",
   },
 ];
 
 const menuCategories = [
   {
-    icon: <FlaskConical className="w-6 h-6" strokeWidth={1.5} />,
+    icon: <FlaskConical className="w-5 h-5" strokeWidth={1.5} />,
     title: "Potions of Awakening",
     items: [
-      { name: "Knight's Espresso", price: "5 GP", desc: "Double shot of pure, concentrated energy. Served black as the void." },
+      { name: "Knight's Espresso", price: "5 GP", desc: "Double shot of pure concentrated energy. Served black as the void." },
       { name: "Merchant's Mocha", price: "6 GP", desc: "Rich espresso blended with cocoa dust from the Southern Isles and steamed milk." },
-      { name: "Paladin's Pour-Over", price: "7 GP", desc: "Slow-dripped for clarity of mind. Notes of citrus and jasmine." },
+      { name: "Paladin's Pour-Over", price: "7 GP", desc: "Slow-dripped for clarity of mind. Notes of citrus and mountain jasmine." },
     ],
   },
   {
-    icon: <Leaf className="w-6 h-6" strokeWidth={1.5} />,
+    icon: <Leaf className="w-5 h-5" strokeWidth={1.5} />,
     title: "Elixirs of Vitality",
     items: [
       { name: "Elven Morning Mist", price: "6 GP", desc: "Earl Grey tea latte infused with lavender syrup and frothed milk." },
@@ -60,7 +88,7 @@ const menuCategories = [
     ],
   },
   {
-    icon: <Snowflake className="w-6 h-6" strokeWidth={1.5} />,
+    icon: <Snowflake className="w-5 h-5" strokeWidth={1.5} />,
     title: "Ancient Cold Brews",
     items: [
       { name: "Dwarven Stout Brew", price: "7 GP", desc: "Nitro cold brew. Thick, creamy, and dark as the mines under the mountain." },
@@ -69,377 +97,524 @@ const menuCategories = [
   },
 ];
 
-const testimonials = [
-  {
-    text: "\"The Dragon's Breath roast is unlike anything I've tasted in the capital. It truly revitalizes the spirit before a long quest.\"",
-    name: "Sir Galahad",
-    title: "Knight Captain",
-    stars: 5,
-  },
-  {
-    text: "\"A quiet corner, a warm fire, and the Elven Morning Mist. The perfect atmosphere for transcribing ancient scrolls.\"",
-    name: "Merlin W.",
-    title: "Grand Wizard",
-    stars: 5,
-  },
-  {
-    text: "\"The service is impeccable, and the Mystic's Essence kept me awake through three nights of negotiations.\"",
-    name: "Lady Eleanor",
-    title: "Merchant Guild",
-    stars: 4.5,
-  },
-];
-
-/* ── page ────────────────────────────────────────────── */
 export default function HomePage() {
   const { addItem } = useCart();
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   const handleAddToCart = (roast: typeof roasts[0]) => {
-    const priceNum = parseInt(roast.price.split(" ")[0]);
     addItem({
-      id: roast.name.toLowerCase().replace(/\s+/g, "-"),
+      id: roast.id,
       name: roast.name,
-      price: priceNum,
+      price: roast.priceNum,
       image: roast.img,
       tag: roast.tag,
     });
   };
 
   return (
-    <>
-      {/* ═══════════ HERO ═══════════ */}
-      <header ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <motion.div style={{ y: heroY }} className="absolute inset-0 z-0">
-          <Image
-            src="/images/hero-bg.png"
-            alt="Royal coffee hall"
-            fill
-            className="object-cover scale-110"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-bg-dark" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/20" />
-        </motion.div>
+    <main className="relative min-h-screen bg-bg-dark text-text-dark overflow-x-hidden font-body">
+      {/* ══════════════════════════════════════════════════════════════════
+          1. 21ST MODERN MEDIEVAL HERO SECTION
+      ══════════════════════════════════════════════════════════════════ */}
+      <MedievalHero21st />
 
-        <motion.div style={{ opacity: heroOpacity }} className="relative z-10 text-center px-4 max-w-5xl mx-auto mt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="mb-8"
-          >
-            <span className="text-primary/80 font-display text-sm tracking-[0.3em] uppercase">
-              Est. in the Age of Myth
-            </span>
-          </motion.div>
+      {/* ══════════════════════════════════════════════════════════════════
+          2. 21ST SPOTLIGHT BENTO GRID — THE ROYAL RELIQUARY
+      ══════════════════════════════════════════════════════════════════ */}
+      <RoyalReliquaryBento />
 
-          <h1 className="font-display text-6xl md:text-8xl lg:text-9xl font-bold text-white mb-8 cinematic-shadow leading-none tracking-tight">
-            <span className="block text-2xl md:text-3xl font-serif italic text-primary/90 mb-4 tracking-widest font-light">
-              Est. in the Age of Myth
-            </span>
-            Brewed for <br />
-            <span className="text-gradient-gold">Legends</span>
-          </h1>
+      {/* ══════════════════════════════════════════════════════════════════
+          3. EDITORIAL CHAPTER 1 — THE DRAGON'S BREATH SPOTLIGHT (2-Col Split)
+      ══════════════════════════════════════════════════════════════════ */}
+      <section id="chapter-roasts" className="w-full py-20 md:py-28 px-6 md:px-12 lg:px-20 onyx-editorial-border bg-bg-dark">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Left Media: High-res visual card */}
+          <ScrollAnimation direction="left">
+            <div className="relative aspect-[4/3] md:aspect-square overflow-hidden rounded-xs border border-primary/25 group bg-[#161311]">
+              <Image
+                src="/images/dark-roast.png"
+                alt="Dragon's Breath Dark Roast"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-70 group-hover:opacity-40 transition-opacity" />
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="font-serif italic text-lg md:text-2xl text-gray-200 mb-12 max-w-3xl mx-auto font-light tracking-wide leading-relaxed opacity-90"
-          >
-            &ldquo;Step into a realm where beans are roasted by dragon fire and
-            every cup tells a story of old. Welcome to the sanctuary of
-            flavor.&rdquo;
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-            className="flex flex-col sm:flex-row justify-center gap-6"
-          >
-            <Link
-              href="#featured"
-              className="group relative px-10 py-4 overflow-hidden rounded-full bg-primary text-bg-dark shadow-glow transition-all hover:scale-105"
-            >
-              <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-shimmer" />
-              <span className="relative font-display font-bold tracking-widest uppercase text-sm">
-                Discover Elixirs
-              </span>
-            </Link>
-            <Link
-              href="#craft"
-              className="px-10 py-4 bg-transparent text-white font-display font-bold tracking-widest uppercase border border-white/30 hover:bg-white/5 hover:border-white transition-all rounded-full backdrop-blur-sm text-sm"
-            >
-              Our Origins
-            </Link>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20"
-        >
-          <svg
-            className="w-8 h-8 text-primary opacity-70"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 14l-7 7m0 0l-7-7m7 7V3"
-            />
-          </svg>
-        </motion.div>
-      </header>
-
-      {/* ═══════════ LEGENDARY ROASTS ═══════════ */}
-      <section id="featured" className="py-32 bg-bg-dark relative">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-surface-dark/50 opacity-50 pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <ScrollAnimation>
-            <div className="flex flex-col md:flex-row justify-between items-end mb-20 border-b border-primary/20 pb-8">
-              <div className="max-w-2xl">
-                <span className="text-primary font-display font-bold tracking-[0.3em] text-xs uppercase mb-4 block">
-                  The Armory
+              {/* Badges */}
+              <div className="absolute top-4 left-4 flex gap-2">
+                <span className="px-3 py-1 bg-black/80 text-primary text-[10px] font-display font-bold uppercase tracking-widest border border-primary/30 backdrop-blur-md">
+                  Northern Volcanic Peaks
                 </span>
-                <h2 className="font-display text-4xl md:text-5xl font-bold text-text-dark mb-4">
-                  Legendary Roasts
-                </h2>
-                <p className="text-gray-400 font-serif italic text-lg">
-                  Forged in the fires of the northern peaks, these blends
-                  awaken the hero within.
-                </p>
+                <span className="px-3 py-1 bg-primary text-bg-dark text-[10px] font-display font-bold uppercase tracking-widest">
+                  Dark Roast
+                </span>
               </div>
-              <Link
-                href="/codex"
-                className="hidden md:inline-flex items-center text-primary hover:text-white transition-colors font-display text-xs font-bold tracking-widest uppercase mt-6 md:mt-0"
-              >
-                View All Blends →
-              </Link>
+
+              {/* Potency Seal */}
+              <div className="absolute bottom-4 right-4 bg-black/80 border border-primary/30 p-3 flex items-center gap-2 rounded-xs backdrop-blur-md">
+                <Flame className="w-4 h-4 text-primary" />
+                <span className="text-[10px] font-display font-bold uppercase tracking-widest text-white">
+                  Potency Level IV
+                </span>
+              </div>
             </div>
           </ScrollAnimation>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {roasts.map((roast, i) => (
-              <ScrollAnimation key={roast.name} delay={i * 0.15}>
-                <div
-                  className={`group ${roast.featured ? "md:-mt-12" : ""}`}
-                >
-                  <div
-                    className={`relative bg-surface-dark aspect-[4/5] overflow-hidden rounded-t-2xl shadow-soft ${roast.featured ? "ring-1 ring-primary/20" : ""
-                      }`}
-                  >
-                    <div className="absolute top-4 left-4 z-20">
-                      <span
-                        className={`px-3 py-1 text-[10px] font-display font-bold uppercase tracking-widest ${roast.tagStyle}`}
-                      >
-                        {roast.tag}
-                      </span>
-                    </div>
-                    <Image
-                      src={roast.img}
-                      alt={roast.name}
-                      fill
-                      className="object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-out grayscale-[20%] group-hover:grayscale-0"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                      <button
-                        onClick={() => handleAddToCart(roast)}
-                        className="w-full py-3 bg-primary text-bg-dark font-display font-bold text-xs uppercase tracking-widest hover:bg-white transition-colors"
-                      >
-                        Add to Cart - {roast.price.split(" ")[0]} GP
-                      </button>
-                    </div>
-                  </div>
-                  <div className="pt-6">
-                    <h3 className="font-display text-2xl font-bold text-text-dark mb-2 group-hover:text-primary transition-colors">
-                      {roast.name}
-                    </h3>
-                    <div className="flex gap-2 mb-3 items-center">
-                      {Array.from({ length: 4 }).map((_, idx) => (
-                        <span
-                          key={idx}
-                          className={`w-2 h-2 rounded-full ${idx < roast.intensity
-                            ? "bg-primary"
-                            : "bg-gray-700"
-                            }`}
-                        />
-                      ))}
-                      <span className="text-xs text-gray-500 ml-2 font-display uppercase tracking-wide">
-                        Intensity
-                      </span>
-                    </div>
-                    <p className="text-gray-400 text-sm font-light leading-relaxed mb-4">
-                      {roast.desc}
-                    </p>
-                    <p className="font-display font-bold text-lg text-primary">
-                      {roast.price}
-                    </p>
-                  </div>
-                </div>
-              </ScrollAnimation>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════ OUR CRAFT ═══════════ */}
-      <section id="craft" className="py-32 bg-surface-dark relative overflow-hidden">
-        <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Image */}
-            <ScrollAnimation direction="left" className="order-2 lg:order-1 relative">
-              <div className="relative rounded-sm overflow-hidden border border-primary/20 p-2">
-                <div className="aspect-[4/3] overflow-hidden relative">
-                  <Image
-                    src="/images/barista.png"
-                    alt="Barista pouring coffee"
-                    fill
-                    className="object-cover filter sepia-[.3] contrast-125 hover:scale-105 transition-transform duration-1000"
-                  />
-                </div>
-              </div>
-              <div className="absolute -bottom-6 -right-6 w-48 bg-bg-dark border border-primary/30 p-6 shadow-xl hidden md:block">
-                <p className="font-display text-primary text-4xl font-bold mb-1">
-                  100%
-                </p>
-                <p className="text-gray-400 text-xs uppercase tracking-widest">
-                  Ethically Sourced
-                  <br />
-                  From the Realms
-                </p>
-              </div>
-            </ScrollAnimation>
-
-            {/* Text */}
-            <ScrollAnimation direction="right" className="order-1 lg:order-2">
-              <div className="flex items-center gap-4 mb-6">
-                <span className="h-px w-12 bg-primary" />
-                <span className="font-display text-primary uppercase tracking-[0.25em] text-xs font-bold">
-                  Behind the Legend
+          {/* Right Narrative & Cupping Notes */}
+          <ScrollAnimation direction="right">
+            <div className="flex flex-col justify-center">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="h-px w-8 bg-primary/40" />
+                <span className="text-primary font-display text-[11px] font-bold tracking-[0.3em] uppercase">
+                  Signature Roast Spotlight
                 </span>
               </div>
-              <h2 className="font-display text-4xl md:text-5xl font-bold mb-8 text-white leading-tight">
-                Crafted with <br />
-                <span className="text-primary italic font-serif">
-                  Arcane Precision
-                </span>
+
+              <h2 className="font-display text-4xl sm:text-5xl font-bold text-white mb-4 tracking-tight leading-tight">
+                Dragon&apos;s <span className="text-primary">Breath</span>
               </h2>
-              <p className="font-serif text-xl text-gray-300 mb-8 leading-relaxed font-light">
-                &ldquo;Centuries ago, the monks of the High Peaks discovered the
-                energizing properties of the sacred cherry. Today, we honor
-                that lineage.&rdquo;
-              </p>
-              <div className="space-y-8">
-                {[
-                  {
-                    icon: <Flame className="w-6 h-6" strokeWidth={1.5} />,
-                    title: "Dragon-Fire Roasting",
-                    desc: "Roasted in small batches over open flame to preserve the magical essence and smoky undertones.",
-                  },
-                  {
-                    icon: <Mountain className="w-6 h-6" strokeWidth={1.5} />,
-                    title: "High Peak Sourcing",
-                    desc: "Beans sourced from the highest altitudes where the air is thin and the soil is rich with ancient minerals.",
-                  },
-                ].map((feature) => (
-                  <div key={feature.title} className="flex gap-6">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 text-xl">
-                      {feature.icon}
-                    </div>
-                    <div>
-                      <h4 className="font-display text-lg font-bold text-white mb-2">
-                        {feature.title}
-                      </h4>
-                      <p className="text-gray-400 text-sm leading-relaxed">
-                        {feature.desc}
-                      </p>
-                    </div>
-                  </div>
+
+              {/* Tasting notes bar */}
+              <div className="py-2.5 mb-6 border-y border-primary/15 flex flex-wrap gap-2 text-xs font-display tracking-widest text-primary">
+                {roasts[0].tastingNotes.map((note, idx) => (
+                  <span key={idx} className="flex items-center gap-2">
+                    {note}
+                    {idx < roasts[0].tastingNotes.length - 1 && <span className="text-primary/40 font-serif">✦</span>}
+                  </span>
                 ))}
               </div>
-              <div className="mt-12">
-                <Link
-                  href="/codex"
-                  className="inline-flex items-center font-display font-bold text-white border-b border-primary pb-1 hover:text-primary transition-colors uppercase tracking-widest text-xs group"
+
+              <p className="font-serif italic text-gray-300 text-lg leading-relaxed mb-4">
+                Legend speaks of a slumbering drake whose embers still heat the volcanic soil of the Northern Peaks. Harvested at high altitude and roasted over raw flame, this offering yields an intense, smoky cup with deep notes of dark cacao and rich molasses.
+              </p>
+
+              <div className="flex items-center gap-3 mb-8 text-xs font-display uppercase tracking-widest text-gray-400">
+                <span>Origin: Kefa Highlands</span>
+                <span>•</span>
+                <span className="text-primary font-bold">18 Gold Pieces</span>
+              </div>
+
+              <div className="flex flex-wrap gap-4 items-center">
+                <button
+                  onClick={() => handleAddToCart(roasts[0])}
+                  className="arcadia-btn-primary"
                 >
-                  Read the full chronicle
-                  <span className="ml-2 text-sm group-hover:translate-x-2 transition-transform">
-                    →
-                  </span>
+                  Acquire Roast — 18 GP
+                </button>
+                <Link
+                  href="/codex/dragons-breath"
+                  className="arcadia-btn-outline"
+                >
+                  Read The Legend →
                 </Link>
               </div>
-            </ScrollAnimation>
-          </div>
+            </div>
+          </ScrollAnimation>
         </div>
       </section>
 
-      {/* ═══════════ GUILD MENU ═══════════ */}
-      <section id="menu" className="py-32 bg-[#161311] relative">
-        <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('data:image/svg+xml,%3Csvg+width%3D%2260%22+height%3D%2260%22+viewBox%3D%220+0+60+60%22+xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg+fill%3D%22none%22+fill-rule%3D%22evenodd%22%3E%3Cg+fill%3D%22%23C6A87C%22+fill-opacity%3D%220.08%22%3E%3Cpath+d%3D%22M36+34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6+34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6+4V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')]" />
+      {/* ══════════════════════════════════════════════════════════════════
+          3. ATMOSPHERIC HERO SPLIT — THE ALCHEMIST'S SANCTUM (Full-Bleed Banner)
+      ══════════════════════════════════════════════════════════════════ */}
+      <section className="relative w-full min-h-[520px] md:min-h-[640px] flex items-center justify-center overflow-hidden bg-black py-20 px-6 md:px-12 border-b border-primary/20">
+        {/* Background visual */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/barista.png"
+            alt="The Alchemist Craft"
+            fill
+            className="object-cover object-center filter contrast-125 brightness-50"
+          />
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-bg-dark via-transparent to-bg-dark/80" />
+        </div>
+
+        {/* Content Box */}
+        <div className="relative z-10 max-w-3xl text-white flex flex-col items-center text-center px-4">
+          <div className="flex items-center gap-3 mb-4">
+            <FlaskConical className="w-5 h-5 text-primary" />
+            <span className="text-primary font-display text-[11px] font-bold tracking-[0.35em] uppercase">
+              The Alchemy Chamber
+            </span>
+            <FlaskConical className="w-5 h-5 text-primary" />
+          </div>
+
+          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
+            The Alchemist&apos;s <span className="gilded-text">Table</span>
+          </h2>
+
+          <p className="font-serif italic text-base sm:text-lg md:text-xl text-gray-200 max-w-xl mb-8 leading-relaxed font-light">
+            Every legend requires custom fuel. Formulate your bespoke brew: choose your extraction base, infuse rare essences of vanilla and dragon fire, and seal it within an enchanted vessel.
+          </p>
+
+          <Link
+            href="/alchemist"
+            className="arcadia-btn-primary"
+          >
+            Enter The Alchemist Table
+          </Link>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          4. EDITORIAL CHAPTER 2 — THE GOLDEN KNIGHT (2-Col Split Inverted)
+      ══════════════════════════════════════════════════════════════════ */}
+      <section className="w-full py-20 md:py-28 px-6 md:px-12 lg:px-20 onyx-editorial-border bg-[#161311]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Left Narrative */}
+          <ScrollAnimation direction="left" className="order-2 lg:order-1">
+            <div className="flex flex-col justify-center">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="h-px w-8 bg-primary/40" />
+                <span className="text-primary font-display text-[11px] font-bold tracking-[0.3em] uppercase">
+                  Guild Signature Offering
+                </span>
+              </div>
+
+              <h2 className="font-display text-4xl sm:text-5xl font-bold text-white mb-4 tracking-tight leading-tight">
+                Golden <span className="text-primary">Knight</span>
+              </h2>
+
+              <div className="py-2.5 mb-6 border-y border-primary/15 flex flex-wrap gap-2 text-xs font-display tracking-widest text-primary">
+                {roasts[1].tastingNotes.map((note, idx) => (
+                  <span key={idx} className="flex items-center gap-2">
+                    {note}
+                    {idx < roasts[1].tastingNotes.length - 1 && <span className="text-primary/40 font-serif">✦</span>}
+                  </span>
+                ))}
+              </div>
+
+              <p className="font-serif italic text-gray-300 text-lg leading-relaxed mb-4">
+                Sir Aldric the Gilded swore by this medium roast before riding into the King&apos;s Valley. Silky and aromatic, it harmonizes raw clover honey with toasted almonds, yielding a refined cup smooth as knightly armor.
+              </p>
+
+              <div className="flex items-center gap-3 mb-8 text-xs font-display uppercase tracking-widest text-gray-400">
+                <span>Origin: Eastern Honey Meadows</span>
+                <span>•</span>
+                <span className="text-primary font-bold">22 Gold Pieces</span>
+              </div>
+
+              <div className="flex flex-wrap gap-4 items-center">
+                <button
+                  onClick={() => handleAddToCart(roasts[1])}
+                  className="arcadia-btn-primary"
+                >
+                  Acquire Roast — 22 GP
+                </button>
+                <Link
+                  href="/codex/golden-knight"
+                  className="arcadia-btn-outline"
+                >
+                  Read The Legend →
+                </Link>
+              </div>
+            </div>
+          </ScrollAnimation>
+
+          {/* Right Media */}
+          <ScrollAnimation direction="right" className="order-1 lg:order-2">
+            <div className="relative aspect-[4/3] md:aspect-square overflow-hidden rounded-xs border border-primary/25 group bg-[#1a1614]">
+              <Image
+                src="/images/latte-art.png"
+                alt="Golden Knight Signature Coffee"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-70 group-hover:opacity-40 transition-opacity" />
+
+              <div className="absolute top-4 left-4 flex gap-2">
+                <span className="px-3 py-1 bg-primary text-bg-dark text-[10px] font-display font-bold uppercase tracking-widest">
+                  Guild Favorite
+                </span>
+                <span className="px-3 py-1 bg-black/80 text-primary text-[10px] font-display font-bold uppercase tracking-widest border border-primary/30 backdrop-blur-md">
+                  Medium Roast
+                </span>
+              </div>
+
+              <div className="absolute bottom-4 right-4 bg-black/80 border border-primary/30 p-3 flex items-center gap-2 rounded-xs backdrop-blur-md">
+                <Shield className="w-4 h-4 text-primary" />
+                <span className="text-[10px] font-display font-bold uppercase tracking-widest text-white">
+                  Potency Level II
+                </span>
+              </div>
+            </div>
+          </ScrollAnimation>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          5. INTERACTIVE FEATURE — THE ORACLE PROPHECY
+      ══════════════════════════════════════════════════════════════════ */}
+      <section className="py-24 bg-bg-dark relative overflow-hidden onyx-editorial-border">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-primary/[0.05] rounded-full blur-[140px] pointer-events-none" />
+
+        <div className="max-w-6xl mx-auto px-6 md:px-12 relative z-10">
+          <ScrollAnimation>
+            <div className="bg-[#1a1614] border border-primary/25 rounded-xs p-8 md:p-14 relative overflow-hidden shadow-2xl">
+              {/* Corner Ornaments */}
+              <div className="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-primary/40" />
+              <div className="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-primary/40" />
+              <div className="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-primary/40" />
+              <div className="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-primary/40" />
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-8">
+                  <div className="flex items-center gap-3 mb-3">
+                    <Sparkles className="w-4 h-4 text-primary" />
+                    <span className="font-display text-primary text-xs font-bold tracking-[0.3em] uppercase">
+                      Gemini-Powered Fate Engine
+                    </span>
+                  </div>
+
+                  <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+                    What Is Your <span className="text-primary">Destined Brew</span>?
+                  </h2>
+
+                  <p className="font-serif italic text-gray-300 text-lg mb-6 leading-relaxed">
+                    Let the Oracle divine your true coffee alignment. Answer five mystic questions regarding your journey, temperament, and taste, and receive an authentic prophecy crafted for your soul.
+                  </p>
+
+                  <div className="flex flex-wrap gap-4 items-center">
+                    <Link
+                      href="/oracle"
+                      className="arcadia-btn-primary"
+                    >
+                      Consult The Oracle
+                    </Link>
+                    <span className="text-xs text-gray-500 font-display uppercase tracking-widest">
+                      ✦ 5 Inquiries to Destiny
+                    </span>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-4 flex justify-center items-center">
+                  <div className="relative w-48 h-64 sm:w-56 sm:h-72 flex items-center justify-center">
+                    {/* Mystical Alchemical Backing Circle */}
+                    <div className="absolute inset-0 bg-primary/10 rounded-full blur-2xl animate-pulse pointer-events-none" />
+
+                    <svg
+                      viewBox="0 0 200 420"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="w-full h-full object-contain filter drop-shadow-[0_0_20px_rgba(198,168,124,0.4)]"
+                    >
+                      <defs>
+                        <radialGradient id="landingOracleGrad" cx="50%" cy="50%" r="60%">
+                          <stop offset="0%" stopColor="#DFBA73" stopOpacity="0.45" />
+                          <stop offset="60%" stopColor="#C6A87C" stopOpacity="0.2" />
+                          <stop offset="100%" stopColor="#120F0D" stopOpacity="0.8" />
+                        </radialGradient>
+                        <radialGradient id="landingEyeGlow" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stopColor="#FFF2D4" stopOpacity="1" />
+                          <stop offset="50%" stopColor="#D4AF37" stopOpacity="0.8" />
+                          <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
+                        </radialGradient>
+                        <filter id="landingStaffGlow" x="-50%" y="-50%" width="200%" height="200%">
+                          <feGaussianBlur stdDeviation="4" result="blur" />
+                          <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                          </feMerge>
+                        </filter>
+                      </defs>
+
+                      {/* Ambient base aura */}
+                      <ellipse cx="100" cy="405" rx="75" ry="14" fill="#C6A87C" fillOpacity="0.25" />
+
+                      {/* Flowing Outer Robe */}
+                      <path
+                        d="M60 190 C45 250 25 320 18 415 L182 415 C175 320 155 250 140 190 Z"
+                        fill="url(#landingOracleGrad)"
+                        stroke="#C6A87C"
+                        strokeOpacity="0.5"
+                        strokeWidth="1.5"
+                      />
+
+                      {/* Inner Robe Drape */}
+                      <path
+                        d="M75 190 C68 250 64 320 62 415 L138 415 C136 320 132 250 125 190 Z"
+                        fill="#120F0D"
+                        fillOpacity="0.5"
+                        stroke="#C6A87C"
+                        strokeOpacity="0.3"
+                        strokeWidth="1"
+                      />
+
+                      {/* Torso */}
+                      <path
+                        d="M62 108 C60 142 58 168 60 190 L140 190 C142 168 140 142 138 108 Z"
+                        fill="url(#landingOracleGrad)"
+                        stroke="#C6A87C"
+                        strokeOpacity="0.4"
+                        strokeWidth="1"
+                      />
+
+                      {/* Left Sleeve */}
+                      <path
+                        d="M63 118 C50 140 34 165 26 200"
+                        stroke="#C6A87C"
+                        strokeOpacity="0.6"
+                        strokeWidth="20"
+                        strokeLinecap="round"
+                        fill="none"
+                      />
+
+                      {/* Right Sleeve */}
+                      <path
+                        d="M137 118 C150 140 166 165 174 200"
+                        stroke="#C6A87C"
+                        strokeOpacity="0.6"
+                        strokeWidth="20"
+                        strokeLinecap="round"
+                        fill="none"
+                      />
+
+                      {/* Hooded Cowl Shape */}
+                      <path
+                        d="M54 108 C50 68 62 40 100 32 C138 40 150 68 146 108 Z"
+                        fill="#1a1512"
+                        stroke="#C6A87C"
+                        strokeOpacity="0.7"
+                        strokeWidth="2"
+                      />
+
+                      {/* Hood Rim / Folds */}
+                      <path
+                        d="M68 108 C66 78 74 54 100 46 C126 54 134 78 132 108"
+                        fill="none"
+                        stroke="#DFBA73"
+                        strokeOpacity="0.4"
+                        strokeWidth="1.5"
+                      />
+
+                      {/* Face in Deep Shadow */}
+                      <ellipse cx="100" cy="80" rx="22" ry="26" fill="#080706" />
+
+                      {/* Glowing Golden Eyes */}
+                      <ellipse cx="89" cy="74" rx="4" ry="2.5" fill="url(#landingEyeGlow)" />
+                      <circle cx="89" cy="74" r="2" fill="#FFF2D4" />
+                      <ellipse cx="111" cy="74" rx="4" ry="2.5" fill="url(#landingEyeGlow)" />
+                      <circle cx="111" cy="74" r="2" fill="#FFF2D4" />
+
+                      {/* Mystic Runes on Robe */}
+                      <path d="M96 220 L104 220 M100 216 L100 224" stroke="#DFBA73" strokeWidth="1.5" opacity="0.6" />
+                      <circle cx="100" cy="245" r="3" fill="none" stroke="#DFBA73" strokeWidth="1" opacity="0.6" />
+                      <path d="M97 270 L103 270 M100 266 L100 274" stroke="#DFBA73" strokeWidth="1.5" opacity="0.6" />
+
+                      {/* Oracle Staff */}
+                      <line
+                        x1="172"
+                        y1="170"
+                        x2="182"
+                        y2="415"
+                        stroke="#C6A87C"
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                      />
+
+                      {/* Crystal Staff Orb with High Glow */}
+                      <circle cx="172" cy="162" r="14" fill="#D4AF37" fillOpacity="0.3" filter="url(#landingStaffGlow)" />
+                      <circle cx="172" cy="162" r="8" fill="#FFF2D4" filter="url(#landingStaffGlow)" />
+                      <circle cx="172" cy="162" r="4" fill="#FFFFFF" />
+
+                      {/* Floating Mystical Sparks */}
+                      <circle cx="45" cy="160" r="2" fill="#DFBA73" opacity="0.7" />
+                      <circle cx="30" cy="240" r="1.5" fill="#DFBA73" opacity="0.5" />
+                      <circle cx="160" cy="120" r="2.5" fill="#DFBA73" opacity="0.8" />
+                      <circle cx="180" cy="230" r="1.5" fill="#DFBA73" opacity="0.6" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ScrollAnimation>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          6. ATMOSPHERIC HERO SPLIT 2 — THE REALMS CARTOGRAPHY
+      ══════════════════════════════════════════════════════════════════ */}
+      <section className="relative w-full min-h-[500px] md:min-h-[600px] flex items-center justify-center overflow-hidden bg-black py-20 px-6 md:px-12 border-b border-primary/20">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/hero-bg.png"
+            alt="The 7 Realms of Coffee"
+            fill
+            className="object-cover object-center filter contrast-125 brightness-40 opacity-70"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-bg-dark via-transparent to-bg-dark" />
+        </div>
+
+        <div className="relative z-10 max-w-3xl text-white flex flex-col items-center text-center px-4">
+          <div className="flex items-center gap-3 mb-4">
+            <Compass className="w-5 h-5 text-primary" />
+            <span className="text-primary font-display text-[11px] font-bold tracking-[0.35em] uppercase">
+              The Grand Cartography
+            </span>
+            <Compass className="w-5 h-5 text-primary" />
+          </div>
+
+          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
+            The Seven <span className="gilded-text">Realms</span> of Origin
+          </h2>
+
+          <p className="font-serif italic text-base sm:text-lg md:text-xl text-gray-200 max-w-xl mb-8 leading-relaxed font-light">
+            From the cloud-piercing plateaus of Kefa to the misty volcanic isles of the Far East, trace the sacred soil where our beans are harvested and blessed.
+          </p>
+
+          <Link
+            href="/cartography"
+            className="arcadia-btn-primary"
+          >
+            Explore The Interactive Map
+          </Link>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          7. THE GUILD MENU SCROLL — ROYAL DECREE
+      ══════════════════════════════════════════════════════════════════ */}
+      <section id="menu" className="py-28 bg-bg-dark relative onyx-editorial-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollAnimation>
-            <div className="text-center mb-16">
-              <div className="inline-flex items-center justify-center mb-6 text-primary">
-                <Castle className="w-12 h-12" strokeWidth={1} />
+            <div className="text-center mb-14">
+              <div className="flex items-center justify-center gap-4 mb-4">
+                <span className="h-px w-12 bg-primary/30" />
+                <span className="font-uncial text-primary text-xs tracking-[0.2em]">By Royal Decree</span>
+                <span className="h-px w-12 bg-primary/30" />
               </div>
-              <h2 className="font-display text-4xl md:text-6xl font-bold text-white mb-4 tracking-tight">
+              <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight">
                 The Guild&apos;s Selection
               </h2>
-              <div className="flex items-center justify-center gap-4 opacity-60">
-                <div className="h-px w-16 bg-gradient-to-r from-transparent via-primary to-transparent" />
-                <span className="font-serif italic text-primary">
-                  Menu Scroll
-                </span>
-                <div className="h-px w-16 bg-gradient-to-r from-transparent via-primary to-transparent" />
-              </div>
+              <p className="font-serif italic text-primary/60 text-sm">
+                — Official Tavern & Sanctuary Scroll —
+              </p>
             </div>
           </ScrollAnimation>
 
           <ScrollAnimation delay={0.2}>
-            <div className="bg-[#1a1614] p-8 md:p-16 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] rounded-sm border-y-4 border-double border-primary/40 relative mx-auto max-w-3xl transform rotate-[0.5deg]">
-              {/* Corner decorations */}
-              <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-primary/30 rounded-tl-xl m-4" />
-              <div className="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-primary/30 rounded-tr-xl m-4" />
-              <div className="absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-primary/30 rounded-bl-xl m-4" />
-              <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-primary/30 rounded-br-xl m-4" />
-
-              <div className="space-y-16 relative z-10">
+            <div className="bg-[#1a1614] p-8 md:p-14 shadow-2xl border border-primary/20 relative mx-auto max-w-3xl rounded-xs">
+              <div className="space-y-12 relative z-10">
                 {menuCategories.map((cat, ci) => (
-                  <div key={cat.title} className={ci > 0 ? "border-t border-primary/10 pt-10" : ""}>
-                    <div className="flex items-center justify-center gap-4 mb-10">
-                      <span className="text-primary/60 text-xl">{cat.icon}</span>
-                      <h3 className="font-display font-bold text-2xl text-primary uppercase tracking-widest text-center">
+                  <div key={cat.title} className={ci > 0 ? "border-t border-primary/15 pt-10" : ""}>
+                    <div className="flex items-center justify-center gap-3 mb-6">
+                      <span className="text-primary/70">{cat.icon}</span>
+                      <h3 className="font-display font-bold text-lg text-primary uppercase tracking-[0.22em] text-center">
                         {cat.title}
                       </h3>
-                      <span className="text-primary/60 text-xl">{cat.icon}</span>
+                      <span className="text-primary/70">{cat.icon}</span>
                     </div>
-                    <div className="space-y-8">
+                    <div className="space-y-6">
                       {cat.items.map((item) => (
-                        <div key={item.name} className="group relative">
-                          <div className="flex justify-between items-baseline w-full relative z-10">
-                            <h4 className="font-display font-bold text-lg text-white group-hover:text-primary transition-colors">
+                        <div key={item.name} className="group">
+                          <div className="flex justify-between items-baseline w-full">
+                            <h4 className="font-display font-bold text-base text-white group-hover:text-primary transition-colors">
                               {item.name}
                             </h4>
-                            <div className="flex-grow border-b border-dotted border-primary/30 mx-3 relative -top-1" />
-                            <span className="font-display font-bold text-primary text-lg">
+                            <div className="flex-grow border-b border-dotted border-primary/25 mx-3 relative -top-1" />
+                            <span className="font-display font-bold text-primary text-sm">
                               {item.price}
                             </span>
                           </div>
-                          <p className="text-sm text-gray-400 mt-1 leading-relaxed max-w-[85%]">
+                          <p className="text-xs text-gray-400 mt-1 leading-relaxed font-light">
                             {item.desc}
                           </p>
                         </div>
@@ -448,252 +623,71 @@ export default function HomePage() {
                   </div>
                 ))}
               </div>
-            </div>
-          </ScrollAnimation>
 
-          <ScrollAnimation delay={0.3}>
-            <div className="mt-20 text-center">
-              <Link
-                href="/codex"
-                className="inline-flex items-center gap-3 px-8 py-4 border border-primary text-primary font-display font-bold uppercase tracking-widest text-xs hover:bg-primary hover:text-bg-dark transition-all duration-300 rounded-full"
-              >
-                <ScrollIcon className="w-4 h-4" /> View Full Codex
-              </Link>
-            </div>
-          </ScrollAnimation>
-        </div>
-      </section>
-
-      {/* ═══════════ THE ALCHEMIST'S TABLE ═══════════ */}
-      <section id="alchemist" className="py-32 bg-bg-dark relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-10 pointer-events-none"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C6A87C' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C%2Fg%3E%3C%2Fsvg%3E")`,
-          }}
-        />
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] opacity-30 pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-secondary/10 rounded-full blur-[100px] opacity-20 pointer-events-none" />
-
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <ScrollAnimation>
-            <div className="text-center mb-14">
-              <div className="inline-flex items-center justify-center mb-6 text-primary">
-                <svg
-                  width="48"
-                  height="48"
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                  xmlns="http://www.w3.org/2000/svg"
+              <div className="mt-12 text-center pt-8 border-t border-primary/15">
+                <Link
+                  href="/codex"
+                  className="arcadia-btn-outline"
                 >
-                  <path d="M24 4 C30 4 36 10 36 18 C36 26 30 32 24 34 C18 32 12 26 12 18 C12 10 18 4 24 4Z" />
-                  <path d="M20 6 L28 6 L24 4 Z" fill="currentColor" opacity="0.5" />
-                  <path d="M24 34 L24 42" strokeLinecap="round" />
-                  <path d="M18 42 L30 42" strokeLinecap="round" />
-                  <path d="M18 20 C20 18 22 22 24 20 C26 18 28 22 30 20" strokeLinecap="round" />
-                </svg>
-              </div>
-              <span className="text-primary font-display font-bold tracking-[0.3em] text-xs uppercase mb-4 block">
-                The Alchemist&apos;s Guild
-              </span>
-              <h2 className="font-display text-4xl md:text-6xl font-bold text-white mb-4 tracking-tight">
-                The Alchemist&apos;s Table
-              </h2>
-              <p className="font-serif italic text-gray-400 text-lg max-w-xl mx-auto">
-                Forge Your Own Elixir — select your base, bind your essences, and choose a vessel worthy of your legend.
-              </p>
-              <div className="flex items-center justify-center gap-4 mt-6 opacity-60">
-                <div className="h-px w-16 bg-gradient-to-r from-transparent via-primary to-transparent" />
-                <span className="font-serif italic text-primary text-sm">Begin the Ritual</span>
-                <div className="h-px w-16 bg-gradient-to-r from-transparent via-primary to-transparent" />
-              </div>
-            </div>
-          </ScrollAnimation>
-
-          <ScrollAnimation delay={0.2}>
-            <AlkemisBuilder isHomepage={true} />
-          </ScrollAnimation>
-        </div>
-      </section>
-
-      {/* ═══════════ ORACLE ═══════════ */}
-      <section className="py-32 bg-surface-dark border-t border-gray-800 relative overflow-hidden">
-        {/* Background glow */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[140px] opacity-40" />
-        </div>
-
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <ScrollAnimation>
-            <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
-              {/* Oracle mini silhouette */}
-              <div className="flex-shrink-0 w-40 h-52 opacity-80">
-                <svg
-                  viewBox="0 0 200 420"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-full h-full"
-                >
-                  <defs>
-                    <radialGradient id="oracleMiniGlow" cx="50%" cy="80%" r="50%">
-                      <stop offset="0%" stopColor="#C6A87C" stopOpacity="0.4" />
-                      <stop offset="100%" stopColor="#C6A87C" stopOpacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <ellipse cx="100" cy="408" rx="65" ry="16" fill="url(#oracleMiniGlow)" />
-                  <path d="M60 190 C48 250 28 320 18 415 L182 415 C172 320 152 250 140 190 Z" fill="#C6A87C" fillOpacity="0.12" stroke="#C6A87C" strokeOpacity="0.18" strokeWidth="1" />
-                  <path d="M62 108 C60 142 58 168 60 190 L140 190 C142 168 140 142 138 108 Z" fill="#C6A87C" fillOpacity="0.18" />
-                  <path d="M63 118 C50 140 34 165 26 200" stroke="#C6A87C" strokeOpacity="0.3" strokeWidth="22" strokeLinecap="round" fill="none" />
-                  <path d="M137 118 C150 140 166 165 174 200" stroke="#C6A87C" strokeOpacity="0.3" strokeWidth="22" strokeLinecap="round" fill="none" />
-                  <path d="M56 108 C52 72 62 46 100 36 C138 46 148 72 144 108 Z" fill="#C6A87C" fillOpacity="0.22" />
-                  <ellipse cx="100" cy="80" rx="24" ry="30" fill="#120F0D" fillOpacity="0.88" />
-                  <circle cx="89" cy="74" r="5" fill="#D4AF37" fillOpacity="0.5" />
-                  <circle cx="89" cy="74" r="2.5" fill="#D4AF37" />
-                  <circle cx="111" cy="74" r="5" fill="#D4AF37" fillOpacity="0.5" />
-                  <circle cx="111" cy="74" r="2.5" fill="#D4AF37" />
-                  <line x1="173" y1="205" x2="182" y2="415" stroke="#C6A87C" strokeOpacity="0.4" strokeWidth="3" strokeLinecap="round" />
-                  <circle cx="173" cy="198" r="7" fill="#D4AF37" fillOpacity="0.6" />
-                  <circle cx="173" cy="198" r="3" fill="#D4AF37" />
-                </svg>
-              </div>
-
-              {/* Text + CTA */}
-              <div className="text-center md:text-left">
-                <span className="text-primary font-display font-bold tracking-[0.3em] text-xs uppercase mb-3 block">
-                  The Oracle Awaits
-                </span>
-                <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
-                  What Is Your Destined Brew?
-                </h2>
-                <p className="font-serif italic text-gray-400 text-base md:text-lg mb-8 max-w-lg leading-relaxed">
-                  Let the Oracle read the scrolls of fate and reveal which legendary brew has been destined for your soul since the ancient days.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                  <Link
-                    href="/oracle"
-                    className="inline-block px-8 py-4 bg-primary text-bg-dark font-display font-bold text-xs uppercase tracking-widest rounded-full hover:bg-white hover:text-accent-brown transition-all transform hover:-translate-y-0.5 shadow-lg"
-                  >
-                    Consult the Oracle
-                  </Link>
-                  <div className="flex items-center justify-center md:justify-start gap-2 text-gray-500 font-display text-xs uppercase tracking-widest">
-                    <svg className="w-3 h-3 text-primary" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 2 L13.5 8.5 L20 7 L15.5 12 L20 17 L13.5 15.5 L12 22 L10.5 15.5 L4 17 L8.5 12 L4 7 L10.5 8.5 Z" />
-                    </svg>
-                    5 Questions · Your Fate Awaits
-                  </div>
-                </div>
+                  View Complete Codex Catalog →
+                </Link>
               </div>
             </div>
           </ScrollAnimation>
         </div>
       </section>
 
-      {/* ═══════════ TESTIMONIALS ═══════════ */}
-      <section className="py-32 bg-bg-dark border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollAnimation>
-            <div className="text-center mb-16">
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-2">
-                Voices from the Realm
-              </h2>
-              <p className="text-gray-500 font-serif italic">
-                What travelers are saying
-              </p>
-            </div>
-          </ScrollAnimation>
+      {/* ══════════════════════════════════════════════════════════════════
+          8. THE SCRIBE'S CRAFT & MONASTIC HERITAGE (21st Alchemical Stepper)
+      ══════════════════════════════════════════════════════════════════ */}
+      <AlchemicalCraftTimeline />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((test, i) => (
-              <ScrollAnimation key={test.name} delay={i * 0.15}>
-                <div className="p-8 bg-surface-dark rounded-2xl shadow-soft hover:shadow-lg transition-all border border-transparent hover:border-primary/20 h-full">
-                  <div className="flex text-primary mb-4">
-                    {Array.from({ length: Math.floor(test.stars) }).map(
-                      (_, idx) => (
-                        <svg
-                          key={idx}
-                          className="w-4 h-4 fill-current"
-                          viewBox="0 0 24 24"
-                        >
-                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                        </svg>
-                      )
-                    )}
-                    {test.stars % 1 !== 0 && (
-                      <svg
-                        className="w-4 h-4 fill-current"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77V2z" />
-                      </svg>
-                    )}
-                  </div>
-                  <p className="text-gray-300 font-serif italic mb-6 leading-relaxed">
-                    {test.text}
-                  </p>
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
-                      <span className="text-primary font-display font-bold text-sm">
-                        {test.name.charAt(0)}
-                      </span>
-                    </div>
-                    <div>
-                      <h5 className="font-display font-bold text-sm text-white">
-                        {test.name}
-                      </h5>
-                      <span className="text-xs text-gray-500 uppercase tracking-wider">
-                        {test.title}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </ScrollAnimation>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ══════════════════════════════════════════════════════════════════
+          9. VOICES FROM THE REALM (21st Infinite Heraldic Marquee)
+      ══════════════════════════════════════════════════════════════════ */}
+      <HeraldicMarquee />
 
-      {/* ═══════════ NEWSLETTER ═══════════ */}
-      <section id="newsletter" className="py-32 bg-surface-dark relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-64 h-64 bg-primary/20 rounded-full blur-[100px] opacity-20" />
-          <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-secondary/20 rounded-full blur-[100px] opacity-20" />
-        </div>
-        <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
+      {/* ══════════════════════════════════════════════════════════════════
+          10. THE RAVEN'S CALL — NEWSLETTER (Dispatch Box)
+      ══════════════════════════════════════════════════════════════════ */}
+      <section id="newsletter" className="py-24 bg-[#161311] relative overflow-hidden">
+        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
           <ScrollAnimation>
-            <div className="inline-flex items-center justify-center p-3 rounded-full border border-primary/30 mb-8 bg-bg-dark/50 backdrop-blur-sm text-primary">
-              <Shield className="w-8 h-8" strokeWidth={1.5} />
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full border border-primary/30 bg-primary/10 text-primary mb-6">
+              <Feather className="w-6 h-6" />
             </div>
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-6">
-              Join the Inner Circle
+
+            <h2 className="font-display text-4xl sm:text-5xl font-bold text-white mb-4">
+              The <span className="gilded-text">Raven&apos;s Call</span>
             </h2>
-            <p className="text-gray-300 mb-10 text-lg font-light max-w-2xl mx-auto">
-              Subscribe to receive ravens about new seasonal brews, secret
-              menu items, and invitations to our midnight tasting rituals.
+
+            <p className="font-serif italic text-gray-300 text-base sm:text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+              Subscribe to dispatch ravens regarding secret seasonal micro-lots, midnight harvest ceremonies, and priority allocation of rare elixirs.
             </p>
+
             <form
               onSubmit={(e) => e.preventDefault()}
-              className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto bg-white/5 p-2 rounded-full border border-white/10 backdrop-blur-md"
+              className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
             >
               <input
-                className="flex-1 px-6 py-3 bg-transparent border-none text-white focus:outline-none focus:ring-0 placeholder-gray-400 font-body"
-                placeholder="Your raven address (email)"
                 type="email"
+                placeholder="Enter your raven address (email)..."
+                className="flex-1 px-5 py-3.5 bg-[#120F0D] border border-primary/30 text-white font-body text-xs focus:outline-none focus:border-primary placeholder:text-gray-600 rounded-xs"
               />
               <button
                 type="submit"
-                className="px-8 py-3 bg-primary text-bg-dark font-display font-bold uppercase tracking-wider rounded-full hover:bg-white hover:text-accent-brown transition-all duration-300 glow-primary hover:shadow-[0_0_25px_rgba(255,255,255,0.6)]"
+                className="arcadia-btn-primary"
               >
                 Join Guild
               </button>
             </form>
-            <p className="mt-6 text-xs text-gray-500 uppercase tracking-widest">
-              No spam, only magic.
+
+            <p className="text-[10px] font-display uppercase tracking-[0.25em] text-gray-500 mt-5">
+              ⚜ No spam scrolls • Only authentic magical dispatches ⚜
             </p>
           </ScrollAnimation>
         </div>
       </section>
-    </>
+    </main>
   );
 }

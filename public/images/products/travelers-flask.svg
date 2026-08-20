@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="travelBg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stopColor="#291a10" stopOpacity="0.95"/>
+      <stop offset="45%" stopColor="#170e08" stopOpacity="0.98"/>
+      <stop offset="100%" stopColor="#0a0503" stopOpacity="1"/>
+    </radialGradient>
+
+    <!-- Warm Amber Campfire Glow -->
+    <radialGradient id="amberGlow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stopColor="#d97706" stopOpacity="0.3"/>
+      <stop offset="50%" stopColor="#78350f" stopOpacity="0.1"/>
+      <stop offset="100%" stopColor="#000" stopOpacity="0"/>
+    </radialGradient>
+
+    <!-- Leather Canteen Gradient -->
+    <linearGradient id="leatherBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#633816"/>
+      <stop offset="35%" stopColor="#45230c"/>
+      <stop offset="70%" stopColor="#2b1406"/>
+      <stop offset="100%" stopColor="#45230c"/>
+    </linearGradient>
+
+    <!-- Heavy Burnished Brass Straps -->
+    <linearGradient id="burnishedBrass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#78350f"/>
+      <stop offset="30%" stopColor="#d97706"/>
+      <stop offset="60%" stopColor="#fde68a"/>
+      <stop offset="100%" stopColor="#92400e"/>
+    </linearGradient>
+
+    <filter id="shadowDepth" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="25" stdDeviation="30" flood-color="#000" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#travelBg)"/>
+
+  <!-- Compass Rose Navigation Map in Background -->
+  <g opacity="0.15" stroke="url(#burnishedBrass)" stroke-width="1.2" fill="none">
+    <circle cx="400" cy="460" r="280"/>
+    <circle cx="400" cy="460" r="230" stroke-dasharray="4,6"/>
+    <!-- Compass Points -->
+    <polygon points="400,200 415,445 400,460 385,445" fill="url(#burnishedBrass)" opacity="0.4"/>
+    <polygon points="400,720 415,475 400,460 385,475" fill="url(#burnishedBrass)" opacity="0.3"/>
+    <polygon points="660,460 415,445 400,460 415,475" fill="url(#burnishedBrass)" opacity="0.3"/>
+    <polygon points="140,460 385,445 400,460 385,475" fill="url(#burnishedBrass)" opacity="0.3"/>
+  </g>
+
+  <!-- Ambient Glow Behind Flask -->
+  <circle cx="400" cy="460" r="250" fill="url(#amberGlow)"/>
+
+  <!-- Flask Shadow -->
+  <ellipse cx="400" cy="670" rx="200" ry="35" fill="#000" opacity="0.85" filter="url(#shadowDepth)"/>
+
+  <!-- Traveler's Heavy Leather Canteen Vessel -->
+  <g filter="url(#shadowDepth)">
+    <!-- Leather Shoulder Carry Strap -->
+    <path d="M220 340 C140 380 130 580 230 630" stroke="#3b1d09" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M580 340 C660 380 670 580 570 630" stroke="#3b1d09" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <!-- Brass Buckles on Straps -->
+    <rect x="145" y="460" width="22" height="34" rx="4" fill="url(#burnishedBrass)" stroke="#78350f" stroke-width="2"/>
+    <rect x="635" y="460" width="22" height="34" rx="4" fill="url(#burnishedBrass)" stroke="#78350f" stroke-width="2"/>
+
+    <!-- Round Hard Leather Body -->
+    <circle cx="400" cy="470" r="180" fill="url(#leatherBody)" stroke="#1f0e04" stroke-width="3"/>
+
+    <!-- Hand-Stitched Border Hem -->
+    <circle cx="400" cy="470" r="165" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="6,5" opacity="0.8"/>
+
+    <!-- Heavy Brass Center Reinforcement Ring -->
+    <circle cx="400" cy="470" r="110" fill="#241206" stroke="url(#burnishedBrass)" stroke-width="3"/>
+    <circle cx="400" cy="470" r="95" fill="none" stroke="url(#burnishedBrass)" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+    <!-- Embossed Guild Crest in Center Medallion -->
+    <g transform="translate(400, 470)" fill="url(#burnishedBrass)">
+      <polygon points="0,-45 35,25 -35,25" opacity="0.8"/>
+      <circle cx="0" cy="5" r="16" fill="#170e08"/>
+      <circle cx="0" cy="5" r="8" fill="url(#burnishedBrass)"/>
+    </g>
+
+    <!-- Brass Rivets Around Canteen Perimeter -->
+    <g fill="url(#burnishedBrass)">
+      <circle cx="250" cy="400" r="5"/>
+      <circle cx="550" cy="400" r="5"/>
+      <circle cx="250" cy="540" r="5"/>
+      <circle cx="550" cy="540" r="5"/>
+      <circle cx="400" cy="635" r="5"/>
+    </g>
+
+    <!-- Brass Spout & Threaded Cap -->
+    <!-- Spout Base Collar -->
+    <path d="M360 300 L370 230 L430 230 L440 300 Z" fill="url(#burnishedBrass)" stroke="#78350f" stroke-width="2"/>
+    <!-- Threaded Cap with Chain Ring -->
+    <rect x="365" y="190" width="70" height="40" rx="6" fill="url(#burnishedBrass)" stroke="#78350f" stroke-width="2"/>
+    <ellipse cx="400" cy="190" rx="35" ry="10" fill="#fde68a"/>
+    <!-- Safety Brass Chain Loop -->
+    <path d="M435 210 C480 230 480 280 440 300" stroke="url(#burnishedBrass)" stroke-width="2.5" fill="none" stroke-dasharray="3,3"/>
+  </g>
+
+  <!-- Honey & Spice Amber Particles -->
+  <g fill="#f59e0b" opacity="0.75">
+    <circle cx="290" cy="330" r="2.5"/>
+    <circle cx="510" cy="310" r="3"/>
+    <circle cx="240" cy="480" r="2"/>
+    <circle cx="560" cy="490" r="2.2"/>
+  </g>
+
+  <!-- Gilded Seal Stamp Badge -->
+  <g transform="translate(680, 120)">
+    <circle cx="0" cy="0" r="48" fill="#170e08" stroke="url(#burnishedBrass)" stroke-width="2"/>
+    <circle cx="0" cy="0" r="42" fill="none" stroke="url(#burnishedBrass)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <text x="0" y="-12" text-anchor="middle" font-family="'Cinzel', serif" font-size="9" font-weight="bold" fill="#fde68a" letter-spacing="2">ARCADIA</text>
+    <text x="0" y="4" text-anchor="middle" font-family="'Cinzel', serif" font-size="16" font-weight="bold" fill="#d97706">✦ 22 GP ✦</text>
+    <text x="0" y="18" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="#fde68a" letter-spacing="1">COLD FLASK</text>
+  </g>
+</svg>

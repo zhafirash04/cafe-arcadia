@@ -2,136 +2,154 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
 
 export default function Footer() {
-    return (
-        <footer className="bg-[#0C0A09] pt-20 pb-10 border-t border-white/5 light:bg-[#1C1917] light:border-gray-200/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-16">
-                    {/* Brand */}
-                    <div className="col-span-1">
-                        <div className="flex items-center gap-3 mb-6">
-                            <Image
-                                src="/images/logo.svg"
-                                alt="Café Arcadia Emblem"
-                                width={32}
-                                height={32}
-                                className="filter invert opacity-80"
-                            />
-                            <span className="font-display font-bold text-lg text-white tracking-widest uppercase">
-                                Café Arcadia
-                            </span>
-                        </div>
-                        <p className="text-gray-500 light:text-gray-600 text-sm leading-relaxed mb-6 font-light">
-                            Where fantasy meets the finest roast. Experience the magic in
-                            every cup, crafted for the brave and the bold.
-                        </p>
-                        <div className="flex space-x-4">
-                            {["twitter", "instagram", "facebook"].map((social) => (
-                                <a
-                                    key={social}
-                                    href="#"
-                                    className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 hover:bg-primary hover:text-bg-dark transition-all text-gray-400"
-                                    aria-label={social}
-                                >
-                                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                        {social === "twitter" && (
-                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                                        )}
-                                        {social === "instagram" && (
-                                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                                        )}
-                                        {social === "facebook" && (
-                                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                                        )}
-                                    </svg>
-                                </a>
-                            ))}
-                        </div>
-                    </div>
+  return (
+    <footer className="bg-[#0C0A09] pt-24 pb-12 border-t border-primary/20 text-text-dark font-body">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Upper Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 pb-16 border-b border-primary/15">
+          {/* Col 1: Brand & Lore */}
+          <div className="lg:col-span-2">
+            <Link href="/" className="inline-flex items-center gap-3 mb-6 group">
+              <div className="relative h-10 w-10">
+                <Image
+                  src="/images/logo.svg"
+                  alt="Café Arcadia Crest"
+                  fill
+                  className="object-contain drop-shadow-[0_0_8px_rgba(198,168,124,0.3)]"
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-display font-bold text-xl text-primary tracking-[0.25em] uppercase leading-none">
+                  Café Arcadia
+                </span>
+                <span className="font-display font-medium text-[10px] text-gray-500 tracking-[0.35em] uppercase leading-none mt-1">
+                  Sanctuary of Flavor
+                </span>
+              </div>
+            </Link>
 
-                    {/* Locations */}
-                    <div>
-                        <h4 className="font-display font-bold text-white uppercase tracking-widest mb-8 text-xs">
-                            Locations
-                        </h4>
-                        <ul className="space-y-4 text-sm text-gray-500 light:text-gray-600">
-                            <li className="hover:text-primary transition-colors cursor-pointer">
-                                King&apos;s Landing Square
-                            </li>
-                            <li className="hover:text-primary transition-colors cursor-pointer">
-                                The Wizard&apos;s Tower
-                            </li>
-                            <li className="hover:text-primary transition-colors cursor-pointer">
-                                Rogue&apos;s Alley
-                            </li>
-                        </ul>
-                    </div>
+            <p className="text-gray-400 text-sm leading-relaxed mb-6 font-serif italic max-w-sm">
+              &ldquo;Forged in the age of myth, where single-origin craftsmanship meets ancient alchemy. Every roast honors the sacred lineage of the realm.&rdquo;
+            </p>
 
-                    {/* Guild Hall */}
-                    <div>
-                        <h4 className="font-display font-bold text-white uppercase tracking-widest mb-8 text-xs">
-                            Guild Hall
-                        </h4>
-                        <ul className="space-y-4 text-sm text-gray-500 light:text-gray-600">
-                            <li>
-                                <Link href="#" className="hover:text-primary transition-colors">
-                                    About Us
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="#" className="hover:text-primary transition-colors">
-                                    Careers
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="#" className="hover:text-primary transition-colors">
-                                    Privacy Scroll
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="#" className="hover:text-primary transition-colors">
-                                    Contact Scribe
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-
-                    {/* Opening Hours */}
-                    <div>
-                        <h4 className="font-display font-bold text-white uppercase tracking-widest mb-8 text-xs">
-                            Opening Hours
-                        </h4>
-                        <ul className="space-y-4 text-sm text-gray-500 light:text-gray-600">
-                            <li className="flex justify-between border-b border-white/5 light:border-gray-200/20 pb-2">
-                                <span>Mon - Fri</span>
-                                <span className="text-gray-300 light:text-gray-700">06:00 - 22:00</span>
-                            </li>
-                            <li className="flex justify-between border-b border-white/5 light:border-gray-200/20 pb-2">
-                                <span>Sat - Sun</span>
-                                <span className="text-gray-300 light:text-gray-700">08:00 - 00:00</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div className="border-t border-white/5 light:border-gray-200/10 pt-8 flex flex-col md:flex-row justify-between items-center">
-                    <p className="text-gray-600 light:text-gray-500 text-xs mb-4 md:mb-0">
-                        © 2026 Café Arcadia. All rights reserved within the realm.
-                    </p>
-                    <div className="flex items-center gap-2 text-xs text-gray-600 light:text-gray-500">
-                        <span>Forged with</span>
-                        <svg
-                            className="w-3 h-3 text-red-900"
-                            fill="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                        </svg>
-                        <span>in the Digital Forge</span>
-                    </div>
-                </div>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xs bg-primary/10 border border-primary/25 text-primary text-[10px] font-display font-semibold uppercase tracking-widest">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              100% Ethical Monastic Fair Trade
             </div>
-        </footer>
-    );
+          </div>
+
+          {/* Col 2: The Armory */}
+          <div>
+            <h4 className="font-display font-bold text-primary uppercase tracking-[0.25em] mb-5 text-xs flex items-center gap-2">
+              The Armory
+            </h4>
+            <ul className="space-y-3 text-xs font-display tracking-wider text-gray-400">
+              <li>
+                <Link href="/codex/dragons-breath" className="hover:text-primary transition-colors">
+                  Dragon&apos;s Breath (Dark)
+                </Link>
+              </li>
+              <li>
+                <Link href="/codex/golden-knight" className="hover:text-primary transition-colors">
+                  Golden Knight (Medium)
+                </Link>
+              </li>
+              <li>
+                <Link href="/codex/elfs-morning" className="hover:text-primary transition-colors">
+                  Elf&apos;s Morning (Light)
+                </Link>
+              </li>
+              <li>
+                <Link href="/codex/void-essence" className="hover:text-primary transition-colors">
+                  Void Essence Cold Brew
+                </Link>
+              </li>
+              <li>
+                <Link href="/codex" className="text-primary hover:underline">
+                  All Blends & Codex →
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 3: The Sanctum */}
+          <div>
+            <h4 className="font-display font-bold text-primary uppercase tracking-[0.25em] mb-5 text-xs">
+              The Sanctum
+            </h4>
+            <ul className="space-y-3 text-xs font-display tracking-wider text-gray-400">
+              <li>
+                <Link href="/alchemist" className="hover:text-primary transition-colors">
+                  The Alchemist Table
+                </Link>
+              </li>
+              <li>
+                <Link href="/oracle" className="hover:text-primary transition-colors">
+                  The Oracle AI Quiz
+                </Link>
+              </li>
+              <li>
+                <Link href="/cartography" className="hover:text-primary transition-colors">
+                  The Realms Cartography
+                </Link>
+              </li>
+              <li>
+                <Link href="/#menu" className="hover:text-primary transition-colors">
+                  Guild Menu Scroll
+                </Link>
+              </li>
+              <li>
+                <Link href="/#craft" className="hover:text-primary transition-colors">
+                  The Scribe&apos;s Chronicle
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: Sanctuary Taverns */}
+          <div>
+            <h4 className="font-display font-bold text-primary uppercase tracking-[0.25em] mb-5 text-xs">
+              Tavern Hours
+            </h4>
+            <ul className="space-y-3 text-xs text-gray-400 font-display tracking-wider">
+              <li className="flex justify-between border-b border-primary/10 pb-2">
+                <span>Solar Days (M-F)</span>
+                <span className="text-white font-mono">06:00 - 22:00</span>
+              </li>
+              <li className="flex justify-between border-b border-primary/10 pb-2">
+                <span>Lunar Days (S-S)</span>
+                <span className="text-white font-mono">08:00 - 00:00</span>
+              </li>
+              <li className="text-[11px] text-gray-500 font-serif italic pt-1">
+                King&apos;s Landing Square & Mage Tower
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Lower Row */}
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 font-display tracking-wider">
+          <p className="mb-4 sm:mb-0">
+            © 2026 Café Arcadia. All proprietary lore & blends preserved within the realm.
+          </p>
+          <div className="flex items-center gap-4">
+            <Link href="/codex" className="hover:text-primary transition-colors">
+              The Codex
+            </Link>
+            <span>•</span>
+            <Link href="/oracle" className="hover:text-primary transition-colors">
+              Oracle Prophecy
+            </Link>
+            <span>•</span>
+            <Link href="/cartography" className="hover:text-primary transition-colors">
+              Cartography
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 }

@@ -7,7 +7,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CartSidebar from "@/components/CartSidebar";
 import CursorGlow from "@/components/CursorGlow";
-import PageTransition from "@/components/PageTransition";
 import { ReactNode } from "react";
 
 export default function ClientProviders({ children }: { children: ReactNode }) {
@@ -19,9 +18,7 @@ export default function ClientProviders({ children }: { children: ReactNode }) {
                     <CursorGlow />
                     <Navbar />
                     <CartSidebar />
-                    <PageTransition>
-                        <main>{children}</main>
-                    </PageTransition>
+                    {children}
                     <Footer />
                 </AmbientSoundProvider>
             </CartProvider>

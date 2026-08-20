@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Deep Regal Violet & Charcoal Background -->
+    <radialGradient id="regalBg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stopColor="#251633" stopOpacity="0.95"/>
+      <stop offset="50%" stopColor="#140d1c" stopOpacity="0.98"/>
+      <stop offset="100%" stopColor="#0a060f" stopOpacity="1"/>
+    </radialGradient>
+
+    <!-- Royal Violet Aura -->
+    <radialGradient id="violetAura" cx="50%" cy="40%" r="45%">
+      <stop offset="0%" stopColor="#a855f7" stopOpacity="0.25"/>
+      <stop offset="60%" stopColor="#7c3aed" stopOpacity="0.08"/>
+      <stop offset="100%" stopColor="#000" stopOpacity="0"/>
+    </radialGradient>
+
+    <!-- Obsidian & Amethyst Ceramic Chalice -->
+    <linearGradient id="chaliceBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#3b2d4a"/>
+      <stop offset="35%" stopColor="#231730"/>
+      <stop offset="75%" stopColor="#150d1e"/>
+      <stop offset="100%" stopColor="#2a1d38"/>
+    </linearGradient>
+
+    <!-- Deep Bergamot Amber-Black Tea Liquid -->
+    <radialGradient id="blackTeaLiquid" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stopColor="#c084fc"/>
+      <stop offset="25%" stopColor="#7c2d12"/>
+      <stop offset="65%" stopColor="#451a03"/>
+      <stop offset="100%" stopColor="#1c0a02"/>
+    </radialGradient>
+
+    <!-- Imperial Gold Trim -->
+    <linearGradient id="imperialGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#996515"/>
+      <stop offset="30%" stopColor="#D4AF37"/>
+      <stop offset="60%" stopColor="#FFF2A3"/>
+      <stop offset="100%" stopColor="#AA7A1E"/>
+    </linearGradient>
+
+    <filter id="shadowDepth" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="25" stdDeviation="30" flood-color="#000" flood-opacity="0.85"/>
+    </filter>
+
+    <filter id="glowFilter" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#regalBg)"/>
+
+  <!-- Background Heraldic Crown Lattice Pattern -->
+  <g opacity="0.12" stroke="url(#imperialGold)" stroke-width="1" fill="none">
+    <circle cx="400" cy="450" r="320"/>
+    <circle cx="400" cy="450" r="270" stroke-dasharray="4,8"/>
+    <!-- Fleur-de-lis Crests in Background -->
+    <path d="M400 130 C390 150 375 160 375 175 C375 190 390 195 400 170 C410 195 425 190 425 175 C425 160 410 150 400 130 Z" fill="url(#imperialGold)"/>
+  </g>
+
+  <!-- Ambient Violet Glow Behind Chalice -->
+  <circle cx="400" cy="420" r="260" fill="url(#violetAura)"/>
+
+  <!-- Chalice & Saucer Shadow -->
+  <ellipse cx="400" cy="650" rx="240" ry="35" fill="#000" opacity="0.8" filter="url(#shadowDepth)"/>
+
+  <!-- Ornate Royal Saucer -->
+  <g filter="url(#shadowDepth)">
+    <ellipse cx="400" cy="600" rx="260" ry="50" fill="url(#chaliceBody)" stroke="url(#imperialGold)" stroke-width="2.5"/>
+    <ellipse cx="400" cy="600" rx="220" ry="40" fill="none" stroke="url(#imperialGold)" stroke-width="1" stroke-dasharray="8,6"/>
+  </g>
+
+  <!-- Royal Chalice Vessel -->
+  <g filter="url(#shadowDepth)">
+    <!-- Ornate Double-Curved Ear Handle -->
+    <path d="M530 420 C610 420 625 500 540 530 C520 538 500 520 500 505 C530 495 560 480 540 445 C530 430 505 435 500 435 Z"
+          fill="url(#imperialGold)" stroke="#996515" stroke-width="1.5"/>
+
+    <!-- Cup Body -->
+    <path d="M240 410 C240 530 310 580 400 580 C490 580 560 530 560 410 C560 375 530 355 400 355 C270 355 240 375 240 410 Z"
+          fill="url(#chaliceBody)" stroke="url(#imperialGold)" stroke-width="2.5"/>
+
+    <!-- Imperial Filigree Band on Body -->
+    <path d="M270 460 Q400 490 530 460" stroke="url(#imperialGold)" stroke-width="2" fill="none"/>
+    <path d="M280 475 Q400 505 520 475" stroke="url(#imperialGold)" stroke-width="1" fill="none" opacity="0.7"/>
+
+    <!-- Gold Lip Rim -->
+    <ellipse cx="400" cy="365" rx="160" ry="40" fill="#231730" stroke="url(#imperialGold)" stroke-width="3"/>
+
+    <!-- Deep Bergamot Black Tea Surface -->
+    <ellipse cx="400" cy="370" rx="146" ry="34" fill="url(#blackTeaLiquid)"/>
+  </g>
+
+  <!-- Fresh Dried Violet Flowers & Bergamot Citrus Twist -->
+  <g transform="translate(480, 345)" filter="url(#shadowDepth)">
+    <!-- Bergamot Citrus Peel Twist -->
+    <path d="M-20 10 Q10 -20 40 -5 Q60 5 80 -15" stroke="#eab308" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M-20 10 Q10 -20 40 -5 Q60 5 80 -15" stroke="#fef08a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Violet Petals Floating on Tea -->
+  <g transform="translate(340, 368)">
+    <path d="M0 0 C-10 -15 10 -25 20 -10 C30 5 10 15 0 0 Z" fill="#a855f7" opacity="0.7"/>
+    <path d="M-8 6 C-18 -5 0 -18 10 -5 C18 6 0 16 -8 6 Z" fill="#c084fc" opacity="0.6"/>
+  </g>
+  <g transform="translate(420, 380) scale(0.7)">
+    <path d="M0 0 C-10 -15 10 -25 20 -10 C30 5 10 15 0 0 Z" fill="#9333ea" opacity="0.75"/>
+  </g>
+
+  <!-- High-Peak Alpine Aromatic Steam -->
+  <g opacity="0.4" stroke="#c084fc" stroke-linecap="round" fill="none">
+    <path d="M370 310 Q340 220 380 150 T360 70" stroke-width="3" opacity="0.3"/>
+    <path d="M430 300 Q460 210 420 140 T450 60" stroke-width="3.5" opacity="0.4"/>
+  </g>
+
+  <!-- Gilded Seal Stamp Badge -->
+  <g transform="translate(680, 120)">
+    <circle cx="0" cy="0" r="48" fill="#140d1c" stroke="url(#imperialGold)" stroke-width="2"/>
+    <circle cx="0" cy="0" r="42" fill="none" stroke="url(#imperialGold)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <text x="0" y="-12" text-anchor="middle" font-family="'Cinzel', serif" font-size="9" font-weight="bold" fill="#D4AF37" letter-spacing="2">ARCADIA</text>
+    <text x="0" y="4" text-anchor="middle" font-family="'Cinzel', serif" font-size="16" font-weight="bold" fill="#FFF2A3">✦ 16 GP ✦</text>
+    <text x="0" y="18" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="#c084fc" letter-spacing="1">ROYAL GREY</text>
+  </g>
+</svg>
