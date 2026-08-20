@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Region } from "@/lib/cartographyData";
+import { Sparkles, Compass } from "lucide-react";
 
 interface RegionTooltipProps {
   region: Region;
@@ -22,28 +23,28 @@ export default function RegionTooltip({
   const screenX = region.position.x * scaleX + svgRect.left;
   const screenY = region.position.y * scaleY + svgRect.top;
 
-  const tooltipWidth = 240;
-  const tooltipHeight = 160;
-  const offset = 12;
+  const tooltipWidth = 260;
+  const tooltipHeight = 170;
+  const offset = 14;
 
   // Clamp to viewport
   let left = screenX + offset;
   let top = screenY - tooltipHeight / 2;
 
-  if (left + tooltipWidth > window.innerWidth - 10) {
+  if (left + tooltipWidth > window.innerWidth - 16) {
     left = screenX - tooltipWidth - offset;
   }
-  if (top < 10) top = 10;
-  if (top + tooltipHeight > window.innerHeight - 10) {
-    top = window.innerHeight - tooltipHeight - 10;
+  if (top < 16) top = 16;
+  if (top + tooltipHeight > window.innerHeight - 16) {
+    top = window.innerHeight - tooltipHeight - 16;
   }
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.2 }}
+      initial={{ opacity: 0, scale: 0.9, y: 5 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.9, y: 5 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
       style={{
         position: "fixed",
         left,
@@ -52,21 +53,34 @@ export default function RegionTooltip({
         zIndex: 9999,
         pointerEvents: "none",
       }}
-      className="bg-[#f0ddb0] border border-[#c4a035]/60 rounded-lg shadow-xl p-4"
+      className="rounded-xl bg-[#120F0D]/95 border border-primary/40 backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.7)] p-4 text-text-dark font-body"
     >
-      <p className="font-display font-bold text-[#2c1a0e] text-xs uppercase tracking-widest leading-tight mb-1">
+      <div className="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-primary/20">
+        <span className="font-display text-[9px] text-primary/80 uppercase tracking-[0.25em] font-semibold flex items-center gap-1">
+          <Compass className="w-3 h-3 text-primary animate-spin" style={{ animationDuration: "12s" }} />
+          {region.realOrigin}
+        </span>
+        <span className="text-[9px] font-mono text-gray-400">
+          {region.elevation.split("m")[0]}m
+        </span>
+      </div>
+
+      <h4 className="font-display font-bold text-white text-xs leading-snug mb-1">
         {region.fantasyName}
-      </p>
-      <p className="font-serif italic text-[#5a3e28] text-xs mb-2">
-        {region.realOrigin}
-      </p>
-      <div className="border-t border-[#c4a035]/30 pt-2">
-        <p className="text-[#2c1a0e] font-display text-[10px] uppercase tracking-widest mb-1">
-          Brew: <span className="text-[#8b4a00]">{region.brew}</span>
-        </p>
-        <p className="text-[#5a3e28] font-serif italic text-[11px] leading-snug">
-          {region.tasteProfile}
-        </p>
+      </h4>
+
+      <div className="flex items-center gap-1 text-[10px] text-primary/90 font-serif italic mb-2">
+        <Sparkles className="w-3 h-3 text-primary flex-shrink-0" />
+        <span className="truncate">{region.tasteProfile}</span>
+      </div>
+
+      <div className="pt-2 border-t border-primary/15 flex items-center justify-between text-[9px] font-display uppercase tracking-wider">
+        <span className="text-gray-400">Sacred Roast:</span>
+        <span className="text-primary font-bold">{region.brew}</span>
+      </div>
+
+      <div className="mt-2 text-[9px] text-center text-primary/60 font-serif italic">
+        ✦ Click territory to inspect manuscript ✦
       </div>
     </motion.div>
   );

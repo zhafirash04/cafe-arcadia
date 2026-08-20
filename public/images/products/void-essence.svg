@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Midnight Void Background -->
+    <radialGradient id="voidBg" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stopColor="#130e26" stopOpacity="0.95"/>
+      <stop offset="45%" stopColor="#0c0717" stopOpacity="0.98"/>
+      <stop offset="100%" stopColor="#05030a" stopOpacity="1"/>
+    </radialGradient>
+
+    <!-- Deep Indigo Void Halo -->
+    <radialGradient id="voidAura" cx="50%" cy="55%" r="45%">
+      <stop offset="0%" stopColor="#6366f1" stopOpacity="0.35"/>
+      <stop offset="50%" stopColor="#312e81" stopOpacity="0.15"/>
+      <stop offset="100%" stopColor="#000" stopOpacity="0"/>
+    </radialGradient>
+
+    <!-- Obsidian Flask Glass Body Gradient -->
+    <linearGradient id="flaskGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#2e2640" stopOpacity="0.85"/>
+      <stop offset="30%" stopColor="#181326" stopOpacity="0.95"/>
+      <stop offset="70%" stopColor="#0d0a14" stopOpacity="0.98"/>
+      <stop offset="100%" stopColor="#251f33" stopOpacity="0.9"/>
+    </linearGradient>
+
+    <!-- Concentrated 48-hr Cold Extraction Ether -->
+    <radialGradient id="voidLiquid" cx="50%" cy="60%" r="50%">
+      <stop offset="0%" stopColor="#4338ca"/>
+      <stop offset="40%" stopColor="#1e1b4b"/>
+      <stop offset="75%" stopColor="#0f0e17"/>
+      <stop offset="100%" stopColor="#050508"/>
+    </radialGradient>
+
+    <!-- Ancient Bronze & Rune Silver Trim -->
+    <linearGradient id="runicSilver" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#475569"/>
+      <stop offset="30%" stopColor="#94a3b8"/>
+      <stop offset="60%" stopColor="#e2e8f0"/>
+      <stop offset="100%" stopColor="#64748b"/>
+    </linearGradient>
+
+    <filter id="shadowDepth" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="25" stdDeviation="30" flood-color="#000" flood-opacity="0.9"/>
+    </filter>
+
+    <filter id="runeGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#voidBg)"/>
+
+  <!-- Alchemical Runic Circle Base -->
+  <g opacity="0.2" stroke="#818cf8" stroke-width="1.2" fill="none">
+    <circle cx="400" cy="550" r="280" stroke-dasharray="6,6"/>
+    <circle cx="400" cy="550" r="230"/>
+    <circle cx="400" cy="550" r="190" stroke-dasharray="4,8"/>
+    <!-- Alchemy Geometry Star -->
+    <polygon points="400,340 582,445 582,655 400,760 218,655 218,445"/>
+    <polygon points="400,760 582,655 582,445 400,340 218,445 218,655" transform="rotate(30 400 550)"/>
+  </g>
+
+  <!-- Cold Mist Spores -->
+  <g filter="url(#runeGlow)" opacity="0.65">
+    <circle cx="260" cy="380" r="3" fill="#818cf8"/>
+    <circle cx="550" cy="340" r="3.5" fill="#a5b4fc"/>
+    <circle cx="210" cy="540" r="2.5" fill="#c7d2fe"/>
+    <circle cx="590" cy="520" r="3" fill="#818cf8"/>
+    <circle cx="330" cy="220" r="2" fill="#a5b4fc"/>
+    <circle cx="480" cy="240" r="2.5" fill="#818cf8"/>
+  </g>
+
+  <!-- Ambient Glow Behind Flask -->
+  <circle cx="400" cy="480" r="260" fill="url(#voidAura)"/>
+
+  <!-- Shadow Under Flask -->
+  <ellipse cx="400" cy="670" rx="190" ry="35" fill="#000" opacity="0.85" filter="url(#shadowDepth)"/>
+
+  <!-- Alchemist Erlenmeyer Flask Vessel (Obsidian Crystal Glass) -->
+  <g filter="url(#shadowDepth)">
+    <!-- Base Foot Rim -->
+    <ellipse cx="400" cy="640" rx="180" ry="38" fill="#0c0717" stroke="url(#runicSilver)" stroke-width="2"/>
+
+    <!-- Main Conical Flask Body -->
+    <path d="M350 240 L220 590 C210 620 250 645 400 645 C550 645 590 620 580 590 L450 240 Z"
+          fill="url(#flaskGlass)" stroke="url(#runicSilver)" stroke-width="2.5"/>
+
+    <!-- Inner Void Liquid Fill -->
+    <path d="M250 560 C240 595 280 625 400 625 C520 625 560 595 550 560 L480 390 C450 380 350 380 320 390 Z"
+          fill="url(#voidLiquid)"/>
+
+    <!-- Void Liquid Surface Ellipse -->
+    <ellipse cx="400" cy="390" rx="90" ry="18" fill="#4338ca" stroke="#818cf8" stroke-width="1.5" opacity="0.8"/>
+
+    <!-- Alchemical Measurement Graduation Lines on Glass -->
+    <g stroke="url(#runicSilver)" stroke-width="1.5" opacity="0.7">
+      <line x1="330" y1="430" x2="360" y2="430"/>
+      <line x1="320" y1="470" x2="360" y2="470"/>
+      <line x1="300" y1="510" x2="350" y2="510"/>
+      <line x1="280" y1="550" x2="340" y2="550"/>
+    </g>
+
+    <!-- Glowing Ancient Runic Seal Etched into Glass Face -->
+    <g transform="translate(400, 520)" filter="url(#runeGlow)" stroke="#a5b4fc" stroke-width="2" fill="none" opacity="0.85">
+      <circle cx="0" cy="0" r="32"/>
+      <polygon points="0,-24 21,12 -21,12"/>
+      <polygon points="0,24 21,-12 -21,-12"/>
+      <circle cx="0" cy="0" r="6" fill="#818cf8"/>
+    </g>
+
+    <!-- Glass Flask Neck -->
+    <rect x="350" y="160" width="100" height="90" fill="url(#flaskGlass)" stroke="url(#runicSilver)" stroke-width="2"/>
+    <ellipse cx="400" cy="160" rx="50" ry="12" fill="#1e1b4b" stroke="url(#runicSilver)" stroke-width="2.5"/>
+
+    <!-- Heavy Cork Stopper & Metal Cage -->
+    <path d="M360 160 L365 110 L435 110 L440 160 Z" fill="#854d0e" stroke="#713f12" stroke-width="1.5"/>
+    <ellipse cx="400" cy="110" rx="35" ry="9" fill="#a16207"/>
+    <!-- Wire Cage -->
+    <path d="M370 160 L375 110" stroke="url(#runicSilver)" stroke-width="1.5"/>
+    <path d="M430 160 L425 110" stroke="url(#runicSilver)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Cold Sub-Zero Vapor Wisps from Flask Neck -->
+  <g opacity="0.45" stroke="#c7d2fe" stroke-linecap="round" fill="none">
+    <path d="M380 140 Q330 90 350 40" stroke-width="2.5" opacity="0.3"/>
+    <path d="M420 135 Q460 85 430 30" stroke-width="3" opacity="0.4"/>
+  </g>
+
+  <!-- Gilded Seal Stamp Badge -->
+  <g transform="translate(680, 120)">
+    <circle cx="0" cy="0" r="48" fill="#0c0717" stroke="url(#runicSilver)" stroke-width="2"/>
+    <circle cx="0" cy="0" r="42" fill="none" stroke="url(#runicSilver)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <text x="0" y="-12" text-anchor="middle" font-family="'Cinzel', serif" font-size="9" font-weight="bold" fill="#e2e8f0" letter-spacing="2">ARCADIA</text>
+    <text x="0" y="4" text-anchor="middle" font-family="'Cinzel', serif" font-size="16" font-weight="bold" fill="#818cf8">✦ 25 GP ✦</text>
+    <text x="0" y="18" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="#a5b4fc" letter-spacing="1">VOID ESSENCE</text>
+  </g>
+</svg>

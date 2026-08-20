@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient: Frosty Northern Charcoal -->
+    <radialGradient id="winterBg" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stopColor="#1e1b26" stopOpacity="0.95"/>
+      <stop offset="50%" stopColor="#100d14" stopOpacity="0.98"/>
+      <stop offset="100%" stopColor="#08060a" stopOpacity="1"/>
+    </radialGradient>
+
+    <!-- Warm Fireplace Ember Glow Behind Cold Goblet -->
+    <radialGradient id="solsticeAura" cx="50%" cy="45%" r="45%">
+      <stop offset="0%" stopColor="#ea580c" stopOpacity="0.3"/>
+      <stop offset="50%" stopColor="#9a3412" stopOpacity="0.1"/>
+      <stop offset="100%" stopColor="#000" stopOpacity="0"/>
+    </radialGradient>
+
+    <!-- Ancient Nord Goblet Metal Gradient -->
+    <linearGradient id="nordGoblet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#57534e"/>
+      <stop offset="35%" stopColor="#292524"/>
+      <stop offset="70%" stopColor="#1c1917"/>
+      <stop offset="100%" stopColor="#44403c"/>
+    </linearGradient>
+
+    <!-- Spiced Hot Dark Chocolate Liquid -->
+    <radialGradient id="cacaoLiquid" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stopColor="#ea580c"/>
+      <stop offset="25%" stopColor="#7c2d12"/>
+      <stop offset="60%" stopColor="#451a03"/>
+      <stop offset="100%" stopColor="#1c0a02"/>
+    </radialGradient>
+
+    <linearGradient id="amberGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#b45309"/>
+      <stop offset="30%" stopColor="#f59e0b"/>
+      <stop offset="60%" stopColor="#fef08a"/>
+      <stop offset="100%" stopColor="#d97706"/>
+    </linearGradient>
+
+    <filter id="shadowDepth" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="25" stdDeviation="30" flood-color="#000" flood-opacity="0.85"/>
+    </filter>
+
+    <filter id="frostGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#winterBg)"/>
+
+  <!-- Frost Crystals & Snowflake Constellations in Background -->
+  <g opacity="0.15" stroke="#e0e7ff" stroke-width="1.2" fill="none" filter="url(#frostGlow)">
+    <circle cx="400" cy="450" r="300"/>
+    <!-- Snowflake Crystals -->
+    <g transform="translate(180, 200)">
+      <line x1="-30" y1="0" x2="30" y2="0"/>
+      <line x1="0" y1="-30" x2="0" y2="30"/>
+      <line x1="-20" y1="-20" x2="20" y2="20"/>
+      <line x1="-20" y1="20" x2="20" y2="-20"/>
+    </g>
+    <g transform="translate(620, 220) scale(0.8)">
+      <line x1="-30" y1="0" x2="30" y2="0"/>
+      <line x1="0" y1="-30" x2="0" y2="30"/>
+      <line x1="-20" y1="-20" x2="20" y2="20"/>
+      <line x1="-20" y1="20" x2="20" y2="-20"/>
+    </g>
+  </g>
+
+  <!-- Ambient Glow Behind Chalice -->
+  <circle cx="400" cy="430" r="260" fill="url(#solsticeAura)"/>
+
+  <!-- Shadow Under Foot -->
+  <ellipse cx="400" cy="670" rx="160" ry="30" fill="#000" opacity="0.85" filter="url(#shadowDepth)"/>
+
+  <!-- Heavy Cast-Iron & Gilded Chalice -->
+  <g filter="url(#shadowDepth)">
+    <!-- Base Pedestal -->
+    <path d="M300 640 C300 620 370 600 370 520 L430 520 C430 600 500 620 500 640 Z"
+          fill="url(#nordGoblet)" stroke="url(#amberGold)" stroke-width="2"/>
+    <ellipse cx="400" cy="640" rx="110" ry="24" fill="#1c1917" stroke="url(#amberGold)" stroke-width="2.5"/>
+
+    <!-- Stem Decorative Knot Ring -->
+    <ellipse cx="400" cy="520" rx="35" ry="12" fill="url(#amberGold)" stroke="#78350f" stroke-width="1.5"/>
+
+    <!-- Goblet Bowl Body -->
+    <path d="M230 380 C230 500 320 520 400 520 C480 520 570 500 570 380 C570 345 530 330 400 330 C270 330 230 345 230 380 Z"
+          fill="url(#nordGoblet)" stroke="url(#amberGold)" stroke-width="2.5"/>
+
+    <!-- Winter Dragon Horn Filigree on Bowl -->
+    <path d="M260 410 Q400 450 540 410" stroke="url(#amberGold)" stroke-width="2" fill="none"/>
+    <circle cx="400" cy="430" r="6" fill="#f59e0b"/>
+
+    <!-- Lip Rim Gold Band -->
+    <ellipse cx="400" cy="340" rx="170" ry="42" fill="#292524" stroke="url(#amberGold)" stroke-width="3"/>
+
+    <!-- Spiced Molten Chocolate Liquid Surface -->
+    <ellipse cx="400" cy="346" rx="156" ry="36" fill="url(#cacaoLiquid)"/>
+  </g>
+
+  <!-- Ingredients on Surface: Cinnamon Quill, Candied Orange Wheel, Star Anise -->
+  <g filter="url(#shadowDepth)">
+    <!-- Candied Orange Wheel Slice resting on rim -->
+    <g transform="translate(510, 310) rotate(25)">
+      <circle cx="0" cy="0" r="42" fill="#f97316" stroke="#ea580c" stroke-width="2"/>
+      <circle cx="0" cy="0" r="36" fill="#fb923c"/>
+      <circle cx="0" cy="0" r="32" fill="#fdba74"/>
+      <!-- Orange Segments -->
+      <g stroke="#ffffff" stroke-width="1.5" opacity="0.6">
+        <line x1="-30" y1="0" x2="30" y2="0"/>
+        <line x1="0" y1="-30" x2="0" y2="30"/>
+        <line x1="-21" y1="-21" x2="21" y2="21"/>
+        <line x1="-21" y1="21" x2="21" y2="-21"/>
+      </g>
+    </g>
+
+    <!-- Whole Cinnamon Quill Stick dipping in liquid -->
+    <g transform="translate(320, 320) rotate(-35)">
+      <rect x="-10" y="-70" width="22" height="140" rx="6" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+      <line x1="-3" y1="-65" x2="-3" y2="65" stroke="#9a3412" stroke-width="2"/>
+      <line x1="4" y1="-65" x2="4" y2="65" stroke="#b45309" stroke-width="1.5"/>
+    </g>
+
+    <!-- Star Anise Seed Pod floating -->
+    <g transform="translate(380, 350) scale(0.9)" fill="#451a03" stroke="#78350f" stroke-width="1">
+      <ellipse cx="0" cy="-15" rx="5" ry="12"/>
+      <ellipse cx="12" cy="-9" rx="5" ry="12" transform="rotate(45 12 -9)"/>
+      <ellipse cx="15" cy="4" rx="12" ry="5"/>
+      <ellipse cx="9" cy="14" rx="5" ry="12" transform="rotate(-45 9 14)"/>
+      <ellipse cx="-9" cy="14" rx="5" ry="12" transform="rotate(45 -9 14)"/>
+      <ellipse cx="-15" cy="4" rx="12" ry="5"/>
+      <ellipse cx="-12" cy="-9" rx="5" ry="12" transform="rotate(-45 -12 -9)"/>
+      <circle cx="0" cy="0" r="6" fill="#78350f"/>
+    </g>
+  </g>
+
+  <!-- Spiced Fragrant Warm Steam -->
+  <g opacity="0.4" stroke="#fdba74" stroke-linecap="round" fill="none">
+    <path d="M370 280 Q340 190 380 120 T360 40" stroke-width="3" opacity="0.3"/>
+    <path d="M430 270 Q460 180 420 110 T450 30" stroke-width="3.5" opacity="0.4"/>
+  </g>
+
+  <!-- Gilded Seal Stamp Badge -->
+  <g transform="translate(680, 120)">
+    <circle cx="0" cy="0" r="48" fill="#100d14" stroke="url(#amberGold)" stroke-width="2"/>
+    <circle cx="0" cy="0" r="42" fill="none" stroke="url(#amberGold)" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <text x="0" y="-12" text-anchor="middle" font-family="'Cinzel', serif" font-size="9" font-weight="bold" fill="#f59e0b" letter-spacing="2">ARCADIA</text>
+    <text x="0" y="4" text-anchor="middle" font-family="'Cinzel', serif" font-size="16" font-weight="bold" fill="#fef08a">✦ 24 GP ✦</text>
+    <text x="0" y="18" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="bold" fill="#f97316" letter-spacing="1">SOLSTICE</text>
+  </g>
+</svg>

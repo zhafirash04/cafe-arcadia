@@ -14,7 +14,7 @@ const CartographyMap = dynamic(
 
 export default function CartographyPage() {
   return (
-    <div className="pt-24">
+    <div className="pt-20 md:pt-24 min-h-screen bg-bg-dark text-text-dark max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
       <CartographyMap />
     </div>
   );

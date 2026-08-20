@@ -1,13 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&family=Uncial+Antiqua&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap');
 
 :root {
   --font-cinzel: 'Cinzel', serif;
   --font-playfair: 'Playfair Display', serif;
   --font-lato: 'Lato', sans-serif;
+  --font-uncial: 'Uncial Antiqua', serif;
 }
 
 html {
@@ -143,6 +144,56 @@ html.light ::-webkit-scrollbar-thumb:hover {
     box-shadow: 0 0 15px rgba(198, 168, 124, 0.4);
   }
 
+  .onyx-editorial-border {
+    border-bottom: 1px solid rgba(198, 168, 124, 0.15);
+  }
+
+  .arcadia-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    background-color: #C6A87C;
+    color: #120F0D;
+    font-family: var(--font-cinzel), serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid #C6A87C;
+    border-radius: 2px;
+  }
+
+  .arcadia-btn-primary:hover {
+    background-color: transparent;
+    color: #C6A87C;
+    box-shadow: 0 0 25px rgba(198, 168, 124, 0.25);
+  }
+
+  .arcadia-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    background-color: transparent;
+    color: #EAE0D5;
+    font-family: var(--font-cinzel), serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(234, 224, 213, 0.3);
+    border-radius: 2px;
+  }
+
+  .arcadia-btn-outline:hover {
+    border-color: #C6A87C;
+    color: #C6A87C;
+    background-color: rgba(198, 168, 124, 0.05);
+  }
+
   @keyframes shimmer {
     0% { transform: translateX(-100%); }
     100% { transform: translateX(100%); }
@@ -150,6 +201,204 @@ html.light ::-webkit-scrollbar-thumb:hover {
   .animate-shimmer {
     animation: shimmer 1.5s ease-in-out infinite;
   }
+}
+
+/* Illuminated drop cap */
+.drop-cap::first-letter {
+  font-family: var(--font-uncial), var(--font-cinzel), serif;
+  font-size: 4em;
+  float: left;
+  line-height: 0.8;
+  padding-right: 0.25em;
+  color: #C6A87C;
+  text-shadow: 0 0 20px rgba(198, 168, 124, 0.3);
+}
+
+/* Ornate corner frame */
+.ornate-frame {
+  position: relative;
+}
+.ornate-frame::before,
+.ornate-frame::after {
+  content: '';
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-color: rgba(198, 168, 124, 0.25);
+  pointer-events: none;
+}
+.ornate-frame::before {
+  top: -4px;
+  left: -4px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  border-top-left-radius: 8px;
+}
+.ornate-frame::after {
+  bottom: -4px;
+  right: -4px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  border-bottom-right-radius: 8px;
+}
+
+/* Heraldic divider */
+.heraldic-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.heraldic-divider::before,
+.heraldic-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(198, 168, 124, 0.4), transparent);
+}
+.heraldic-divider .divider-diamond {
+  width: 8px;
+  height: 8px;
+  background: #C6A87C;
+  transform: rotate(45deg);
+  opacity: 0.5;
+}
+
+/* Ember particle base */
+.ember-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #C6A87C;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Parchment texture via CSS */
+.parchment-bg {
+  background-color: #1a1614;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(198, 168, 124, 0.02) 40px,
+      rgba(198, 168, 124, 0.02) 41px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(198, 168, 124, 0.02) 40px,
+      rgba(198, 168, 124, 0.02) 41px
+    );
+}
+
+/* Wax seal stamp */
+.wax-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #C6A87C, #8B4513);
+  border: 2px solid #8B4513;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+.wax-seal::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Candle flicker glow */
+@keyframes candle-flicker {
+  0%, 100% { opacity: 0.8; transform: scaleY(1); }
+  25% { opacity: 0.6; transform: scaleY(0.95) scaleX(1.02); }
+  50% { opacity: 0.9; transform: scaleY(1.05) scaleX(0.98); }
+  75% { opacity: 0.7; transform: scaleY(0.98); }
+}
+.animate-candle {
+  animation: candle-flicker 2s ease-in-out infinite;
+}
+
+/* Ember floating */
+@keyframes ember-float {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-300px) scale(1) translateX(30px);
+  }
+}
+.animate-ember {
+  animation: ember-float 4s ease-out infinite;
+}
+
+/* Slow sheen sweep for gilded text */
+@keyframes gilded-sheen {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.gilded-text {
+  background: linear-gradient(90deg, #C6A87C, #EDE0C8, #C6A87C, #8B6914, #C6A87C);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gilded-sheen 6s linear infinite;
+}
+
+/* Gothic arch shape utility */
+.gothic-arch {
+  clip-path: polygon(8% 0%, 92% 0%, 100% 6%, 100% 100%, 0% 100%, 0% 6%);
+}
+
+/* Ornate horizontal rule */
+.ornate-hr {
+  border: none;
+  height: 24px;
+  background: transparent;
+  position: relative;
+  overflow: visible;
+}
+.ornate-hr::before {
+  content: '✦ ✦ ✦';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(198, 168, 124, 0.3);
+  font-size: 10px;
+  letter-spacing: 1em;
+  padding: 0 1em;
+  background: #120F0D;
+}
+.ornate-hr::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(198, 168, 124, 0.2), transparent);
 }
 
 /* Noise overlay */

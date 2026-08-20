@@ -1,37 +1,156 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" fill="#C6A87C">
-  <!-- Castle top - flag -->
-  <rect x="95" y="0" width="4" height="30"/>
-  <polygon points="99,5 99,18 115,11.5"/>
-  
-  <!-- Castle tower top -->
-  <polygon points="80,30 120,30 115,45 85,45"/>
-  
-  <!-- Castle tower windows -->
-  <rect x="70" y="45" width="60" height="50" rx="2"/>
-  <rect x="82" y="50" width="8" height="15" rx="4" fill="#120F0D"/>
-  <rect x="96" y="50" width="8" height="15" rx="4" fill="#120F0D"/>
-  <rect x="110" y="50" width="8" height="15" rx="4" fill="#120F0D"/>
-  
-  <!-- Castle body -->
-  <rect x="60" y="95" width="80" height="45" rx="2"/>
-  <rect x="68" y="100" width="10" height="18" rx="5" fill="#120F0D"/>
-  <rect x="83" y="100" width="10" height="18" rx="5" fill="#120F0D"/>
-  <rect x="98" y="100" width="10" height="18" rx="5" fill="#120F0D"/>
-  <rect x="113" y="100" width="10" height="18" rx="5" fill="#120F0D"/>
-  
-  <!-- Castle battlements -->
-  <rect x="55" y="88" width="15" height="12"/>
-  <rect x="75" y="88" width="15" height="12"/>
-  <rect x="95" y="88" width="15" height="12"/>
-  <rect x="115" y="88" width="15" height="12"/>
-  <rect x="135" y="88" width="12" height="12"/>
-  
-  <!-- Coffee bean - right side -->
-  <ellipse cx="120" cy="185" rx="55" ry="70" transform="rotate(15, 120, 185)"/>
-  
-  <!-- Coffee bean crease -->
-  <path d="M 95 130 Q 105 185 115 240" stroke="#120F0D" stroke-width="6" fill="none" stroke-linecap="round"/>
-  
-  <!-- Overlap: castle sits on top of bean -->
-  <rect x="60" y="130" width="55" height="15" fill="#C6A87C"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <!-- Rich Metallic Gold Linear Gradients -->
+    <linearGradient id="arcadiaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#DFBA73"/>
+      <stop offset="30%" stopColor="#F5E2B3"/>
+      <stop offset="60%" stopColor="#C6A87C"/>
+      <stop offset="85%" stopColor="#967240"/>
+      <stop offset="100%" stopColor="#5E431E"/>
+    </linearGradient>
+
+    <linearGradient id="goldHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#C6A87C"/>
+      <stop offset="50%" stopColor="#FFF2D4"/>
+      <stop offset="100%" stopColor="#967240"/>
+    </linearGradient>
+
+    <!-- Obsidian & Hearthfire Core Gradient -->
+    <radialGradient id="hearthCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stopColor="#1E1915" stopOpacity="0.95"/>
+      <stop offset="70%" stopColor="#120F0D" stopOpacity="0.98"/>
+      <stop offset="100%" stopColor="#0B0908" stopOpacity="1"/>
+    </radialGradient>
+
+    <!-- Subtle Golden Glow Filter -->
+    <filter id="royalGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#C6A87C" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Guild Seal Outer Ring -->
+  <circle cx="200" cy="200" r="190" fill="url(#hearthCore)" stroke="url(#arcadiaGold)" stroke-width="4" filter="url(#royalGlow)"/>
+
+  <!-- Concentric Filigree Circle & Star Accents -->
+  <circle cx="200" cy="200" r="176" fill="none" stroke="url(#arcadiaGold)" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <circle cx="200" cy="200" r="166" fill="none" stroke="url(#arcadiaGold)" stroke-width="2"/>
+
+  <!-- 4 Cardinal Realm Runes / Diamonds -->
+  <g fill="url(#arcadiaGold)">
+    <!-- North -->
+    <polygon points="200,16 206,24 200,32 194,24"/>
+    <!-- South -->
+    <polygon points="200,368 206,376 200,384 194,376"/>
+    <!-- East -->
+    <polygon points="384,200 376,206 368,200 376,194"/>
+    <!-- West -->
+    <polygon points="32,200 24,206 16,200 24,194"/>
+    <!-- Diagonal Minor Sparks -->
+    <circle cx="78" cy="78" r="2.5"/>
+    <circle cx="322" cy="78" r="2.5"/>
+    <circle cx="78" cy="322" r="2.5"/>
+    <circle cx="322" cy="322" r="2.5"/>
+  </g>
+
+  <!-- Central Heraldic Shield / Crest Outline -->
+  <g filter="url(#royalGlow)">
+    <path d="M 200 52
+             C 275 52, 320 85, 320 170
+             C 320 265, 200 338, 200 338
+             C 200 338, 80 265, 80 170
+             C 80 85, 125 52, 200 52 Z"
+          fill="#161311"
+          stroke="url(#arcadiaGold)"
+          stroke-width="3"/>
+
+    <!-- Shield Inner Inset Frame -->
+    <path d="M 200 62
+             C 265 62, 306 92, 306 168
+             C 306 250, 200 318, 200 318
+             C 200 318, 94 250, 94 168
+             C 94 92, 135 62, 200 62 Z"
+          fill="none"
+          stroke="url(#arcadiaGold)"
+          stroke-width="1.2"
+          stroke-dasharray="4,3"/>
+  </g>
+
+  <!-- Heraldic Motif: High Fantasy Dragon & Phoenix Wings / Coffee Chalice Flames -->
+  <g fill="none" stroke="url(#arcadiaGold)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left Wing Flourish -->
+    <path d="M 125 155 C 105 120, 130 90, 160 100 C 135 115, 140 145, 155 160 C 130 170, 120 190, 128 215" stroke-width="2.2"/>
+    <path d="M 112 135 C 125 110, 148 105, 168 115" stroke-width="1.5"/>
+
+    <!-- Right Wing Flourish -->
+    <path d="M 275 155 C 295 120, 270 90, 240 100 C 265 115, 260 145, 245 160 C 270 170, 280 190, 272 215" stroke-width="2.2"/>
+    <path d="M 288 135 C 275 110, 252 105, 232 115" stroke-width="1.5"/>
+  </g>
+
+  <!-- Imperial Crown of Arcadia atop the Chalice -->
+  <g fill="url(#arcadiaGold)" stroke="url(#goldHighlight)" stroke-width="1" filter="url(#royalGlow)">
+    <path d="M 160 120 L 170 88 L 188 106 L 200 75 L 212 106 L 230 88 L 240 120 C 215 115, 185 115, 160 120 Z"/>
+    <!-- Crown Jewels -->
+    <circle cx="200" cy="74" r="3" fill="#FFF2D4"/>
+    <circle cx="170" cy="87" r="2.5" fill="#FFF2D4"/>
+    <circle cx="230" cy="87" r="2.5" fill="#FFF2D4"/>
+    <circle cx="200" cy="112" r="2.5" fill="#120F0D"/>
+  </g>
+
+  <!-- Sacred Chalice & Radiant Brew Hearth -->
+  <g filter="url(#royalGlow)">
+    <!-- Golden Chalice Bowl -->
+    <path d="M 152 145
+             C 152 210, 180 232, 200 234
+             C 220 232, 248 210, 248 145
+             C 220 152, 180 152, 152 145 Z"
+          fill="url(#hearthCore)"
+          stroke="url(#arcadiaGold)"
+          stroke-width="2.5"/>
+
+    <!-- Chalice Rim Accent -->
+    <ellipse cx="200" cy="146" rx="48" ry="8" fill="none" stroke="url(#goldHighlight)" stroke-width="2"/>
+
+    <!-- Sacred Coffee Bean Core Inset in Chalice -->
+    <g transform="translate(200, 185)">
+      <!-- Whole Sacred Bean Body -->
+      <path d="M 0 -24 C 18 -24, 26 -6, 24 12 C 22 26, 8 32, 0 32 C -8 32, -22 26, -24 12 C -26 -6, -18 -24, 0 -24 Z"
+            fill="url(#arcadiaGold)" stroke="url(#goldHighlight)" stroke-width="1.5"/>
+      <!-- S-Curved Alchemy Flame Crease -->
+      <path d="M 0 -20 Q 8 -6 0 5 Q -8 16 0 28"
+            fill="none" stroke="#120F0D" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- Core Ember Glow Point -->
+      <circle cx="1" cy="4" r="2" fill="#FFF2D4"/>
+    </g>
+
+    <!-- Chalice Stem & Royal Base -->
+    <path d="M 194 234 L 194 266 L 175 282 L 225 282 L 206 266 L 206 234 Z"
+          fill="url(#arcadiaGold)" stroke="url(#goldHighlight)" stroke-width="1.5"/>
+    <rect x="170" y="282" width="60" height="6" rx="2" fill="url(#arcadiaGold)" stroke="url(#goldHighlight)" stroke-width="1"/>
+  </g>
+
+  <!-- Mystical Rising Steam / Twin Flame Wisps -->
+  <g fill="none" stroke="url(#goldHighlight)" stroke-linecap="round" opacity="0.85">
+    <path d="M 188 138 Q 180 120 192 105" stroke-width="1.8"/>
+    <path d="M 200 138 Q 206 116 198 96" stroke-width="2"/>
+    <path d="M 212 138 Q 220 120 208 105" stroke-width="1.8"/>
+  </g>
+
+  <!-- Guild Motto Banner / Ribbon at Bottom -->
+  <g filter="url(#royalGlow)">
+    <path d="M 110 320
+             L 140 310 L 200 316 L 260 310 L 290 320
+             L 280 342 L 200 336 L 120 342 Z"
+          fill="#1C1714" stroke="url(#arcadiaGold)" stroke-width="1.5"/>
+
+    <!-- Ribbon Notches -->
+    <polygon points="110,320 120,342 98,332" fill="#0E0C0B" stroke="url(#arcadiaGold)" stroke-width="1"/>
+    <polygon points="290,320 280,342 302,332" fill="#0E0C0B" stroke="url(#arcadiaGold)" stroke-width="1"/>
+  </g>
+
+  <!-- Runic Lettering / Micro-Stars inside Ribbon -->
+  <g fill="url(#arcadiaGold)">
+    <circle cx="160" cy="326" r="2"/>
+    <polygon points="200,320 204,326 200,332 196,326"/>
+    <circle cx="240" cy="326" r="2"/>
+  </g>
 </svg>

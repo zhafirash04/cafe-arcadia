@@ -3,6 +3,15 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Region } from "@/lib/cartographyData";
+import {
+  X,
+  Mountain,
+  SunMedium,
+  Calendar,
+  Sparkles,
+  ArrowRight,
+  Compass,
+} from "lucide-react";
 
 interface ChroniclePanelProps {
   region: Region | null;
@@ -14,165 +23,103 @@ export default function ChroniclePanel({ region, onClose }: ChroniclePanelProps)
     <AnimatePresence>
       {region && (
         <motion.aside
-          initial={{ x: 340, opacity: 0 }}
+          initial={{ x: 420, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
-          exit={{ x: 340, opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="fixed right-0 top-0 h-full w-[340px] md:w-[340px] max-md:w-full z-50 overflow-y-auto shadow-2xl"
-          style={{ background: "#f0ddb0", color: "#2c1a0e" }}
+          exit={{ x: 420, opacity: 0 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed right-0 top-0 h-full w-[400px] max-w-[90vw] z-50 overflow-y-auto bg-gradient-to-b from-[#161210] via-[#120F0D] to-[#0A0807] border-l border-primary/30 text-text-dark shadow-[-20px_0_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl"
         >
-          {/* Close button — wax seal style */}
-          <button
-            onClick={onClose}
-            aria-label="Close chronicle"
-            className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center font-display font-bold text-sm transition-all hover:scale-110"
-            style={{
-              background: "#8b2500",
-              color: "#f0ddb0",
-              border: "2px solid #c4a035",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.4)",
-            }}
-          >
-            ✕
-          </button>
-
-          <div className="p-6 pt-16">
-            {/* Fantasy region name */}
-            <h2
-              className="font-display font-bold text-2xl leading-tight mb-1"
-              style={{ color: "#2c1a0e" }}
+          {/* Header Banner & Close Button */}
+          <div className="relative p-6 pt-16 border-b border-primary/20 bg-gradient-to-b from-primary/10 to-transparent">
+            {/* Close Button */}
+            <button
+              onClick={onClose}
+              aria-label="Close chronicle"
+              className="absolute top-5 right-5 w-9 h-9 rounded-full flex items-center justify-center bg-[#1A1513] border border-primary/30 text-primary hover:border-primary hover:bg-primary/20 transition-all cursor-pointer shadow-lg"
             >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-[10px] font-display font-semibold uppercase tracking-[0.25em] mb-3">
+              <Compass className="w-3 h-3 text-primary animate-pulse" />
+              <span>{region.realOrigin} Territory</span>
+            </div>
+
+            <h2 className="font-display font-bold text-2xl text-white leading-tight mb-1">
               {region.fantasyName}
             </h2>
 
-            {/* Real origin */}
-            <p className="font-serif italic text-sm mb-4" style={{ color: "#5a3e28" }}>
-              Known in the mortal realm as: <em>{region.realOrigin}</em>
+            <p className="font-serif italic text-xs text-gray-400">
+              Preserved in the Royal Archives of Café Arcadia
             </p>
+          </div>
 
-            {/* Decorative vine divider */}
-            <svg
-              viewBox="0 0 300 20"
-              className="w-full mb-4 opacity-60"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0 10 Q30 2 60 10 Q90 18 120 10 Q150 2 180 10 Q210 18 240 10 Q270 2 300 10"
-                fill="none"
-                stroke="#c4a035"
-                strokeWidth="1.5"
-              />
-              <circle cx="60" cy="10" r="2.5" fill="#c4a035" />
-              <circle cx="150" cy="10" r="3" fill="#c4a035" />
-              <circle cx="240" cy="10" r="2.5" fill="#c4a035" />
-            </svg>
+          {/* Content Body */}
+          <div className="p-6 space-y-6">
+            {/* Alchemical Flavor Profile */}
+            <div className="p-4 rounded-xl bg-black/40 border border-primary/25 shadow-inner">
+              <div className="flex items-center gap-2 text-primary font-display text-[10px] font-bold uppercase tracking-[0.25em] mb-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Terroir Flavor Runes</span>
+              </div>
+              <p className="font-serif italic text-base text-white/90">
+                {region.tasteProfile}
+              </p>
+            </div>
 
-            {/* Elevation */}
-            <div className="flex items-start gap-2 mb-3">
-              <svg viewBox="0 0 20 20" className="w-4 h-4 flex-shrink-0 mt-0.5" fill="#8b4a00">
-                <path d="M10 2 L18 18 H2 Z" />
-                <path d="M6 14 L10 8 L14 14" fill="#c4a035" />
-              </svg>
-              <div>
-                <span
-                  className="font-display text-[10px] uppercase tracking-widest block"
-                  style={{ color: "#8b4a00" }}
-                >
-                  Elevation
-                </span>
-                <span className="font-serif text-sm" style={{ color: "#2c1a0e" }}>
+            {/* Geographical Specs Grid */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="p-3.5 rounded-xl bg-[#181412] border border-primary/15">
+                <div className="flex items-center gap-1.5 text-primary text-[9px] font-display uppercase tracking-widest mb-1">
+                  <Mountain className="w-3.5 h-3.5" />
+                  <span>Altitude</span>
+                </div>
+                <span className="text-xs font-sans text-gray-200 font-medium leading-snug block">
                   {region.elevation}
                 </span>
               </div>
-            </div>
 
-            {/* Climate */}
-            <div className="flex items-start gap-2 mb-3">
-              <svg viewBox="0 0 20 20" className="w-4 h-4 flex-shrink-0 mt-0.5" fill="#8b4a00">
-                <ellipse cx="10" cy="12" rx="7" ry="5" />
-                <ellipse cx="7" cy="10" rx="5" ry="4" />
-                <ellipse cx="13" cy="10" rx="5" ry="4" />
-              </svg>
-              <div>
-                <span
-                  className="font-display text-[10px] uppercase tracking-widest block"
-                  style={{ color: "#8b4a00" }}
-                >
-                  Climate
-                </span>
-                <span className="font-serif text-sm" style={{ color: "#2c1a0e" }}>
+              <div className="p-3.5 rounded-xl bg-[#181412] border border-primary/15">
+                <div className="flex items-center gap-1.5 text-primary text-[9px] font-display uppercase tracking-widest mb-1">
+                  <SunMedium className="w-3.5 h-3.5" />
+                  <span>Climate</span>
+                </div>
+                <span className="text-xs font-sans text-gray-200 font-medium leading-snug block">
                   {region.climate}
                 </span>
               </div>
-            </div>
 
-            {/* Harvest Season */}
-            <div className="flex items-start gap-2 mb-3">
-              <svg viewBox="0 0 20 20" className="w-4 h-4 flex-shrink-0 mt-0.5" fill="#8b4a00">
-                <path d="M10 2 C10 2 16 8 16 13 A6 6 0 0 1 4 13 C4 8 10 2 10 2Z" />
-                <path d="M10 6 C10 6 14 11 14 13 A4 4 0 0 1 6 13 C6 11 10 6 10 6Z" fill="#c4a035" />
-              </svg>
-              <div>
-                <span
-                  className="font-display text-[10px] uppercase tracking-widest block"
-                  style={{ color: "#8b4a00" }}
-                >
-                  Harvest Season
-                </span>
-                <span className="font-serif text-sm" style={{ color: "#2c1a0e" }}>
+              <div className="col-span-2 p-3.5 rounded-xl bg-[#181412] border border-primary/15">
+                <div className="flex items-center gap-1.5 text-primary text-[9px] font-display uppercase tracking-widest mb-1">
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>Harvest Cycle</span>
+                </div>
+                <span className="text-xs font-sans text-gray-200 font-medium leading-snug block">
                   {region.harvestSeason}
                 </span>
               </div>
             </div>
 
-            {/* Taste Profile */}
-            <div className="flex items-start gap-2 mb-5">
-              <svg viewBox="0 0 20 20" className="w-4 h-4 flex-shrink-0 mt-0.5" fill="#8b4a00">
-                <path d="M8 2 L12 2 L13 8 C15 8 17 10 17 13 C17 16 15 18 10 18 C5 18 3 16 3 13 C3 10 5 8 7 8 Z" />
-                <circle cx="10" cy="13" r="3" fill="#c4a035" />
-              </svg>
-              <div>
-                <span
-                  className="font-display text-[10px] uppercase tracking-widest block"
-                  style={{ color: "#8b4a00" }}
-                >
-                  Taste Profile
-                </span>
-                <span className="font-serif text-sm italic" style={{ color: "#2c1a0e" }}>
-                  {region.tasteProfile}
-                </span>
-              </div>
-            </div>
-
-            {/* Lore with drop cap */}
-            <div
-              className="mb-6 p-4 rounded-lg"
-              style={{ background: "rgba(196,160,53,0.1)", borderLeft: "3px solid #c4a035" }}
-            >
-              <p className="font-serif text-sm leading-relaxed" style={{ color: "#2c1a0e" }}>
-                <span
-                  className="float-left font-display font-bold mr-1 leading-none"
-                  style={{ fontSize: "2.8rem", color: "#8b2500", lineHeight: "0.8" }}
-                >
-                  {region.lore.trim().charAt(0)}
-                </span>
-                {region.lore.trim().slice(1)}
+            {/* Narrative Lore */}
+            <div className="p-4 rounded-xl bg-[#14100E] border-l-2 border-primary/60 border border-primary/15">
+              <span className="block text-[10px] font-display uppercase tracking-[0.25em] text-primary/80 mb-2">
+                Monastic Chronicle
+              </span>
+              <p className="font-serif text-sm text-gray-300 leading-relaxed drop-cap">
+                {region.lore.trim()}
               </p>
             </div>
 
-            {/* CTA */}
-            <Link
-              href={region.brewPath}
-              className="block w-full text-center py-3 px-6 font-display font-bold text-xs uppercase tracking-widest transition-all hover:scale-[1.02] rounded-full"
-              style={{
-                background: "#8b2500",
-                color: "#f0ddb0",
-                border: "2px solid #c4a035",
-                boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
-              }}
-            >
-              View {region.brew} in the Codex →
-            </Link>
+            {/* Sacred Roast Link CTA */}
+            <div className="pt-2">
+              <Link
+                href={region.brewPath}
+                className="group relative flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-xs bg-gradient-to-r from-primary via-[#D4B98E] to-primary text-bg-dark font-display text-xs font-bold uppercase tracking-[0.22em] shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all"
+              >
+                <span>Examine {region.brew} In Codex</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
           </div>
         </motion.aside>
       )}

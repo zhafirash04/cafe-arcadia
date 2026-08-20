@@ -28,116 +28,107 @@ export default function RegionPath({
     onHover(null);
   };
 
-  // Generate terrain texture pattern ID based on region type
-  const getTerrainGradient = () => {
-    const baseColor = isHovered || isSelected ? region.hoverColor : region.color;
-    return baseColor;
-  };
-
   return (
-    <g>
+    <g
+      className="cursor-pointer transition-all duration-300"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onClick={() => onClick(region)}
+    >
       <defs>
-        {/* Enhanced shadow with blur */}
-        <filter id={`shadow-${region.id}`} x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="2" dy="3" stdDeviation="4" floodColor="#000000" floodOpacity="0.6" />
-        </filter>
-        
-        {/* Terrain texture overlay */}
-        <filter id={`terrain-${region.id}`} x="0%" y="0%" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise" />
-          <feColorMatrix type="matrix" 
-            values="0 0 0 0 0.1
-                    0 0 0 0 0.08
-                    0 0 0 0 0.05
-                    0 0 0 0.15 0" 
-            result="colorNoise" />
-          <feBlend in="SourceGraphic" in2="colorNoise" mode="overlay" />
+        {/* Glow filter for active/hovered state */}
+        <filter id={`glow-${region.id}`} x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
         </filter>
 
-        {/* Radial gradient for 3D terrain effect */}
-        <radialGradient id={`grad-${region.id}`} cx="30%" cy="30%" r="70%" fx="25%" fy="25%">
-          <stop offset="0%" stopColor={isHovered || isSelected ? region.hoverColor : region.color} stopOpacity="1" />
-          <stop offset="60%" stopColor={region.color} stopOpacity="1" />
-          <stop offset="100%" stopColor="#000000" stopOpacity="0.3" />
+        {/* 3D Radial Depth */}
+        <radialGradient id={`terrainGrad-${region.id}`} cx="40%" cy="40%" r="65%">
+          <stop
+            offset="0%"
+            stopColor={isHovered || isSelected ? region.hoverColor : region.color}
+            stopOpacity="1"
+          />
+          <stop offset="60%" stopColor={region.color} stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#0B0908" stopOpacity="0.75" />
         </radialGradient>
-
-        {/* Inner highlight for elevation effect */}
-        <linearGradient id={`highlight-${region.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.15" />
-          <stop offset="50%" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="100%" stopColor="#000000" stopOpacity="0.2" />
-        </linearGradient>
       </defs>
 
-      {/* Base landmass with shadow */}
-      <path
-        d={region.path}
-        fill={`url(#grad-${region.id})`}
-        stroke="#1a0f07"
-        strokeWidth="2"
-        strokeLinejoin="round"
-        filter={`url(#shadow-${region.id})`}
-        style={{
-          transition: "all 0.3s ease",
-          cursor: "pointer",
-        }}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onClick={() => onClick(region)}
-      />
-
-      {/* Terrain texture overlay */}
-      <path
-        d={region.path}
-        fill={getTerrainGradient()}
-        filter={`url(#terrain-${region.id})`}
-        opacity="0.4"
-        pointerEvents="none"
-        style={{
-          transition: "opacity 0.3s ease",
-        }}
-      />
-
-      {/* Highlight overlay for 3D effect */}
-      <path
-        d={region.path}
-        fill={`url(#highlight-${region.id})`}
-        pointerEvents="none"
-        style={{
-          transition: "opacity 0.3s ease",
-        }}
-      />
-
-      {/* Coastline detail - inner border */}
-      <path
-        d={region.path}
-        fill="none"
-        stroke={isHovered || isSelected ? "#ffd700" : "#c4a035"}
-        strokeWidth="0.8"
-        strokeOpacity={isHovered || isSelected ? "0.6" : "0.25"}
-        strokeLinejoin="round"
-        pointerEvents="none"
-        transform="scale(0.96) translate(12, 8)"
-        style={{
-          transition: "all 0.3s ease",
-        }}
-      />
-
-      {/* Glow effect on hover/select */}
+      {/* 1. Ambient Outer Halo when selected/hovered */}
       {(isHovered || isSelected) && (
         <path
           d={region.path}
           fill="none"
-          stroke="#ffd700"
-          strokeWidth="3"
-          strokeOpacity="0.3"
-          strokeLinejoin="round"
+          stroke="#C6A87C"
+          strokeWidth="8"
+          strokeOpacity="0.4"
+          filter={`url(#glow-${region.id})`}
           pointerEvents="none"
-          style={{
-            filter: "blur(4px)",
-          }}
         />
       )}
+
+      {/* 2. Base Landmass with Depth Shading */}
+      <path
+        d={region.path}
+        fill={`url(#terrainGrad-${region.id})`}
+        stroke={isHovered || isSelected ? "#E5D3B3" : "#C6A87C"}
+        strokeWidth={isHovered || isSelected ? "2.5" : "1.2"}
+        strokeOpacity={isHovered || isSelected ? "1" : "0.5"}
+        strokeLinejoin="round"
+        style={{
+          filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.8))",
+          transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+        }}
+      />
+
+      {/* 3. Concentric Medieval Topographic Rings */}
+      <path
+        d={region.path}
+        fill="none"
+        stroke="#C6A87C"
+        strokeWidth="0.7"
+        strokeOpacity={isHovered || isSelected ? "0.6" : "0.2"}
+        strokeDasharray="4,3"
+        pointerEvents="none"
+        transform={`translate(${region.position.x * 0.03}, ${region.position.y * 0.03}) scale(0.96)`}
+      />
+
+      {/* 4. Capital Beacon Sigil Indicator at territory center */}
+      <g transform={`translate(${region.position.x}, ${region.position.y})`} pointerEvents="none">
+        {/* Pulsing Beacon Ring */}
+        <circle
+          cx="0"
+          cy="0"
+          r={isHovered || isSelected ? "14" : "9"}
+          fill="none"
+          stroke="#C6A87C"
+          strokeWidth="1"
+          strokeOpacity={isHovered || isSelected ? "0.8" : "0.35"}
+          className="animate-ping origin-center"
+          style={{ animationDuration: isHovered || isSelected ? "1.8s" : "3.5s" }}
+        />
+
+        {/* Outer Ring */}
+        <circle
+          cx="0"
+          cy="0"
+          r="7"
+          fill="#14100E"
+          stroke={isHovered || isSelected ? "#E5D3B3" : "#C6A87C"}
+          strokeWidth="1.5"
+        />
+
+        {/* Center Illuminated Ember */}
+        <circle
+          cx="0"
+          cy="0"
+          r="3"
+          fill={isHovered || isSelected ? "#FFF5E6" : "#C6A87C"}
+          style={{
+            filter: "drop-shadow(0 0 6px rgba(198,168,124,0.9))",
+          }}
+        />
+      </g>
     </g>
   );
 }

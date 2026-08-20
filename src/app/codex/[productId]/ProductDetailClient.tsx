@@ -7,6 +7,7 @@ import { ArrowLeft, ShoppingBag, Flame, MapPin, Scroll, Lightbulb } from "lucide
 import { useCart } from "@/context/CartContext";
 import { Product } from "@/lib/products";
 import { drinkSVGMap } from "@/components/codex/DrinkSVGs";
+import AlchemicalRadarMatrix from "@/components/codex/AlchemicalRadarMatrix";
 
 interface Props {
   product: Product;
@@ -170,7 +171,7 @@ export default function ProductDetailClient({ product }: Props) {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={handleAddToCart}
-              className="w-full sm:w-auto flex items-center justify-center gap-3 px-10 py-4 bg-primary text-bg-dark font-display font-bold text-sm uppercase tracking-widest rounded-sm hover:bg-white transition-colors"
+              className="w-full sm:w-auto flex items-center justify-center gap-3 px-10 py-4 bg-primary text-bg-dark font-display font-bold text-sm uppercase tracking-widest rounded-sm hover:bg-white transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5" />
               Add to Cart
@@ -178,8 +179,17 @@ export default function ProductDetailClient({ product }: Props) {
           </motion.div>
         </div>
 
+        {/* ══ 21ST ALCHEMICAL RADAR MATRIX SECTION ══ */}
+        <div className="mt-16 pt-16 border-t border-primary/20">
+          <AlchemicalRadarMatrix
+            productName={product.name}
+            category={product.category}
+            originRealm={product.origin}
+          />
+        </div>
+
         {/* Lore & Brewing Section */}
-        <div className="grid md:grid-cols-2 gap-8 mt-16 pt-16 border-t border-gray-800/50">
+        <div className="grid md:grid-cols-2 gap-8 mt-12">
           {/* Lore */}
           {product.lore && (
             <motion.div
