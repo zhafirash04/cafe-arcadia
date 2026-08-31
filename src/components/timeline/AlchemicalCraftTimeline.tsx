@@ -48,7 +48,7 @@ export const craftRitualSteps: CraftRitualStep[] = [
       "Manual Sugar Brix Refractometry",
       "Ethical Realm Guild Agreements",
     ],
-    image: "/images/hero-bg.png",
+    image: "/images/hero-bg.jpg",
     quote: "The bean takes its heart from the height of the sky and the breath of the clouds.",
   },
   {
@@ -68,7 +68,7 @@ export const craftRitualSteps: CraftRitualStep[] = [
       "Acoustic First Crack Monitoring",
       "Aged Oak Charcoal Fuel",
     ],
-    image: "/images/dark-roast.png",
+    image: "/images/dark-roast.jpg",
     quote: "Fire is not an enemy to be feared, but a crucible to reveal inner spirit.",
   },
   {
@@ -88,7 +88,7 @@ export const craftRitualSteps: CraftRitualStep[] = [
       "Cellar Humidity Stabilization",
       "Zero Nitrogen Flushing",
     ],
-    image: "/images/barista.png",
+    image: "/images/barista.jpg",
     quote: "Patience transmutes raw fire into velvet tranquility.",
   },
   {
@@ -108,7 +108,7 @@ export const craftRitualSteps: CraftRitualStep[] = [
       "Triple Micro-Mesh Cloth Filtration",
       "Crema & Clarity Equilibrium",
     ],
-    image: "/images/latte-art.png",
+    image: "/images/latte-art.jpg",
     quote: "The final drop is the culmination of earth, fire, time, and water.",
   },
 ];

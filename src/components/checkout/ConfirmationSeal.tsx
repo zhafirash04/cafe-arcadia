@@ -177,6 +177,17 @@ export default function ConfirmationSeal({ orderRef, onClearCart }: Confirmation
             </p>
           </motion.div>
 
+          {/* Demo note */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 1.8 }}
+            className="mt-4 text-xs italic"
+            style={{ color: "rgba(139,94,60,0.7)", fontFamily: "var(--font-playfair)" }}
+          >
+            A demo of the Arcadia experience — no payment was processed, and no raven will be dispatched.
+          </motion.p>
+
           {/* Return button */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}

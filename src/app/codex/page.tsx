@@ -21,7 +21,7 @@ const legendaryRoasts = [
         strength: 4,
         level: "Dark",
         badge: "Seal of Potency",
-        img: "/images/dark-roast.png",
+        img: "/images/dark-roast.jpg",
     },
     {
         id: "golden-knight",
@@ -32,7 +32,7 @@ const legendaryRoasts = [
         strength: 2,
         level: "Medium",
         badge: "Guild Favorite",
-        img: "/images/latte-art.png",
+        img: "/images/latte-art.jpg",
     },
     {
         id: "elfs-morning",
@@ -43,7 +43,7 @@ const legendaryRoasts = [
         strength: 1,
         level: "Light",
         badge: "Rare Find",
-        img: "/images/espresso-shot.png",
+        img: "/images/espresso-shot.jpg",
     },
 ];
 
@@ -146,7 +146,7 @@ export default function CodexPage() {
             <header className="relative pt-32 pb-20 overflow-hidden">
                 <div className="absolute inset-0 z-0">
                     <Image
-                        src="/images/hero-bg.png"
+                        src="/images/hero-bg.jpg"
                         alt="The Codex library"
                         fill
                         className="object-cover opacity-40"

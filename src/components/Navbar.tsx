@@ -48,7 +48,7 @@ const MEGA_MENUS: Record<string, MegaCategory[]> = {
       featured: {
         title: "Dragon's Breath",
         description: "Roasted over dragon flame with notes of smoky ash & dark chocolate.",
-        image: "/images/dark-roast.png",
+        image: "/images/dark-roast.jpg",
         href: "/codex/dragons-breath",
         ctaText: "Explore Roast",
         badge: "Signpost Offering",
@@ -65,7 +65,7 @@ const MEGA_MENUS: Record<string, MegaCategory[]> = {
       featured: {
         title: "Void Essence Cold Brew",
         description: "Steeped for 48 hours in absolute darkness for pure arcane clarity.",
-        image: "/images/espresso-shot.png",
+        image: "/images/espresso-shot.jpg",
         href: "/codex/void-essence",
         ctaText: "View Formula",
         badge: "Alchemist Tier",
@@ -82,7 +82,7 @@ const MEGA_MENUS: Record<string, MegaCategory[]> = {
       featured: {
         title: "The Alchemist's Table",
         description: "Custom brew generator: Select your sacred base, essences, and vessel.",
-        image: "/images/latte-art.png",
+        image: "/images/latte-art.jpg",
         href: "/alchemist",
         ctaText: "Begin Ritual",
         badge: "Interactive",
@@ -101,7 +101,7 @@ const MEGA_MENUS: Record<string, MegaCategory[]> = {
       featured: {
         title: "The Oracle of Destiny",
         description: "Answer five mystic queries and let the stars reveal your true brew.",
-        image: "/images/hero-bg.png",
+        image: "/images/hero-bg.jpg",
         href: "/oracle",
         ctaText: "Consult Oracle",
         badge: "Prophecy",
@@ -118,7 +118,7 @@ const MEGA_MENUS: Record<string, MegaCategory[]> = {
       featured: {
         title: "The Realms of Arcadia",
         description: "Explore the 7 coffee-producing kingdoms from Kefa to Ember Isles.",
-        image: "/images/barista.png",
+        image: "/images/barista.jpg",
         href: "/cartography",
         ctaText: "Open Map",
         badge: "World Lore",

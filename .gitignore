@@ -39,3 +39,9 @@ next-env.d.ts
 .vercel
 
 PROJECT_GUIDE.md
+
+# graphify build artifacts
+/graphify-out/
+
+# local claude settings
+.claude/settings.local.json

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode, useCallback } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from "react";
 
 export interface CartItem {
     id: string;
@@ -37,9 +37,37 @@ const CartContext = createContext<CartContextType>({
     totalPrice: 0,
 });
 
+const CART_STORAGE_KEY = "arcadia-cart";
+
+function loadCart(): CartItem[] {
+    if (typeof window === "undefined") return [];
+    try {
+        const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
     const [items, setItems] = useState<CartItem[]>([]);
     const [isOpen, setIsOpen] = useState(false);
+    const [hydrated, setHydrated] = useState(false);
+
+    useEffect(() => {
+        setItems(loadCart());
+        setHydrated(true);
+    }, []);
+
+    useEffect(() => {
+        if (!hydrated) return;
+        try {
+            window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+        } catch {
+            // storage unavailable — cart still works in-memory
+        }
+    }, [items, hydrated]);
 
     const addItem = useCallback((newItem: Omit<CartItem, "quantity">) => {
         setItems((prev) => {

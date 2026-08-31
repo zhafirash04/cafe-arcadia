@@ -81,7 +81,7 @@ export default function MedievalHero21st() {
         className="absolute inset-0 z-0 pointer-events-none"
       >
         <Image
-          src="/images/hero-bg.png"
+          src="/images/hero-bg.jpg"
           alt="The Grand Sanctuary of Café Arcadia"
           fill
           priority

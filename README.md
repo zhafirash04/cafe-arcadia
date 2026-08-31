@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Café Arcadia — The Grand Sanctuary
+
+A luxury medieval-fantasy coffee house experience built as a Next.js single-page showcase. Every page is a themed set-piece: brew a potion with the Alchemist, consult the Oracle for your destined brew, chart the realms on the Cartography, and browse the Codex of elixirs — all wrapped in a gold-and-crimson heraldic aesthetic with custom product photography.
+
+**Demo:** deployed on Vercel — the checkout is a simulated "demo experience"; no payment is processed and no order is dispatched.
+
+## Features
+
+- **Hero & Lore** — animated medieval hero, heraldic marquee of reviews, and an alchemical craft timeline
+- **Alchemist** (`/alchemist`) — a multi-step drink customizer that builds a themed brew and adds it to your cart
+- **Codex** (`/codex`) — a product catalog of roasts, elixirs, and cold brews, with a per-product detail page and an alchemical sensory-radar chart
+- **Oracle** (`/oracle`) — a 5-question quiz that calls the **Gemini API** to write a unique destiny narration, with a local scoring + hand-written prophecy fallback if the API is unavailable
+- **Cartography** (`/cartography`) — an interactive fantasy map of the arcadia regions
+- **Cart & Checkout** — cart persisted to `localStorage`, a 3-step checkout (Order → Delivery → Dispatch) with a themed confirmation seal
+- **Atmosphere** — ambient sound toggle, cursor glow, page transitions, scroll animations, and light/dark theme
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 14 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS + custom CSS variables |
+| Motion | framer-motion, lucide-react |
+| AI | @google/generative-ai (Gemini `gemini-2.5-flash`) |
+| Deploy | Vercel |
+
+## Architecture
+
+A single Next.js monolith — appropriate for a showcase demo:
+
+- **Server:** one route handler — `src/app/api/oracle/route.ts` — proxies the Oracle quiz to Gemini. The `GEMINI_API_KEY` is read server-side only (never exposed to the client).
+- **Client state:** React Context for the cart (`CartContext`, persisted to `localStorage`), theme, and ambient sound.
+- **Data:** product catalog and map data live as typed constants in `src/lib/` (no backend/database needed).
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Required | Notes |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Optional | Enables live Oracle narrations. Without it, the quiz falls back to local scoring. |
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npx vercel
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Add `GEMINI_API_KEY` under **Settings → Environment Variables** (type **Secret**, environments: Production/Preview/Development), then redeploy.

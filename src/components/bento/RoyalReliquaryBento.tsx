@@ -131,7 +131,7 @@ export default function RoyalReliquaryBento() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center my-auto">
               <div className="relative aspect-square rounded-xl overflow-hidden border border-primary/25 bg-[#171311] shadow-2xl group-hover:border-primary/50 transition-all">
                 <Image
-                  src="/images/dark-roast.png"
+                  src="/images/dark-roast.jpg"
                   alt="Dragon's Breath Dark Roast"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -199,7 +199,7 @@ export default function RoyalReliquaryBento() {
                       id: "dragons-breath",
                       name: "Dragon's Breath",
                       price: 18,
-                      image: "/images/dark-roast.png",
+                      image: "/images/dark-roast.jpg",
                       tag: "Dark Roast",
                     })
                   }

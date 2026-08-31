@@ -184,7 +184,7 @@ const brewResults: Record<BrewId, BrewResult> = {
     tag: "Dark Roast",
     price: 18,
     priceDisplay: "18 Gold Pieces",
-    image: "/images/dark-roast.png",
+    image: "/images/dark-roast.jpg",
     lore: "Forged in the furnace of a dragon's heart",
     prophecy:
       "The Oracle has spoken — your fate blazes with the fury of dragonfire. Bold, unyielding, and burning with an inner fire that none can extinguish. The Dragon's Breath dark roast has long awaited a spirit such as yours.",
@@ -196,7 +196,7 @@ const brewResults: Record<BrewId, BrewResult> = {
     tag: "Signature",
     price: 22,
     priceDisplay: "22 Gold Pieces",
-    image: "/images/latte-art.png",
+    image: "/images/latte-art.jpg",
     lore: "A brew of noble purpose and balanced mastery",
     prophecy:
       "The stars align in noble formation — yours is a soul of balance and purposeful strength. You move with calculated grace, your blade drawn only when necessary. The Golden Knight, our signature brew, was forged for a champion of your caliber.",
@@ -208,7 +208,7 @@ const brewResults: Record<BrewId, BrewResult> = {
     tag: "Concentrate",
     price: 15,
     priceDisplay: "15 Gold Pieces",
-    image: "/images/espresso-shot.png",
+    image: "/images/espresso-shot.jpg",
     lore: "A potent elixir for those who walk between worlds",
     prophecy:
       "The Oracle peers into shadow and starlight — and finds you there, shifting like smoke, impossible to contain. You are mystery itself. The Mystic's Essence, our most concentrated elixir, calls to wanderers who walk between worlds.",
@@ -1094,11 +1094,11 @@ export default function OracleQuiz() {
         setPhase("revelation");
       } catch (err) {
         console.error("Gemini API error:", err);
-        // Fallback: use local scoring
+        // Fallback: use local scoring + the brew's hand-written prophecy
         const fallbackId = calculateResult(allAnswers);
         setResult(fallbackId);
-        setAiProphecy(undefined);
-        setHasError(true);
+        setAiProphecy(brewResults[fallbackId].prophecy);
+        setHasError(false);
         setPhase("revelation");
       }
     },
