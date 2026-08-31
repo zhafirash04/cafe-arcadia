@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Merchant's Desk - Checkout | Café Arcadia",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     description:
       "Complete your order at Café Arcadia. This is a demo experience — no payment is processed and no order is dispatched.",
     type: "website",
-    url: "https://cafearcadia.com/checkout",
+    url: `${SITE_URL}/checkout`,
     images: [
       {
         url: "/images/latte-art.jpg",

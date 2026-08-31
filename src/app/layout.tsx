@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ClientProviders from "@/components/ClientProviders";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cafearcadia.com"),
+  metadataBase: new URL(SITE_URL),
   title: "Café Arcadia - Brewed for Legends",
   description:
     "Step into a realm where beans are roasted by dragon fire and every cup tells a story of old. Welcome to the sanctuary of flavor.",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     description:
       "Step into a realm where beans are roasted by dragon fire and every cup tells a story of old.",
     type: "website",
-    url: "https://cafearcadia.com",
+    url: SITE_URL,
     images: [
       {
         url: "/images/hero-bg.jpg",

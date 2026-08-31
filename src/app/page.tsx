@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HomePage from "./HomePage";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Café Arcadia - Brewed for Legends",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     description:
       "Step into a realm where beans are roasted by dragon fire and every cup tells a story of old.",
     type: "website",
-    url: "https://cafearcadia.com",
+    url: SITE_URL,
     images: [
       {
         url: "/images/hero-bg.jpg",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "The Codex - Catalog of Brews | Café Arcadia",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     description:
       "Browse the Codex of Café Arcadia: legendary roasts, potent elixirs, cold brews, and seasonal drinks forged for legends.",
     type: "website",
-    url: "https://cafearcadia.com/codex",
+    url: `${SITE_URL}/codex`,
     images: [
       {
         url: "/images/products/cloud-walker.jpg",
