@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 /* ── Ember particle simulation for ambient fantasy atmosphere ── */
-function EmberCanvas({ count = 24 }: { count?: number }) {
+function EmberCanvas({ count = 12 }: { count?: number }) {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
       {Array.from({ length: count }).map((_, i) => (
@@ -94,7 +94,7 @@ export default function MedievalHero21st() {
       </motion.div>
 
       {/* ── 2. Ambient Particles ── */}
-      <EmberCanvas count={28} />
+      <EmberCanvas count={12} />
 
       {/* ── 3. 21st.dev Subtle Glowing Geometric Rings ── */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[850px] lg:w-[1050px] h-[600px] sm:h-[850px] lg:h-[1050px] rounded-full border border-primary/10 pointer-events-none z-10 animate-[spin_140s_linear_infinite]">
