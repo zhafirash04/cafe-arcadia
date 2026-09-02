@@ -4,7 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { motion } from "framer-motion";
 import { useCart } from "@/context/CartContext";
+import ScrollAnimation from "@/components/ScrollAnimation";
 import {
   Flame,
   Sparkles,
@@ -22,20 +24,33 @@ const sacredRealms = [
   { name: "Ancient Canopy", type: "Mistwood", alt: "1,100 m" },
 ];
 
-/* Reliquary panel: crisp-edged parchment plate with a hairline gold frame */
+/* Reliquary panel: crisp-edged parchment plate with a hairline gold frame.
+   Reveals on scroll and gently lifts on hover to stay lively without breaking
+   the equal-height layout (transform/opacity only). */
 function ReliquaryPanel({
   children,
   className = "",
+  delay = 0,
 }: {
   children: ReactNode;
   className?: string;
+  delay?: number;
 }) {
   return (
-    <article
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-70px" }}
+      transition={{ duration: 0.65, delay, ease: "easeOut" }}
+      whileHover={{ y: -5 }}
       className={`group relative flex flex-col overflow-hidden border border-primary/20 bg-[#161311] shadow-[0_24px_60px_-40px_rgba(0,0,0,0.9)] transition-colors duration-500 hover:border-primary/45 ${className}`}
     >
+      {/* Top-edge gilded glint that sweeps across on hover */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+        <div className="h-full w-1/2 -translate-x-full group-hover:translate-x-[200%] transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-primary/80 to-transparent" />
+      </div>
       {children}
-    </article>
+    </motion.article>
   );
 }
 
@@ -62,7 +77,7 @@ export default function RoyalReliquaryBento() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-14 md:mb-16">
+        <ScrollAnimation className="flex flex-col items-center text-center mb-14 md:mb-16">
           <div className="flex items-center gap-3 mb-5">
             <span className="hidden sm:block h-px w-10 lg:w-16 bg-gradient-to-r from-transparent to-primary/50" />
             <span className="inline-flex items-center gap-2 font-display text-primary text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.32em]">
@@ -79,12 +94,12 @@ export default function RoyalReliquaryBento() {
           <p className="font-serif italic text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed">
             Curated single-origin harvests, live hearth telemetry, and bespoke potion chambers forged by royal decree.
           </p>
-        </div>
+        </ScrollAnimation>
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* ═══ CARD 1 · Featured Reliquary Relic (Span 12 → 7) ═══ */}
-          <ReliquaryPanel className="lg:col-span-7">
+          <ReliquaryPanel className="lg:col-span-7" delay={0.08}>
             {/* Header band */}
             <div className="flex items-center justify-between gap-4 px-6 sm:px-9 pt-6 sm:pt-7 pb-4 border-b border-primary/15">
               <span className="flex items-center gap-2 font-display text-primary text-[10px] font-bold uppercase tracking-[0.3em]">
@@ -196,7 +211,7 @@ export default function RoyalReliquaryBento() {
           {/* ═══ RIGHT COLUMN · 2 Stacked Tiles (Span 12 → 5) ═══ */}
           <div className="lg:col-span-5 flex flex-col gap-6 lg:gap-8">
             {/* CARD 2 · Hearth Telemetry */}
-            <ReliquaryPanel className="flex-1 lg:min-h-[300px]">
+            <ReliquaryPanel className="flex-1 lg:min-h-[300px]" delay={0.16}>
               <div className="flex-1 px-6 sm:px-8 pt-5 pb-0">
                 <div className="flex items-center justify-between gap-3 mb-3">
                   <span className="flex items-center gap-2 font-display text-primary text-[10px] font-bold uppercase tracking-[0.28em]">
@@ -251,7 +266,7 @@ export default function RoyalReliquaryBento() {
             </ReliquaryPanel>
 
             {/* CARD 3 · Cartography Atlas */}
-            <ReliquaryPanel className="flex-1 lg:min-h-[300px]">
+            <ReliquaryPanel className="flex-1 lg:min-h-[300px]" delay={0.24}>
               <div className="flex-1 px-6 sm:px-8 pt-5 pb-0">
                 <div className="flex items-center justify-between gap-3 mb-3">
                   <span className="flex items-center gap-2 font-display text-primary text-[10px] font-bold uppercase tracking-[0.28em]">
