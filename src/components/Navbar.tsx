@@ -5,9 +5,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useTheme } from "@/context/ThemeContext";
 import { useCart } from "@/context/CartContext";
-import AmbientSoundToggle from "@/components/AmbientSoundToggle";
 import {
   ChevronDown,
   Search,
@@ -134,7 +132,6 @@ export default function Navbar() {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const { theme, toggleTheme } = useTheme();
   const { totalItems, toggleCart } = useCart();
 
   useEffect(() => {
@@ -254,38 +251,6 @@ export default function Navbar() {
                 className="p-2 hover:text-primary text-gray-300 transition-colors cursor-pointer"
               >
                 <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
-              </button>
-
-              {/* Ambient Sound Toggle */}
-              <div className="hidden sm:block">
-                <AmbientSoundToggle />
-              </div>
-
-              {/* Theme Toggle */}
-              <button
-                onClick={toggleTheme}
-                className="w-9 h-9 flex items-center justify-center rounded-full border border-primary/25 hover:border-primary transition-colors text-primary cursor-pointer"
-                aria-label="Toggle theme"
-              >
-                {theme === "dark" ? (
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.8}
-                      d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-                    />
-                  </svg>
-                ) : (
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.8}
-                      d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-                    />
-                  </svg>
-                )}
               </button>
 
               {/* Cart Drawer Trigger */}
