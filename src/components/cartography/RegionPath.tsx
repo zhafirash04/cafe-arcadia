@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { Region } from "@/lib/cartographyData";
 
+const INK = "#4a3626";
+const RUST = "#8a3020";
+const PAPER = "#efe3c2";
+
 interface RegionPathProps {
   region: Region;
   isSelected: boolean;
@@ -18,116 +22,85 @@ export default function RegionPath({
 }: RegionPathProps) {
   const [isHovered, setIsHovered] = useState(false);
 
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-    onHover(region.id);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    onHover(null);
-  };
+  const hot = isHovered || isSelected;
 
   return (
     <g
-      className="cursor-pointer transition-all duration-300"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      className="cursor-pointer"
+      onMouseEnter={() => {
+        setIsHovered(true);
+        onHover(region.id);
+      }}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        onHover(null);
+      }}
       onClick={() => onClick(region)}
     >
       <defs>
-        {/* Glow filter for active/hovered state */}
-        <filter id={`glow-${region.id}`} x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="6" result="blur" />
-          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        {/* Soft ink drop under land, for a slightly raised inked wash */}
+        <filter id={`landShade-${region.id}`} x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="1" dy="1.4" stdDeviation="1.4" floodColor="#241606" floodOpacity="0.3" />
         </filter>
-
-        {/* 3D Radial Depth */}
-        <radialGradient id={`terrainGrad-${region.id}`} cx="40%" cy="40%" r="65%">
-          <stop
-            offset="0%"
-            stopColor={isHovered || isSelected ? region.hoverColor : region.color}
-            stopOpacity="1"
-          />
-          <stop offset="60%" stopColor={region.color} stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#0B0908" stopOpacity="0.75" />
-        </radialGradient>
+        {/* Warm candle glow for the active realm */}
+        <filter id={`hotGlow-${region.id}`} x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="0" stdDeviation="6" floodColor={RUST} floodOpacity="0.45" />
+        </filter>
       </defs>
 
-      {/* 1. Ambient Outer Halo when selected/hovered */}
-      {(isHovered || isSelected) && (
-        <path
-          d={region.path}
-          fill="none"
-          stroke="#C6A87C"
-          strokeWidth="8"
-          strokeOpacity="0.4"
-          filter={`url(#glow-${region.id})`}
-          pointerEvents="none"
-        />
-      )}
-
-      {/* 2. Base Landmass with Depth Shading */}
-      <path
-        d={region.path}
-        fill={`url(#terrainGrad-${region.id})`}
-        stroke={isHovered || isSelected ? "#E5D3B3" : "#C6A87C"}
-        strokeWidth={isHovered || isSelected ? "2.5" : "1.2"}
-        strokeOpacity={isHovered || isSelected ? "1" : "0.5"}
-        strokeLinejoin="round"
-        style={{
-          filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.8))",
-          transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-        }}
-      />
-
-      {/* 3. Concentric Medieval Topographic Rings */}
+      {/* Coastal fringe — a slightly widened dark rim reads as an inked shoreline */}
       <path
         d={region.path}
         fill="none"
-        stroke="#C6A87C"
-        strokeWidth="0.7"
-        strokeOpacity={isHovered || isSelected ? "0.6" : "0.2"}
-        strokeDasharray="4,3"
+        stroke={INK}
+        strokeWidth="4"
+        strokeOpacity="0.18"
+        strokeLinejoin="round"
         pointerEvents="none"
-        transform={`translate(${region.position.x * 0.03}, ${region.position.y * 0.03}) scale(0.96)`}
       />
 
-      {/* 4. Capital Beacon Sigil Indicator at territory center */}
-      <g transform={`translate(${region.position.x}, ${region.position.y})`} pointerEvents="none">
-        {/* Pulsing Beacon Ring */}
-        <circle
-          cx="0"
-          cy="0"
-          r={isHovered || isSelected ? "14" : "9"}
-          fill="none"
-          stroke="#C6A87C"
-          strokeWidth="1"
-          strokeOpacity={isHovered || isSelected ? "0.8" : "0.35"}
-          className="animate-ping origin-center"
-          style={{ animationDuration: isHovered || isSelected ? "1.8s" : "3.5s" }}
-        />
+      {/* Land wash */}
+      <path
+        d={region.path}
+        fill={hot ? region.hoverColor : region.color}
+        fillOpacity={hot ? 0.92 : 0.66}
+        stroke={hot ? "#2f1f10" : INK}
+        strokeWidth={hot ? 1.8 : 1.1}
+        strokeOpacity={hot ? 1 : 0.62}
+        strokeLinejoin="round"
+        filter={hot ? `url(#hotGlow-${region.id})` : `url(#landShade-${region.id})`}
+        style={{ transition: "fill 0.3s ease, fill-opacity 0.3s ease" }}
+      />
 
-        {/* Outer Ring */}
-        <circle
-          cx="0"
-          cy="0"
-          r="7"
-          fill="#14100E"
-          stroke={isHovered || isSelected ? "#E5D3B3" : "#C6A87C"}
-          strokeWidth="1.5"
-        />
+      {/* Inner parchment highlight — gives the wash a soft, faded centre */}
+      <path
+        d={region.path}
+        fill={PAPER}
+        fillOpacity={hot ? 0.06 : 0.14}
+        pointerEvents="none"
+      />
 
-        {/* Center Illuminated Ember */}
-        <circle
-          cx="0"
-          cy="0"
-          r="3"
-          fill={isHovered || isSelected ? "#FFF5E6" : "#C6A87C"}
-          style={{
-            filter: "drop-shadow(0 0 6px rgba(198,168,124,0.9))",
-          }}
-        />
+      {/* Realm seat marker (small inked compass dot) */}
+      <g
+        transform={`translate(${region.position.x}, ${region.position.y})`}
+        pointerEvents="none"
+      >
+        {hot && (
+          <circle
+            r="10"
+            fill="none"
+            stroke={RUST}
+            strokeWidth="0.8"
+            strokeOpacity="0.8"
+            className="animate-ping origin-center"
+            style={{ animationDuration: "2s" }}
+          />
+        )}
+        <circle r="5.5" fill="none" stroke={INK} strokeOpacity="0.55" strokeWidth="0.8" />
+        <line x1="-8" y1="0" x2="8" y2="0" stroke={INK} strokeOpacity="0.35" strokeWidth="0.6" />
+        <line x1="0" y1="-8" x2="0" y2="8" stroke={INK} strokeOpacity="0.35" strokeWidth="0.6" />
+        <circle r="2.4" fill={hot ? RUST : "#5a3620"} />
+        <circle r="1" fill={PAPER} />
       </g>
     </g>
   );

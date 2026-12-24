@@ -7,6 +7,7 @@ import RegionPath from "./RegionPath";
 import RegionTooltip from "./RegionTooltip";
 import ChroniclePanel from "./ChroniclePanel";
 import MapDecorations from "./MapDecorations";
+import TerrainDeco from "./TerrainDeco";
 import MobileRegionList from "./MobileRegionList";
 import {
   Compass,
@@ -201,7 +202,7 @@ export default function CartographyMap() {
       {/* ── Main Interactive SVG Map Canvas ── */}
       <div
         ref={svgWrapperRef}
-        className="relative w-full overflow-hidden rounded-2xl border border-primary/30 shadow-[0_20px_60px_rgba(0,0,0,0.8)] bg-[#0A0D14]"
+        className="relative w-full overflow-hidden rounded-xl border-2 border-[#8a6a3f]/70 shadow-[0_24px_70px_-16px_rgba(0,0,0,0.85)] bg-[#241a10] ring-1 ring-black/50"
         style={{ aspectRatio: `${VIEWBOX_WIDTH} / ${VIEWBOX_HEIGHT}` }}
       >
         <motion.div
@@ -231,34 +232,31 @@ export default function CartographyMap() {
               />
             ))}
 
-            {/* Layer 3 — Illuminated Gothic Realm Name Banners */}
+            {/* Layer 3 — Hand-inked terrain & fantasy embellishments */}
+            <TerrainDeco />
+
+            {/* Layer 4 — Realm name banners */}
             {regions.map((region) => {
               const isHovered = hoveredRegion === region.id;
               const isSelected = selectedRegion?.id === region.id;
               return (
-                <g key={`label-group-${region.id}`} pointerEvents="none">
-                  {/* Label Background Ribbon */}
-                  <rect
-                    x={region.position.x - 70}
-                    y={region.position.y - 42}
-                    width="140"
-                    height="20"
-                    rx="4"
-                    fill="#0D0A08"
-                    fillOpacity="0.85"
-                    stroke="#C6A87C"
-                    strokeWidth={isHovered || isSelected ? "1" : "0.5"}
-                    strokeOpacity={isHovered || isSelected ? "0.9" : "0.4"}
-                  />
+                <g
+                  key={`label-group-${region.id}`}
+                  pointerEvents="none"
+                  fontFamily="'Cinzel', serif"
+                >
+                  {/* Realm name inked on the vellum with a paper halo */}
                   <text
                     x={region.position.x}
-                    y={region.position.y - 28}
+                    y={region.position.y - 18}
                     textAnchor="middle"
-                    fontFamily="'Cinzel', serif"
-                    fontSize="9.5"
+                    fontSize="11"
                     fontWeight="700"
-                    fill={isHovered || isSelected ? "#FFF5E6" : "#C6A87C"}
-                    letterSpacing="1.2"
+                    letterSpacing="2"
+                    fill={isHovered || isSelected ? "#8a3020" : "#3a2a1a"}
+                    stroke="#f2e6c6"
+                    strokeWidth="3.5"
+                    paintOrder="stroke"
                     style={{ userSelect: "none" }}
                   >
                     {region.fantasyName.replace("The ", "").split(" of ")[0].toUpperCase()}

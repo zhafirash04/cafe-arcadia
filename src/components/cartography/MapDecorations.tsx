@@ -1,489 +1,213 @@
 "use client";
 
+/* Vellum base layer for the Realms chart.
+   Palette: warm aged paper, iron-gall ink (sepia), faint trade-red.
+   Water is suggested by ink wave hachures + rhumb lines rather than a
+   painted ocean, like an inked navigation chart. */
+
+const INK = "#4a3626";
+const INK_SOFT = "#6a513a";
+const PAPER_EDGE = "#b49a6d";
+const RUST = "#8a3020";
+
+function SeaWaves({ pts, gap = 14, len = 16, step = 9 }: { pts: number[][]; gap?: number; len?: number; step?: number }) {
+  return (
+    <g stroke={INK} strokeOpacity="0.12" strokeWidth="0.7" fill="none" strokeLinecap="round">
+      {pts.map(([x, y]) => (
+        <g key={`${x}-${y}`}>
+          {[0, 1, 2, 3].map((i) => (
+            <path
+              key={i}
+              d={`M${x},${y + i * gap} q ${len / 4},${-3} ${len / 2},0`}
+            />
+          ))}
+          {[0, 1].map((i) => (
+            <path key={`s${i}`} d={`M${x + step},${y + 14 + i * gap} q ${len / 5},${-2} ${len / 3},0`} strokeOpacity="0.07" />
+          ))}
+        </g>
+      ))}
+    </g>
+  );
+}
+
 export default function MapDecorations() {
+  const spokes = [0, 30, 60, 90, 120, 150];
+  const radial = (cx: number, cy: number, len: number) =>
+    spokes.map((a) => {
+      const r = (a * Math.PI) / 180;
+      return {
+        x2: cx + Math.sin(r) * len,
+        y2: cy - Math.cos(r) * len,
+      };
+    });
+
   return (
     <g>
-      {/* ── Enhanced Ocean water texture filter ── */}
       <defs>
-        <filter id="waterTexture" x="0%" y="0%" width="100%" height="100%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.008 0.012"
-            numOctaves="4"
-            seed="42"
-            result="noise"
-          />
-          <feColorMatrix
-            type="matrix"
-            values="0 0 0 0 0.03
-                    0 0 0 0 0.05
-                    0 0 0 0 0.12
-                    0 0 0 0.7 0"
-            result="coloredNoise"
-          />
-          <feBlend in="SourceGraphic" in2="coloredNoise" mode="overlay" />
+        {/* Paper grain */}
+        <filter id="vellumGrain" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n" />
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.05 0" result="dots" />
+          <feComposite in="SourceGraphic" in2="dots" operator="over" />
         </filter>
-
-        {/* Parchment texture for land */}
-        <filter id="parchmentTexture" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise" />
-          <feDiffuseLighting in="noise" lightingColor="#d4c4a8" surfaceScale="2" result="light">
-            <feDistantLight azimuth="45" elevation="60" />
-          </feDiffuseLighting>
-          <feComposite in="SourceGraphic" in2="light" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" />
-        </filter>
-
-        {/* Region drop shadow - enhanced */}
-        <filter id="regionShadow" x="-15%" y="-15%" width="130%" height="130%">
-          <feDropShadow dx="3" dy="4" stdDeviation="5" floodColor="#000000" floodOpacity="0.7" />
-        </filter>
-
-        {/* Inner glow for regions */}
-        <filter id="innerGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feFlood floodColor="#ffd700" floodOpacity="0.3" result="flood" />
-          <feComposite in="flood" in2="SourceGraphic" operator="in" result="mask" />
-          <feGaussianBlur in="mask" stdDeviation="3" result="blur" />
-          <feComposite in="SourceGraphic" in2="blur" operator="over" />
-        </filter>
-
-        {/* Ornate border gradient - enhanced */}
-        <linearGradient id="borderGold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#8b7355" stopOpacity="0.9" />
-          <stop offset="25%" stopColor="#c4a035" stopOpacity="1" />
-          <stop offset="50%" stopColor="#e8d080" stopOpacity="1" />
-          <stop offset="75%" stopColor="#c4a035" stopOpacity="1" />
-          <stop offset="100%" stopColor="#8b7355" stopOpacity="0.9" />
+        {/* Soft paper lighting */}
+        <radialGradient id="vellumBase" cx="50%" cy="42%" r="75%">
+          <stop offset="0%" stopColor="#e6d9b6" />
+          <stop offset="55%" stopColor="#d9c79c" />
+          <stop offset="100%" stopColor="#bfa57c" />
+        </radialGradient>
+        <radialGradient id="vellumVignette" cx="50%" cy="50%" r="72%">
+          <stop offset="60%" stopColor="#6b5136" stopOpacity="0" />
+          <stop offset="100%" stopColor="#2f2113" stopOpacity="0.55" />
+        </radialGradient>
+        <linearGradient id="cartouchePaper" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#f0e5c6" />
+          <stop offset="100%" stopColor="#d6c196" />
         </linearGradient>
-
-        {/* Mountain pattern */}
-        <pattern id="mountainPattern" patternUnits="userSpaceOnUse" width="30" height="20">
-          <path d="M0,20 L15,5 L30,20 Z" fill="none" stroke="#c4a035" strokeWidth="0.3" opacity="0.15" />
-        </pattern>
-
-        {/* Wave pattern for ocean */}
-        <pattern id="wavePattern" patternUnits="userSpaceOnUse" width="60" height="15">
-          <path d="M0,10 Q15,5 30,10 T60,10" fill="none" stroke="#c4a035" strokeWidth="0.4" opacity="0.08" />
-        </pattern>
-
-        {/* Sea monster silhouette */}
-        <symbol id="seaMonster" viewBox="0 0 80 40">
-          <path d="M5,25 Q10,15 20,18 Q30,12 40,20 Q50,15 55,22 Q65,18 75,25 Q70,30 60,28 Q50,32 40,26 Q30,32 20,28 Q10,30 5,25 Z" 
-            fill="#c4a035" fillOpacity="0.08" />
-          <circle cx="15" cy="20" r="2" fill="#c4a035" fillOpacity="0.1" />
-        </symbol>
-
-        {/* Ship silhouette */}
-        <symbol id="ship" viewBox="0 0 40 30">
-          <path d="M5,25 L10,20 L30,20 L35,25 L20,28 Z" fill="#c4a035" fillOpacity="0.15" />
-          <path d="M20,20 L20,8 L25,12 L20,12 Z" fill="#c4a035" fillOpacity="0.12" />
-          <line x1="20" y1="8" x2="20" y2="5" stroke="#c4a035" strokeWidth="0.5" opacity="0.15" />
-        </symbol>
-
-        {/* Castle/fortress symbol */}
-        <symbol id="castle" viewBox="0 0 20 20">
-          <rect x="2" y="10" width="16" height="10" fill="#c4a035" fillOpacity="0.3" />
-          <rect x="0" y="8" width="4" height="12" fill="#c4a035" fillOpacity="0.35" />
-          <rect x="16" y="8" width="4" height="12" fill="#c4a035" fillOpacity="0.35" />
-          <rect x="8" y="6" width="4" height="14" fill="#c4a035" fillOpacity="0.35" />
-          <rect x="0" y="6" width="1" height="2" fill="#c4a035" fillOpacity="0.4" />
-          <rect x="3" y="6" width="1" height="2" fill="#c4a035" fillOpacity="0.4" />
-          <rect x="16" y="6" width="1" height="2" fill="#c4a035" fillOpacity="0.4" />
-          <rect x="19" y="6" width="1" height="2" fill="#c4a035" fillOpacity="0.4" />
-          <rect x="8" y="4" width="1" height="2" fill="#c4a035" fillOpacity="0.4" />
-          <rect x="11" y="4" width="1" height="2" fill="#c4a035" fillOpacity="0.4" />
-        </symbol>
+        <filter id="softInk" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0.4" dy="0.6" stdDeviation="0.4" floodColor="#241606" floodOpacity="0.5" />
+        </filter>
       </defs>
 
-      {/* ── Ocean background with enhanced texture ── */}
-      <rect
-        x="0"
-        y="0"
-        width="1200"
-        height="700"
-        fill="#0a0e18"
-        filter="url(#waterTexture)"
+      {/* Paper sheet */}
+      <rect x="0" y="0" width="1200" height="700" fill="url(#vellumBase)" filter="url(#vellumGrain)" />
+      <rect x="0" y="0" width="1200" height="700" fill="url(#vellumVignette)" />
+
+      {/* ── Rhumb lines (faint portolan chart threads) ── */}
+      <g stroke={INK} strokeOpacity="0.07" strokeWidth="0.6">
+        {radial(600, 360, 900).map((l, i) => (
+          <line key={`r1-${i}`} x1="600" y1="360" x2={l.x2} y2={l.y2} />
+        ))}
+        {radial(300, 150, 700).map((l, i) => (
+          <line key={`r2-${i}`} x1="300" y1="150" x2={l.x2} y2={l.y2} />
+        ))}
+        {radial(980, 540, 760).map((l, i) => (
+          <line key={`r3-${i}`} x1="980" y1="540" x2={l.x2} y2={l.y2} />
+        ))}
+      </g>
+
+      {/* ── Sea wave hachures (open water) ── */}
+      <SeaWaves
+        pts={[
+          [150, 120], [330, 96], [500, 120], [700, 84], [920, 120],
+          [150, 620], [340, 640], [520, 620], [720, 648], [920, 620],
+        ]}
+      />
+      <SeaWaves
+        pts={[[460, 160], [760, 200], [1120, 250], [90, 420], [400, 560]]}
+        gap={11} len={12}
       />
 
-      {/* Wave patterns across ocean */}
-      <rect x="0" y="0" width="1200" height="700" fill="url(#wavePattern)" opacity="0.5" />
+      {/* ── Sea labels ── */}
+      <g fontStyle="italic" fill={INK} fillOpacity="0.34">
+        <text x="130" y="560" fontFamily="'Playfair Display', serif" fontSize="17" letterSpacing="3">Mare Occidentale</text>
+        <text x="470" y="660" fontFamily="'Playfair Display', serif" fontSize="13" letterSpacing="2" fillOpacity="0.24">Oceanus Meridianus</text>
+        <text x="880" y="86" fontFamily="'Playfair Display', serif" fontSize="16" letterSpacing="3">Mare Orientale</text>
+        <text x="80" y="90" fontFamily="'Playfair Display', serif" fontSize="12" letterSpacing="2" fillOpacity="0.28">Septentrionis Aquae</text>
+        <text x="1030" y="585" fontFamily="'Playfair Display', serif" fontSize="12" letterSpacing="2" fillOpacity="0.28">Aequator</text>
+      </g>
 
-      {/* ── Decorative sea elements ── */}
-      {/* Sea monsters in distant waters */}
-      <use href="#seaMonster" x="40" y="120" width="60" height="30" />
-      <use href="#seaMonster" x="1080" y="480" width="50" height="25" />
-      
-      {/* Ships on trade routes */}
-      <use href="#ship" x="480" y="180" width="25" height="18" transform="rotate(15 492 189)" />
-      <use href="#ship" x="820" y="350" width="22" height="16" transform="rotate(-20 831 358)" />
+      {/* ── Small sea monsters & ships in ink ── */}
+      <g fill={INK} stroke={INK}>
+        <path d="M150,200 q10,-14 26,-8 q10,-6 22,2 q8,8 -2,14 q-8,4 -16,-2 q-8,4 -16,-4 q-10,-4 -14,-2 z" fillOpacity="0.14" />
+        <circle cx="170" cy="196" r="2" fillOpacity="0.22" />
+        <path d="M980,300 l16,6 -20,8 -4,-10 z" fillOpacity="0.16" />
+        <path d="M995,300 l0,-14 4,8 4,-6 z" fillOpacity="0.13" />
+        <path d="M420,300 l12,4 -15,6 -3,-8 z" fillOpacity="0.13" />
+        <path d="M432,300 l0,-10 3,6 3,-4 z" fillOpacity="0.11" />
+      </g>
 
-      {/* ── Map border — ornate outer frame ── */}
-      <rect
-        x="6"
-        y="6"
-        width="1188"
-        height="688"
-        fill="none"
-        stroke="url(#borderGold)"
-        strokeWidth="4"
-        rx="6"
-      />
-      {/* Decorative middle frame */}
-      <rect
-        x="12"
-        y="12"
-        width="1176"
-        height="676"
-        fill="none"
-        stroke="#c4a035"
-        strokeWidth="1.5"
-        strokeOpacity="0.5"
-        rx="4"
-      />
-      {/* Inner frame */}
-      <rect
-        x="18"
-        y="18"
-        width="1164"
-        height="664"
-        fill="none"
-        stroke="#c4a035"
-        strokeWidth="0.8"
-        strokeOpacity="0.3"
-        rx="2"
-      />
+      {/* ── Trade routes between the realms (dotted) ── */}
+      <g fill="none" stroke={INK} strokeDasharray="1.5,5" strokeLinecap="round">
+        <path d="M745,302 Q690,360 655,425" strokeWidth="1" strokeOpacity="0.5" />
+        <path d="M655,425 Q730,500 900,470 L1030,430" strokeWidth="1" strokeOpacity="0.45" />
+        <path d="M745,302 L780,270 Q815,200 900,160" strokeWidth="0.9" strokeOpacity="0.45" />
+        <path d="M600,180 L540,120 Q450,80 330,150 L230,210" strokeWidth="0.9" strokeOpacity="0.4" />
+        <path d="M420,180 Q360,300 400,430" strokeWidth="0.9" strokeOpacity="0.4" />
+      </g>
+      <g fill={RUST} fillOpacity="0.6">
+        {[[745, 302], [655, 425], [1030, 430], [780, 270], [330, 150], [230, 210], [400, 430]].map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="2" />
+        ))}
+      </g>
 
-      {/* ── Enhanced Corner medallions with fantasy motifs ── */}
-      {[
-        { cx: 28, cy: 28 },
-        { cx: 1172, cy: 28 },
-        { cx: 28, cy: 672 },
-        { cx: 1172, cy: 672 },
-      ].map(({ cx, cy }, i) => (
-        <g key={i}>
-          {/* Outer ring */}
-          <circle cx={cx} cy={cy} r="18" fill="#0a0e18" stroke="#c4a035" strokeWidth="2" />
-          {/* Middle ring */}
-          <circle cx={cx} cy={cy} r="12" fill="none" stroke="#c4a035" strokeWidth="1" strokeOpacity="0.6" />
-          {/* Inner ring */}
-          <circle cx={cx} cy={cy} r="6" fill="none" stroke="#c4a035" strokeWidth="1" />
-          {/* Center gem */}
-          <circle cx={cx} cy={cy} r="3" fill="#c4a035" fillOpacity="0.6" />
-          {/* Decorative lines - 8 point star */}
-          {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => {
-            const rad = (angle * Math.PI) / 180;
-            const x2 = cx + Math.sin(rad) * 16;
-            const y2 = cy - Math.cos(rad) * 16;
-            return (
-              <line key={angle} x1={cx} y1={cy} x2={x2} y2={y2} 
-                stroke="#c4a035" strokeWidth="0.6" strokeOpacity="0.4" />
-            );
-          })}
+      {/* ── Vignette ring / ink frame ── */}
+      <rect x="14" y="14" width="1172" height="672" fill="none" stroke={INK_SOFT} strokeWidth="2" strokeOpacity="0.7" />
+      <rect x="20" y="20" width="1160" height="660" fill="none" stroke={INK} strokeWidth="0.8" strokeOpacity="0.5" />
+      <rect x="26" y="26" width="1148" height="648" fill="none" stroke={PAPER_EDGE} strokeWidth="3" strokeOpacity="0.55" />
+      {/* Corner flourishes */}
+      {[[20, 20], [1180, 20], [20, 680], [1180, 680]].map(([x, y]) => (
+        <g key={`${x}-${y}`} stroke={INK} strokeOpacity="0.55" fill="none">
+          <path d={`M${x - 8},${y} q10,-4 16,0 q4,6 0,14`} strokeWidth="1" />
+          <circle cx={x} cy={y} r="3.4" fill={INK} fillOpacity="0.4" />
         </g>
       ))}
 
-      {/* ── Side decorative flourishes ── */}
-      {/* Top center */}
-      <g transform="translate(600, 20)">
-        <path d="M-80,0 Q-40,-8 0,0 Q40,-8 80,0" fill="none" stroke="#c4a035" strokeWidth="1" opacity="0.4" />
-        <circle cx="0" cy="0" r="4" fill="#c4a035" fillOpacity="0.5" />
-        <circle cx="-40" cy="-4" r="2" fill="#c4a035" fillOpacity="0.3" />
-        <circle cx="40" cy="-4" r="2" fill="#c4a035" fillOpacity="0.3" />
-      </g>
-      {/* Bottom center */}
-      <g transform="translate(600, 680)">
-        <path d="M-80,0 Q-40,8 0,0 Q40,8 80,0" fill="none" stroke="#c4a035" strokeWidth="1" opacity="0.4" />
-        <circle cx="0" cy="0" r="4" fill="#c4a035" fillOpacity="0.5" />
-        <circle cx="-40" cy="4" r="2" fill="#c4a035" fillOpacity="0.3" />
-        <circle cx="40" cy="4" r="2" fill="#c4a035" fillOpacity="0.3" />
+      {/* ── Compass rose (bottom-right) ── */}
+      <g transform="translate(1095, 615)">
+        <circle cx="0" cy="0" r="46" fill="none" stroke={INK} strokeOpacity="0.3" strokeWidth="0.8" />
+        <circle cx="0" cy="0" r="44" fill="#efe3c2" fillOpacity="0.65" stroke={INK} strokeOpacity="0.5" strokeWidth="1" />
+        <g stroke={INK} strokeLinecap="round">
+          {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5].map((a, i) => {
+            const r = (a * Math.PI) / 180;
+            const isPrimary = i % 4 === 0;
+            const isSecondary = i % 2 === 0 && !isPrimary;
+            const len = isPrimary ? 30 : isSecondary ? 20 : 12;
+            const w = isPrimary ? 3 : isSecondary ? 1.6 : 0.8;
+            const op = isPrimary ? 0.95 : isSecondary ? 0.6 : 0.35;
+            return (
+              <line key={a} x1="0" y1="0" x2={Math.sin(r) * len} y2={-Math.cos(r) * len} strokeWidth={w} strokeOpacity={op} />
+            );
+          })}
+        </g>
+        {/* North point tinted rust */}
+        <path d="M0,-34 L5,-8 L0,-14 L-5,-8 Z" fill={RUST} />
+        <circle cx="0" cy="0" r="6" fill={INK} fillOpacity="0.35" />
+        <circle cx="0" cy="0" r="2.5" fill={INK} fillOpacity="0.8" />
+        <g fontFamily="'Cinzel', serif" fontSize="11" fontWeight="700" fill={INK}>
+          <text x="0" y="-52" textAnchor="middle" fill={RUST}>N</text>
+          <text x="0" y="62" textAnchor="middle">S</text>
+          <text x="54" y="4" textAnchor="middle">E</text>
+          <text x="-54" y="4" textAnchor="middle">W</text>
+        </g>
       </g>
 
-      {/* ── Title Cartouche (bottom-left) - Enhanced medieval scroll ── */}
+      {/* ── Title cartouche (bottom-left) ── */}
       <g>
-        {/* Scroll background */}
-        <path 
-          d="M32,595 Q28,600 32,605 L32,680 Q28,685 38,688 L250,688 Q260,685 256,680 L256,605 Q260,600 256,595 L38,595 Q28,598 32,595 Z"
-          fill="#0a0e18"
-          stroke="#c4a035"
-          strokeWidth="1.5"
-          fillOpacity="0.95"
+        <path
+          d="M40,560 Q34,564 40,570 L40,676 Q36,684 52,690 L252,690 Q266,684 262,676 L262,570 Q268,564 262,560 Z"
+          fill="url(#cartouchePaper)"
+          stroke={INK_SOFT}
+          strokeWidth="1.4"
+          filter="url(#softInk)"
         />
-        {/* Scroll curls */}
-        <ellipse cx="32" cy="640" rx="8" ry="35" fill="none" stroke="#c4a035" strokeWidth="1" opacity="0.4" />
-        <ellipse cx="256" cy="640" rx="8" ry="35" fill="none" stroke="#c4a035" strokeWidth="1" opacity="0.4" />
-        {/* Inner border */}
-        <rect
-          x="42"
-          y="605"
-          width="204"
-          height="75"
-          rx="3"
-          fill="none"
-          stroke="#c4a035"
-          strokeWidth="0.5"
-          strokeOpacity="0.4"
-        />
-        {/* Dragon emblem */}
-        <text
-          x="144"
-          y="622"
-          textAnchor="middle"
-          fontFamily="serif"
-          fontSize="10"
-          fill="#c4a035"
-          fillOpacity="0.6"
-        >
-          ☬
-        </text>
-        <text
-          x="144"
-          y="642"
-          textAnchor="middle"
-          fontFamily="'Cinzel', serif"
-          fontSize="14"
-          fill="#c4a035"
-          fontWeight="700"
-          letterSpacing="2"
-        >
+        <rect x="50" y="572" width="202" height="106" fill="none" stroke={INK} strokeOpacity="0.4" strokeWidth="0.7" />
+        <text x="151" y="596" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="15" letterSpacing="3" fontWeight="700" fill={INK}>
           CARTA MVNDI
         </text>
-        <text
-          x="144"
-          y="660"
-          textAnchor="middle"
-          fontFamily="'Playfair Display', serif"
-          fontSize="11"
-          fill="#c4a035"
-          fillOpacity="0.8"
-          fontStyle="italic"
-        >
+        <path d="M60,602 q91,12 182,0" fill="none" stroke={INK} strokeOpacity="0.3" strokeWidth="0.8" />
+        <text x="151" y="622" textAnchor="middle" fontFamily="'Playfair Display', serif" fontSize="12" fontStyle="italic" fill={INK_SOFT}>
           The Realms of Arcadia
         </text>
-        <text
-          x="144"
-          y="676"
-          textAnchor="middle"
-          fontFamily="'Playfair Display', serif"
-          fontSize="8"
-          fill="#c4a035"
-          fillOpacity="0.5"
-          fontStyle="italic"
-        >
-          Anno Domini MMXXIV
+        <text x="151" y="646" textAnchor="middle" fontFamily="'Playfair Display', serif" fontSize="10" fontStyle="italic" fill={INK_SOFT} fillOpacity="0.8">
+          a map of the world&apos;s sacred bean-lands
+        </text>
+        <text x="151" y="668" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="9" letterSpacing="2" fill={INK} fillOpacity="0.7">
+          ✦ ANNO DOMINI MMXXIV ✦
         </text>
       </g>
 
-      {/* ── Ocean labels with decorative elements ── */}
-      <g>
-        <text
-          x="60"
-          y="160"
-          fontFamily="'Playfair Display', serif"
-          fontSize="11"
-          fill="#c4a035"
-          fillOpacity="0.25"
-          fontStyle="italic"
-          letterSpacing="2"
-        >
-          Mare Occidentale
-        </text>
-        <text
-          x="60"
-          y="175"
-          fontFamily="'Playfair Display', serif"
-          fontSize="8"
-          fill="#c4a035"
-          fillOpacity="0.18"
-          fontStyle="italic"
-        >
-          The Uncharted Western Sea
-        </text>
-      </g>
-      <g>
-        <text
-          x="980"
-          y="545"
-          fontFamily="'Playfair Display', serif"
-          fontSize="11"
-          fill="#c4a035"
-          fillOpacity="0.25"
-          fontStyle="italic"
-          letterSpacing="2"
-        >
-          Mare Orientale
-        </text>
-        <text
-          x="980"
-          y="560"
-          fontFamily="'Playfair Display', serif"
-          fontSize="8"
-          fill="#c4a035"
-          fillOpacity="0.18"
-          fontStyle="italic"
-        >
-          The Eternal Eastern Deep
-        </text>
-      </g>
-      <text
-        x="450"
-        y="580"
-        fontFamily="'Playfair Display', serif"
-        fontSize="10"
-        fill="#c4a035"
-        fillOpacity="0.2"
-        fontStyle="italic"
-        letterSpacing="1"
-      >
-        Mare Australis
-      </text>
-      <text
-        x="550"
-        y="80"
-        fontFamily="'Playfair Display', serif"
-        fontSize="10"
-        fill="#c4a035"
-        fillOpacity="0.2"
-        fontStyle="italic"
-        letterSpacing="1"
-      >
-        Septentrionis Aquae
-      </text>
-
-      {/* ── Enhanced Trade routes with curved paths ── */}
-      {/* Ancient Spice Route */}
-      <path
-        d="M620,320 Q700,340 750,240"
-        fill="none"
-        stroke="#c4a035"
-        strokeDasharray="6,4,2,4"
-        strokeWidth="1.2"
-        opacity="0.3"
-      />
-      {/* Eastern Merchant Way */}
-      <path
-        d="M750,240 Q850,280 970,400"
-        fill="none"
-        stroke="#c4a035"
-        strokeDasharray="6,4,2,4"
-        strokeWidth="1.2"
-        opacity="0.3"
-      />
-      {/* Kefa to Crimson Route */}
-      <path
-        d="M620,320 Q640,360 660,420"
-        fill="none"
-        stroke="#c4a035"
-        strokeDasharray="6,4,2,4"
-        strokeWidth="1.2"
-        opacity="0.3"
-      />
-      {/* Western Trade Route */}
-      <path
-        d="M130,260 Q160,290 220,300"
-        fill="none"
-        stroke="#c4a035"
-        strokeDasharray="6,4,2,4"
-        strokeWidth="1.2"
-        opacity="0.25"
-      />
-      {/* Southern Passage */}
-      <path
-        d="M220,300 Q250,380 300,460"
-        fill="none"
-        stroke="#c4a035"
-        strokeDasharray="6,4,2,4"
-        strokeWidth="1.2"
-        opacity="0.25"
-      />
-
-      {/* Route markers */}
-      {[
-        { x: 620, y: 320 },
-        { x: 750, y: 240 },
-        { x: 970, y: 400 },
-        { x: 660, y: 420 },
-        { x: 130, y: 260 },
-        { x: 220, y: 300 },
-        { x: 300, y: 460 },
-      ].map((point, i) => (
-        <circle key={i} cx={point.x} cy={point.y} r="3" fill="#c4a035" fillOpacity="0.15" />
-      ))}
-
-      {/* Castle markers on major regions */}
-      <use href="#castle" x="610" y="290" width="16" height="16" opacity="0.5" />
-      <use href="#castle" x="740" y="210" width="14" height="14" opacity="0.4" />
-      <use href="#castle" x="290" y="430" width="15" height="15" opacity="0.45" />
-
-      {/* ── Enhanced Compass Rose at (1100, 610) ── */}
-      <g transform="translate(1100, 605)">
-        {/* Outer decorative ring */}
-        <circle cx="0" cy="0" r="42" fill="none" stroke="#c4a035" strokeWidth="1" strokeOpacity="0.3" />
-        <circle cx="0" cy="0" r="38" fill="#0a0e18" fillOpacity="0.8" stroke="#c4a035" strokeWidth="1.5" strokeOpacity="0.6" />
-        
-        {/* 16-point star */}
-        {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5].map((angle, i) => {
-          const rad = (angle * Math.PI) / 180;
-          const isPrimary = i % 4 === 0;
-          const isSecondary = i % 2 === 0 && !isPrimary;
-          const len = isPrimary ? 32 : isSecondary ? 22 : 14;
-          const width = isPrimary ? 2.5 : isSecondary ? 1.5 : 0.8;
-          const x2 = Math.sin(rad) * len;
-          const y2 = -Math.cos(rad) * len;
-          return (
-            <line
-              key={angle}
-              x1="0"
-              y1="0"
-              x2={x2}
-              y2={y2}
-              stroke="#c4a035"
-              strokeWidth={width}
-              strokeOpacity={isPrimary ? 0.9 : isSecondary ? 0.7 : 0.4}
-            />
-          );
-        })}
-        
-        {/* Decorative inner circles */}
-        <circle cx="0" cy="0" r="8" fill="#0a0e18" stroke="#c4a035" strokeWidth="1.5" />
-        <circle cx="0" cy="0" r="4" fill="#c4a035" fillOpacity="0.8" />
-        
-        {/* Fleur-de-lis style north indicator */}
-        <path 
-          d="M0,-35 L-3,-42 L0,-38 L3,-42 Z" 
-          fill="#c4a035" 
-          stroke="#c4a035" 
-          strokeWidth="0.5"
-        />
-        
-        {/* Cardinal direction labels */}
-        <text x="0" y="-48" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="10" fill="#c4a035" fontWeight="700">N</text>
-        <text x="0" y="56" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="10" fill="#c4a035" fontWeight="700">S</text>
-        <text x="50" y="4" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="10" fill="#c4a035" fontWeight="700">E</text>
-        <text x="-50" y="4" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="10" fill="#c4a035" fontWeight="700">W</text>
-        
-        {/* Intercardinal labels */}
-        <text x="34" y="-30" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="7" fill="#c4a035" fillOpacity="0.6">NE</text>
-        <text x="34" y="38" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="7" fill="#c4a035" fillOpacity="0.6">SE</text>
-        <text x="-34" y="38" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="7" fill="#c4a035" fillOpacity="0.6">SW</text>
-        <text x="-34" y="-30" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="7" fill="#c4a035" fillOpacity="0.6">NW</text>
-      </g>
-
-      {/* ── Legend box (top right) ── */}
-      <g transform="translate(1020, 45)">
-        <rect x="0" y="0" width="150" height="90" rx="4" fill="#0a0e18" fillOpacity="0.9" stroke="#c4a035" strokeWidth="1" />
-        <text x="75" y="18" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="9" fill="#c4a035" fontWeight="600">LEGENDA</text>
-        <line x1="20" y1="25" x2="130" y2="25" stroke="#c4a035" strokeWidth="0.5" opacity="0.4" />
-        
-        {/* Trade route legend */}
-        <line x1="15" y1="40" x2="45" y2="40" stroke="#c4a035" strokeDasharray="6,4,2,4" strokeWidth="1.2" opacity="0.5" />
-        <text x="55" y="43" fontFamily="'Playfair Display', serif" fontSize="8" fill="#c4a035" fillOpacity="0.7">Trade Routes</text>
-        
-        {/* Stronghold legend */}
-        <use href="#castle" x="15" y="50" width="12" height="12" opacity="0.6" />
-        <text x="55" y="62" fontFamily="'Playfair Display', serif" fontSize="8" fill="#c4a035" fillOpacity="0.7">Strongholds</text>
-        
-        {/* Realm legend */}
-        <rect x="15" y="72" width="20" height="10" rx="2" fill="#5a4020" stroke="#c4a035" strokeWidth="0.5" />
-        <text x="55" y="80" fontFamily="'Playfair Display', serif" fontSize="8" fill="#c4a035" fillOpacity="0.7">Coffee Realms</text>
+      {/* ── Legend (top-right) ── */}
+      <g transform="translate(1030, 40)">
+        <rect x="0" y="0" width="150" height="86" fill="#efe3c2" fillOpacity="0.75" stroke={INK_SOFT} strokeWidth="1" />
+        <text x="75" y="17" textAnchor="middle" fontFamily="'Cinzel', serif" fontSize="10" letterSpacing="2" fontWeight="700" fill={INK}>LEGENDA</text>
+        <line x1="18" y1="24" x2="132" y2="24" stroke={INK} strokeOpacity="0.35" />
+        <line x1="18" y1="38" x2="52" y2="38" stroke={INK} strokeDasharray="1.5,4" strokeOpacity="0.5" />
+        <text x="62" y="41" fontFamily="'Playfair Display', serif" fontSize="9" fontStyle="italic" fill={INK_SOFT}>Trade Routes</text>
+        <circle cx="24" cy="54" r="2.6" fill={RUST} fillOpacity="0.6" />
+        <text x="62" y="57" fontFamily="'Playfair Display', serif" fontSize="9" fontStyle="italic" fill={INK_SOFT}>Sacred Harvests</text>
+        <rect x="16" y="66" width="16" height="9" fill="#a5822f" fillOpacity="0.55" stroke={INK} strokeOpacity="0.4" strokeWidth="0.5" />
+        <text x="62" y="74" fontFamily="'Playfair Display', serif" fontSize="9" fontStyle="italic" fill={INK_SOFT}>Coffee Kingdoms</text>
       </g>
     </g>
   );
