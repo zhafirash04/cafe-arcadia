@@ -3,16 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Mountain,
-  Flame,
-  Moon,
-  CupSoda,
-  Sparkles,
-  ChevronRight,
-  ShieldCheck,
-  Compass,
-} from "lucide-react";
+import { Mountain, Flame, Moon, CupSoda, ChevronRight, ChevronLeft } from "lucide-react";
 
 export interface CraftRitualStep {
   id: string;
@@ -21,10 +12,8 @@ export interface CraftRitualStep {
   subtitle: string;
   icon: typeof Mountain;
   originRealm: string;
-  elevation: string;
   duration: string;
   description: string;
-  alchemicalRune: string;
   keyAspects: string[];
   image: string;
   quote: string;
@@ -33,80 +22,72 @@ export interface CraftRitualStep {
 export const craftRitualSteps: CraftRitualStep[] = [
   {
     id: "step-1",
-    stepNumber: "Ritual I",
+    stepNumber: "Phase 1",
     title: "Harvesting The Cloud Plateaus",
-    subtitle: "Highland Hand-Picking At Sunrise",
+    subtitle: "Highland hand-picking at sunrise",
     icon: Mountain,
     originRealm: "Kefa Volcanic Highlands",
-    elevation: "2,200m+ Above Sea Level",
-    duration: "Dawn Twilight Window",
+    duration: "Dawn twilight window",
     description:
       "Cherries are hand-foraged strictly by morning mist when sugar Brix levels peak at 24°+. Only deep crimson cherries are permitted into the woven monastic baskets.",
-    alchemicalRune: "⛰️",
     keyAspects: [
-      "100% Volcanic Soil Sourcing",
-      "Manual Sugar Brix Refractometry",
-      "Ethical Realm Guild Agreements",
+      "100% volcanic soil sourcing",
+      "Manual sugar Brix refractometry",
+      "Ethical realm guild agreements",
     ],
     image: "/images/hero-bg.jpg",
     quote: "The bean takes its heart from the height of the sky and the breath of the clouds.",
   },
   {
     id: "step-2",
-    stepNumber: "Ritual II",
+    stepNumber: "Phase 2",
     title: "Dragon-Flame Pyrolysis",
-    subtitle: "Seasoned Oak & Volcanic Embers",
+    subtitle: "Seasoned oak and volcanic embers",
     icon: Flame,
     originRealm: "Northern Hearth Roastery",
-    elevation: "418.5°F Pyrolysis Temp",
-    duration: "13m 45s Curve",
+    duration: "13m 45s curve",
     description:
       "Direct flame conduction over aged oak embers unlocks complex caramelization without scorching the bean's delicate floral lipids. First crack rings like distant monastery bells.",
-    alchemicalRune: "🔥",
     keyAspects: [
-      "Dynamic Flame Gradient Curve",
-      "Acoustic First Crack Monitoring",
-      "Aged Oak Charcoal Fuel",
+      "Dynamic flame gradient curve",
+      "Acoustic first crack monitoring",
+      "Aged oak charcoal fuel",
     ],
     image: "/images/dark-roast.jpg",
     quote: "Fire is not an enemy to be feared, but a crucible to reveal inner spirit.",
   },
   {
     id: "step-3",
-    stepNumber: "Ritual III",
+    stepNumber: "Phase 3",
     title: "Monastic Moonlit Resting",
-    subtitle: "Degassing In Aged Casks",
+    subtitle: "Degassing in aged casks",
     icon: Moon,
     originRealm: "Sanctuary Cellars",
-    elevation: "Cool Dark Humidity (62%)",
-    duration: "7 Days & Nights",
+    duration: "7 days and nights",
     description:
       "Freshly roasted beans rest in toasted charred casks under cellar stillness, allowing volatile carbon dioxide to dissipate while locking in subtle berry aromatics.",
-    alchemicalRune: "🌙",
     keyAspects: [
-      "Oak Cask Micro-Oxygenation",
-      "Cellar Humidity Stabilization",
-      "Zero Nitrogen Flushing",
+      "Oak cask micro-oxygenation",
+      "Cellar humidity stabilization",
+      "Zero nitrogen flushing",
     ],
     image: "/images/barista.jpg",
     quote: "Patience transmutes raw fire into velvet tranquility.",
   },
   {
     id: "step-4",
-    stepNumber: "Ritual IV",
+    stepNumber: "Phase 4",
     title: "The Sacred Golden Extraction",
-    subtitle: "Pure Mineral Spring Infusion",
+    subtitle: "Pure mineral spring infusion",
     icon: CupSoda,
     originRealm: "The Alchemist's Crucible",
-    elevation: "93.5°C Spring Water",
-    duration: "3m 30s Pour Meditation",
+    duration: "3m 30s pour meditation",
     description:
       "Water sourced from mountain springs is brought to precise ritual temperature, cascading across grounds in concentric spirals to extract optimal sweetness and body.",
-    alchemicalRune: "☕",
     keyAspects: [
-      "Precision Gooseneck Spiral Pour",
-      "Triple Micro-Mesh Cloth Filtration",
-      "Crema & Clarity Equilibrium",
+      "Precision gooseneck spiral pour",
+      "Triple micro-mesh cloth filtration",
+      "Crema and clarity equilibrium",
     ],
     image: "/images/latte-art.jpg",
     quote: "The final drop is the culmination of earth, fire, time, and water.",
@@ -118,209 +99,142 @@ export default function AlchemicalCraftTimeline() {
   const currentStep = craftRitualSteps[activeStepIndex];
 
   return (
-    <section id="craft-timeline" className="relative w-full py-24 md:py-32 bg-[#0E0B0A] overflow-hidden border-y border-primary/20 font-body">
-      {/* Ambient background glow */}
-      <div className="pointer-events-none absolute top-1/3 left-1/4 w-[600px] h-[600px] bg-primary/[0.04] rounded-full blur-[160px]" />
-      <div className="pointer-events-none absolute bottom-10 right-1/4 w-[500px] h-[500px] bg-[#8B2500]/[0.05] rounded-full blur-[140px]" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-[10px] sm:text-[11px] font-display font-bold uppercase tracking-[0.3em] mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
-            <span>Monastic Lineage • 21st Craft Stepper</span>
-          </div>
-
-          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight mb-4">
-            The Dragon-Fire <span className="gilded-text">Ritual</span>
+    <section
+      id="craft-timeline"
+      className="relative w-full border-y border-rule bg-surface-deep py-24 md:py-32"
+    >
+      <div className="container mx-auto">
+        <div className="mb-12 max-w-2xl md:mb-16">
+          <h2 className="font-display font-bold text-text-dark">
+            The Dragon-Fire Ritual
           </h2>
-
-          <p className="font-serif italic text-base sm:text-lg text-gray-300 leading-relaxed">
-            Trace the four sacred stages of our coffee lineage, from sunrise mountain harvesting to the final alchemical pour.
+          <p className="mt-4 font-serif text-lg italic leading-relaxed text-text-secondary">
+            Four stages from sunrise highland harvest to the final alchemical pour.
           </p>
         </div>
 
-        {/* ══ Step Selector Navigation Bar (Horizontal on Desktop, Scrollable on Mobile) ══ */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-12">
+        {/* Phase selector */}
+        <div
+          className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          role="tablist"
+          aria-label="Roasting ritual phases"
+        >
           {craftRitualSteps.map((step, idx) => {
             const Icon = step.icon;
             const isActive = activeStepIndex === idx;
             return (
               <button
                 key={step.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setActiveStepIndex(idx)}
-                className={`relative p-4 sm:p-5 rounded-xl border text-left transition-all duration-300 cursor-pointer overflow-hidden group ${
+                className={`rounded-card border p-5 text-left transition-colors cursor-pointer ${
                   isActive
-                    ? "bg-[#181412] border-primary shadow-[0_0_25px_rgba(198,168,124,0.2)]"
-                    : "bg-[#120F0D]/80 border-primary/20 hover:border-primary/50 hover:bg-[#15110F]"
+                    ? "border-primary bg-surface-raised"
+                    : "border-rule bg-surface-dark hover:border-primary/60"
                 }`}
               >
-                {/* Active golden highlight indicator line */}
-                {isActive && (
-                  <motion.div
-                    layoutId="activeRitualIndicator"
-                    className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#D4B98E] to-primary"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <Icon
+                    className={`h-5 w-5 ${isActive ? "text-primary" : "text-text-muted"}`}
+                    aria-hidden="true"
                   />
-                )}
-
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center border transition-colors ${
-                      isActive
-                        ? "bg-primary text-bg-dark border-primary"
-                        : "bg-primary/10 text-primary border-primary/30 group-hover:bg-primary/20"
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <span
-                    className={`text-[10px] font-display uppercase tracking-widest font-semibold ${
-                      isActive ? "text-primary" : "text-gray-500"
-                    }`}
-                  >
+                  <span className={`text-xs ${isActive ? "text-primary" : "text-text-muted"}`}>
                     {step.stepNumber}
                   </span>
                 </div>
-
-                <h4
-                  className={`font-display text-xs sm:text-sm font-bold leading-snug transition-colors ${
-                    isActive ? "text-white" : "text-gray-300 group-hover:text-white"
-                  }`}
-                >
+                <span className={`block font-display text-sm font-bold leading-snug ${isActive ? "text-text-dark" : "text-text-secondary"}`}>
                   {step.title}
-                </h4>
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* ══ Active Step Showcase (2-Column Editorial Master Card) ══ */}
+        {/* Active phase panel */}
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep.id}
-            initial={{ opacity: 0, y: 20 }}
+            role="tabpanel"
+            initial={{ opacity: 0.4, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            className="rounded-2xl bg-[#14100E] border border-primary/30 p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden"
+            exit={{ opacity: 0.4, y: -8 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="rounded-card border border-rule bg-surface-dark p-6 sm:p-10 lg:p-12"
           >
-            {/* Ambient inner glow */}
-            <div className="pointer-events-none absolute top-0 right-0 w-[400px] h-[400px] bg-primary/[0.05] rounded-full blur-[100px]" />
-
-            {/* Corner medieval brackets */}
-            <div className="pointer-events-none absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-primary/40" />
-            <div className="pointer-events-none absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-primary/40" />
-            <div className="pointer-events-none absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-primary/40" />
-            <div className="pointer-events-none absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-primary/40" />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
-              {/* Left Column: Visual Artwork & Telemetry */}
-              <div className="lg:col-span-5 flex flex-col gap-4">
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-primary/30 bg-[#0A0807] shadow-xl group">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <div className="flex flex-col gap-4 lg:col-span-5">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-rule bg-bg-dark">
                   <Image
                     src={currentStep.image}
                     alt={currentStep.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 filter contrast-110"
+                    className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-70" />
-
-                  {/* Badge floating over image */}
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-primary/30 text-primary text-[10px] font-display uppercase tracking-widest font-bold">
-                    {currentStep.stepNumber} • {currentStep.alchemicalRune}
-                  </div>
-
-                  <div className="absolute bottom-3 left-3 right-3 p-3 rounded-lg bg-black/80 backdrop-blur-md border border-primary/20 text-white">
-                    <p className="font-serif italic text-xs text-gray-300 leading-snug">
-                      &ldquo;{currentStep.quote}&rdquo;
-                    </p>
-                  </div>
                 </div>
-
-                {/* Telemetry Metric Cards */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 rounded-xl bg-black/40 border border-primary/20">
-                    <div className="flex items-center gap-1 text-[9px] font-display text-primary uppercase tracking-widest mb-1">
-                      <Compass className="w-3 h-3 text-primary" />
-                      <span>Realm Territory</span>
-                    </div>
-                    <span className="text-xs font-medium text-gray-200 block truncate">
-                      {currentStep.originRealm}
-                    </span>
+                <blockquote className="font-serif text-sm italic leading-relaxed text-text-secondary">
+                  &ldquo;{currentStep.quote}&rdquo;
+                </blockquote>
+                <dl className="grid grid-cols-2 gap-4 border-t border-rule pt-4 text-sm">
+                  <div>
+                    <dt className="text-xs text-text-muted">Origin realm</dt>
+                    <dd className="mt-1 text-text-dark">{currentStep.originRealm}</dd>
                   </div>
-
-                  <div className="p-3 rounded-xl bg-black/40 border border-primary/20">
-                    <div className="flex items-center gap-1 text-[9px] font-display text-primary uppercase tracking-widest mb-1">
-                      <ShieldCheck className="w-3 h-3 text-primary" />
-                      <span>Process Cadence</span>
-                    </div>
-                    <span className="text-xs font-medium text-gray-200 block truncate">
-                      {currentStep.duration}
-                    </span>
+                  <div>
+                    <dt className="text-xs text-text-muted">Cadence</dt>
+                    <dd className="mt-1 text-text-dark">{currentStep.duration}</dd>
                   </div>
-                </div>
+                </dl>
               </div>
 
-              {/* Right Column: Narrative Lore & Alchemical Key Aspects */}
-              <div className="lg:col-span-7 flex flex-col justify-center">
-                <div className="flex items-center gap-2 text-primary font-display text-[11px] font-bold tracking-[0.25em] uppercase mb-2">
-                  <span>{currentStep.subtitle}</span>
-                </div>
-
-                <h3 className="font-display text-2xl sm:text-4xl font-bold text-white mb-4 tracking-tight leading-tight">
+              <div className="flex flex-col lg:col-span-7">
+                <p className="text-sm text-primary">{currentStep.subtitle}</p>
+                <h3 className="mt-2 font-display text-2xl font-bold text-text-dark sm:text-3xl">
                   {currentStep.title}
                 </h3>
-
-                <p className="font-serif italic text-gray-200 text-base sm:text-lg leading-relaxed mb-6">
+                <p className="mt-4 font-serif text-base italic leading-relaxed text-text-secondary sm:text-lg">
                   {currentStep.description}
                 </p>
 
-                {/* Key Alchemical Aspects */}
-                <div className="space-y-2.5 mb-8">
-                  <span className="text-[10px] font-display text-primary uppercase tracking-[0.2em] font-semibold block mb-2">
-                    Sacred Execution Pillars
-                  </span>
-                  {currentStep.keyAspects.map((aspect, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center gap-3 p-2.5 rounded-lg bg-black/30 border border-primary/15"
-                    >
-                      <div className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                      <span className="text-xs text-gray-300 font-medium">
-                        {aspect}
-                      </span>
-                    </div>
+                <ul className="mt-6 space-y-2.5 border-t border-rule pt-6 text-sm text-text-dark">
+                  {currentStep.keyAspects.map((aspect) => (
+                    <li key={aspect} className="flex items-center gap-3">
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                      <span>{aspect}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
-                {/* Step navigation buttons */}
-                <div className="flex items-center justify-between pt-4 border-t border-primary/20">
+                <div className="mt-8 flex items-center justify-between gap-4 border-t border-rule pt-6">
                   <button
+                    type="button"
                     onClick={() =>
                       setActiveStepIndex((prev) =>
                         prev === 0 ? craftRitualSteps.length - 1 : prev - 1
                       )
                     }
-                    className="text-xs font-display uppercase tracking-widest text-gray-400 hover:text-primary transition-colors cursor-pointer"
+                    className="arcadia-btn-outline"
                   >
-                    ← Previous Phase
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    <span>Previous</span>
                   </button>
 
                   <button
+                    type="button"
                     onClick={() =>
                       setActiveStepIndex((prev) =>
                         prev === craftRitualSteps.length - 1 ? 0 : prev + 1
                       )
                     }
-                    className="px-5 py-2.5 rounded-lg bg-primary text-bg-dark text-xs font-display font-bold uppercase tracking-widest hover:bg-[#D4B98E] transition-all flex items-center gap-2 shadow-lg shadow-primary/20 cursor-pointer"
+                    className="arcadia-btn-primary"
                   >
                     <span>
                       {activeStepIndex === craftRitualSteps.length - 1
-                        ? "Repeat Ritual"
-                        : "Next Phase"}
+                        ? "Repeat ritual"
+                        : "Next phase"}
                     </span>
-                    <ChevronRight className="w-3.5 h-3.5" />
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>

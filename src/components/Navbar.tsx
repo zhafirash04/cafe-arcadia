@@ -6,18 +6,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
-import {
-  ChevronDown,
-  Search,
-  X,
-  Sparkles,
-} from "lucide-react";
+import { ChevronDown, Menu, Search, ShoppingBag, X } from "lucide-react";
 
 interface MegaSubItem {
   name: string;
   href: string;
   badge?: string;
-  desc?: string;
 }
 
 interface MegaCategory {
@@ -39,21 +33,21 @@ const MEGA_MENUS: Record<string, MegaCategory[]> = {
       title: "Legendary Roasts",
       items: [
         { name: "Dragon's Breath (Dark)", href: "/codex/dragons-breath", badge: "Potent" },
-        { name: "Golden Knight (Medium)", href: "/codex/golden-knight", badge: "Guild Fav" },
+        { name: "Golden Knight (Medium)", href: "/codex/golden-knight", badge: "Guild pick" },
         { name: "Elf's Morning (Light)", href: "/codex/elfs-morning", badge: "Rare" },
-        { name: "All Whole Beans & Blends", href: "/codex" },
+        { name: "All whole beans and blends", href: "/codex" },
       ],
       featured: {
         title: "Dragon's Breath",
-        description: "Roasted over dragon flame with notes of smoky ash & dark chocolate.",
+        description: "Roasted over dragon flame with notes of smoky ash and dark chocolate.",
         image: "/images/dark-roast.jpg",
         href: "/codex/dragons-breath",
-        ctaText: "Explore Roast",
-        badge: "Signpost Offering",
+        ctaText: "Explore roast",
+        badge: "House dark",
       },
     },
     {
-      title: "Potions & Elixirs",
+      title: "Potions and Elixirs",
       items: [
         { name: "Mystic Green Matcha", href: "/codex/mystic-green" },
         { name: "Healer's Chamomile", href: "/codex/healers-chamomile" },
@@ -62,27 +56,27 @@ const MEGA_MENUS: Record<string, MegaCategory[]> = {
       ],
       featured: {
         title: "Void Essence Cold Brew",
-        description: "Steeped for 48 hours in absolute darkness for pure arcane clarity.",
+        description: "Steeped for 48 hours in darkness for deep clarity.",
         image: "/images/espresso-shot.jpg",
         href: "/codex/void-essence",
-        ctaText: "View Formula",
-        badge: "Alchemist Tier",
+        ctaText: "View formula",
+        badge: "Alchemist tier",
       },
     },
     {
       title: "Guild Provisions",
       items: [
         { name: "Traveler's Flasks", href: "/codex/travelers-flask" },
-        { name: "Golden Chalices & Mugs", href: "/alchemist" },
+        { name: "Golden Chalices and Mugs", href: "/alchemist" },
         { name: "Winter's Solstice (Seasonal)", href: "/codex/winters-solstice" },
         { name: "Desert Mirage (Limited)", href: "/codex/desert-mirage" },
       ],
       featured: {
         title: "The Alchemist's Table",
-        description: "Custom brew generator: Select your sacred base, essences, and vessel.",
+        description: "Custom brew builder: select your base, essences, and vessel.",
         image: "/images/latte-art.jpg",
         href: "/alchemist",
-        ctaText: "Begin Ritual",
+        ctaText: "Begin ritual",
         badge: "Interactive",
       },
     },
@@ -92,13 +86,13 @@ const MEGA_MENUS: Record<string, MegaCategory[]> = {
       title: "Interactive Chambers",
       items: [
         { name: "The Oracle AI Fate Quiz", href: "/oracle", badge: "Gemini AI" },
-        { name: "The Alchemist Drink Builder", href: "/alchemist", badge: "Customizer" },
-        { name: "The Realms Cartography Map", href: "/cartography", badge: "7 Kingdoms" },
+        { name: "The Alchemist Drink Builder", href: "/alchemist", badge: "Custom" },
+        { name: "The Realms Cartography Map", href: "/cartography", badge: "7 realms" },
         { name: "The Guild Menu Scroll", href: "/#menu" },
       ],
       featured: {
         title: "The Oracle of Destiny",
-        description: "Answer five mystic queries and let the stars reveal your true brew.",
+        description: "Answer five questions and let the Oracle reveal your roast.",
         image: "/images/hero-bg.jpg",
         href: "/oracle",
         ctaText: "Consult Oracle",
@@ -106,11 +100,11 @@ const MEGA_MENUS: Record<string, MegaCategory[]> = {
       },
     },
     {
-      title: "Lore & Craft",
+      title: "Lore and Craft",
       items: [
-        { name: "The Scribe's Chronicle", href: "/#craft" },
-        { name: "Dragon-Fire Roasting Method", href: "/#craft" },
-        { name: "Monastic Lineage & Ethics", href: "/#craft" },
+        { name: "The Scribe's Chronicle", href: "/#craft-timeline" },
+        { name: "Dragon-Fire Roasting Method", href: "/#craft-timeline" },
+        { name: "Monastic Lineage and Ethics", href: "/#craft-timeline" },
         { name: "Voices of the Realm", href: "/#testimonials" },
       ],
       featured: {
@@ -118,8 +112,8 @@ const MEGA_MENUS: Record<string, MegaCategory[]> = {
         description: "Explore the 7 coffee-producing kingdoms from Kefa to Ember Isles.",
         image: "/images/barista.jpg",
         href: "/cartography",
-        ctaText: "Open Map",
-        badge: "World Lore",
+        ctaText: "Open map",
+        badge: "World lore",
       },
     },
   ],
@@ -136,188 +130,168 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <>
-      {/* ── Main Sticky Navigation ── */}
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className={`fixed w-full z-40 top-0 transition-all duration-300 ${
+      <nav
+        aria-label="Primary navigation"
+        className={`fixed inset-x-0 top-0 z-[300] transition-colors duration-300 ${
           scrolled
-            ? "bg-[#0f0c0a]/95 backdrop-blur-md border-b border-primary/20 shadow-[0_10px_30px_rgba(0,0,0,0.7)] py-2.5"
-            : "bg-transparent py-4"
+            ? "bg-surface-deep/95 backdrop-blur-md border-b border-rule"
+            : "bg-surface-deep/40 backdrop-blur-sm border-b border-transparent"
         }`}
         onMouseLeave={() => setActiveMenu(null)}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            {/* Left Nav Menu Items */}
-            <div className="hidden lg:flex items-center space-x-7 text-[11px] font-display font-bold tracking-[0.22em] uppercase text-text-dark">
+        <div className="container mx-auto">
+          <div className="flex h-20 items-center justify-between gap-4">
+            {/* Brand Wordmark */}
+            <Link href="/" className="flex items-center gap-3 shrink-0 group">
+              <div className="relative h-9 w-9 shrink-0">
+                <Image
+                  src="/images/logo.svg"
+                  alt="Café Arcadia"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <span className="font-display text-lg font-bold text-text-dark whitespace-nowrap">
+                Café Arcadia
+              </span>
+            </Link>
+
+            {/* Desktop Links */}
+            <div className="hidden lg:flex items-center gap-7 text-sm font-body text-text-secondary">
               <button
+                type="button"
                 onMouseEnter={() => setActiveMenu("armory")}
-                className={`flex items-center gap-1.5 py-2 hover:text-primary transition-colors cursor-pointer ${
+                onClick={() => setActiveMenu(activeMenu === "armory" ? null : "armory")}
+                aria-expanded={activeMenu === "armory"}
+                className={`inline-flex items-center gap-1.5 py-2 whitespace-nowrap transition-colors hover:text-primary cursor-pointer ${
                   activeMenu === "armory" ? "text-primary" : ""
                 }`}
               >
                 The Armory
-                <ChevronDown className="w-3 h-3 text-primary/70" />
+                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
 
               <button
+                type="button"
                 onMouseEnter={() => setActiveMenu("sanctum")}
-                className={`flex items-center gap-1.5 py-2 hover:text-primary transition-colors cursor-pointer ${
+                onClick={() => setActiveMenu(activeMenu === "sanctum" ? null : "sanctum")}
+                aria-expanded={activeMenu === "sanctum"}
+                className={`inline-flex items-center gap-1.5 py-2 whitespace-nowrap transition-colors hover:text-primary cursor-pointer ${
                   activeMenu === "sanctum" ? "text-primary" : ""
                 }`}
               >
                 The Sanctum
-                <ChevronDown className="w-3 h-3 text-primary/70" />
+                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
 
               <Link
                 href="/codex"
-                className={`py-2 transition-colors hover:text-primary ${
-                  pathname?.startsWith("/codex") ? "text-primary font-bold" : "text-text-dark/80"
+                className={`py-2 whitespace-nowrap transition-colors hover:text-primary ${
+                  pathname?.startsWith("/codex") ? "text-primary font-bold" : ""
                 }`}
               >
                 The Codex
               </Link>
               <Link
                 href="/cartography"
-                className={`py-2 transition-colors hover:text-primary ${
-                  pathname === "/cartography" ? "text-primary font-bold" : "text-text-dark/80"
+                className={`py-2 whitespace-nowrap transition-colors hover:text-primary ${
+                  pathname === "/cartography" ? "text-primary font-bold" : ""
                 }`}
               >
                 The Realms
               </Link>
               <Link
                 href="/oracle"
-                className={`py-2 transition-colors hover:text-primary ${
-                  pathname === "/oracle" ? "text-primary font-bold" : "text-text-dark/80"
+                className={`py-2 whitespace-nowrap transition-colors hover:text-primary ${
+                  pathname === "/oracle" ? "text-primary font-bold" : ""
                 }`}
               >
                 The Oracle
               </Link>
             </div>
 
-            {/* Mobile Hamburger Button */}
-            <div className="lg:hidden flex items-center">
+            {/* Right Actions */}
+            <div className="flex items-center gap-3 shrink-0">
               <button
-                onClick={() => setMobileOpen(!mobileOpen)}
-                aria-label="Toggle Navigation"
-                className="p-2 -ml-2 text-primary hover:opacity-70 focus:outline-none"
-              >
-                <div className="w-6 h-4 flex flex-col justify-between">
-                  <span className="h-0.5 w-full bg-primary" />
-                  <span className="h-0.5 w-full bg-primary" />
-                  <span className="h-0.5 w-full bg-primary" />
-                </div>
-              </button>
-            </div>
-
-            {/* Center Brand Monogram / Crest */}
-            <div className="flex-1 lg:flex-none flex justify-center items-center">
-              <Link href="/" className="flex items-center gap-3 group">
-                <div className="relative h-11 w-11 transition-transform group-hover:scale-105 duration-300">
-                  <Image
-                    src="/images/logo.svg"
-                    alt="Café Arcadia Logo"
-                    fill
-                    className="object-contain drop-shadow-[0_0_12px_rgba(198,168,124,0.3)]"
-                    priority
-                  />
-                </div>
-                <div className="flex flex-col text-left">
-                  <span className="font-display font-bold text-xl text-primary tracking-[0.25em] uppercase leading-none">
-                    Café
-                  </span>
-                  <span className="font-display font-medium text-xs text-gray-400 tracking-[0.35em] uppercase leading-none mt-1">
-                    Arcadia
-                  </span>
-                </div>
-              </Link>
-            </div>
-
-            {/* Right Action Icons */}
-            <div className="flex items-center space-x-3 sm:space-x-4">
-              {/* Search Modal Trigger */}
-              <button
+                type="button"
                 onClick={() => setSearchOpen(true)}
-                aria-label="Search the Realm"
-                className="p-2 hover:text-primary text-gray-300 transition-colors cursor-pointer"
+                aria-label="Search the realm"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-card border border-transparent text-text-secondary transition-colors hover:border-rule hover:text-primary cursor-pointer"
               >
-                <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+                <Search className="w-4 h-4" aria-hidden="true" />
               </button>
 
-              {/* Cart Drawer Trigger */}
               <button
+                type="button"
                 onClick={toggleCart}
-                className="relative w-9 h-9 flex items-center justify-center rounded-full border border-primary/25 hover:border-primary transition-colors text-primary cursor-pointer"
-                aria-label="Open Guild Bag"
+                aria-label={`Open guild bag (${totalItems} items)`}
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-card border border-rule text-text-dark transition-colors hover:border-primary hover:text-primary cursor-pointer"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.8}
-                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-                  />
-                </svg>
+                <ShoppingBag className="w-4 h-4" aria-hidden="true" />
                 {totalItems > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4.5 h-4.5 bg-primary text-bg-dark text-[9px] font-display font-bold rounded-full flex items-center justify-center border border-black">
+                  <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-accent-ink">
                     {totalItems}
                   </span>
                 )}
               </button>
 
-              {/* Inner Circle Link */}
               <Link
                 href="/#newsletter"
-                className="hidden xl:inline-block px-5 py-2.5 bg-primary text-bg-dark font-display font-bold text-[10px] tracking-[0.2em] uppercase rounded-xs hover:bg-white transition-all shadow-md"
+                className="hidden xl:inline-flex arcadia-btn-primary"
               >
                 Inner Circle
               </Link>
+
+              <button
+                type="button"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileOpen}
+                className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-card border border-rule text-text-dark transition-colors hover:border-primary hover:text-primary cursor-pointer"
+              >
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              </button>
             </div>
           </div>
         </div>
 
-        {/* ── Luxury Mega Menu Dropdown ── */}
+        {/* Mega Menu Dropdown */}
         <AnimatePresence>
           {activeMenu && (
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              className="absolute top-full left-0 right-0 bg-[#120F0D]/98 border-b border-primary/25 backdrop-blur-2xl shadow-[0_25px_50px_-12px_rgba(0,0,0,0.9)] py-10 px-8"
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute inset-x-0 top-full border-b border-rule bg-surface-dark py-10"
               onMouseEnter={() => setActiveMenu(activeMenu)}
               onMouseLeave={() => setActiveMenu(null)}
             >
-              <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
-                {MEGA_MENUS[activeMenu]?.map((cat, idx) => (
-                  <div key={idx} className="flex flex-col space-y-4">
-                    <h3 className="text-[11px] font-display font-bold tracking-[0.28em] uppercase text-primary/70 border-b border-primary/15 pb-2.5 flex items-center justify-between">
+              <div className="container mx-auto grid grid-cols-1 gap-10 md:grid-cols-3">
+                {MEGA_MENUS[activeMenu]?.map((cat) => (
+                  <div key={cat.title} className="flex flex-col gap-4">
+                    <h3 className="border-b border-rule pb-2 font-body text-sm font-bold text-primary">
                       {cat.title}
-                      <Sparkles className="w-3 h-3 text-primary/40" />
                     </h3>
 
                     <ul className="space-y-3">
-                      {cat.items.map((item, itemIdx) => (
-                        <li key={itemIdx}>
+                      {cat.items.map((item) => (
+                        <li key={item.name}>
                           <Link
                             href={item.href}
                             onClick={() => setActiveMenu(null)}
-                            className="group flex items-center justify-between text-xs font-display tracking-wider text-text-dark/85 hover:text-primary transition-colors"
+                            className="flex items-center justify-between gap-2 text-sm text-text-secondary transition-colors hover:text-primary"
                           >
-                            <span className="group-hover:translate-x-1 transition-transform">
-                              {item.name}
-                            </span>
+                            <span>{item.name}</span>
                             {item.badge && (
-                              <span className="text-[9px] px-2 py-0.5 rounded-xs bg-primary/10 border border-primary/25 text-primary">
+                              <span className="rounded-card border border-rule bg-surface-raised px-2 py-0.5 text-xs text-primary whitespace-nowrap">
                                 {item.badge}
                               </span>
                             )}
@@ -327,35 +301,29 @@ export default function Navbar() {
                     </ul>
 
                     {cat.featured && (
-                      <div className="mt-4 pt-4 border-t border-primary/10 bg-[#1a1614]/70 p-4 rounded-sm border border-primary/15 relative overflow-hidden group">
-                        <div className="w-full h-24 relative overflow-hidden mb-3 bg-black/40 rounded-xs">
+                      <Link
+                        href={cat.featured.href}
+                        onClick={() => setActiveMenu(null)}
+                        className="mt-2 block overflow-hidden rounded-card border border-rule bg-bg-dark p-3 transition-colors hover:border-primary"
+                      >
+                        <div className="relative mb-3 h-24 w-full overflow-hidden rounded-card bg-surface-deep">
                           <Image
                             src={cat.featured.image}
                             alt={cat.featured.title}
                             fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
+                            className="object-cover"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                          {cat.featured.badge && (
-                            <span className="absolute top-2 left-2 text-[8px] font-display font-bold uppercase tracking-widest px-2 py-0.5 bg-primary text-bg-dark">
-                              {cat.featured.badge}
-                            </span>
-                          )}
                         </div>
-                        <h4 className="text-xs font-display font-bold tracking-wider text-white">
+                        <p className="font-display text-sm font-bold text-text-dark">
                           {cat.featured.title}
-                        </h4>
-                        <p className="text-[11px] text-gray-400 font-serif italic leading-relaxed mt-1 line-clamp-2">
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-text-secondary">
                           {cat.featured.description}
                         </p>
-                        <Link
-                          href={cat.featured.href}
-                          onClick={() => setActiveMenu(null)}
-                          className="text-[10px] font-display font-bold tracking-[0.2em] uppercase text-primary underline underline-offset-4 mt-3 inline-block hover:text-white transition-colors"
-                        >
-                          {cat.featured.ctaText} →
-                        </Link>
-                      </div>
+                        <span className="mt-2 inline-block text-xs font-bold text-primary underline underline-offset-4">
+                          {cat.featured.ctaText}
+                        </span>
+                      </Link>
                     )}
                   </div>
                 ))}
@@ -363,52 +331,59 @@ export default function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.nav>
+      </nav>
 
-      {/* ── Search Modal Overlay ── */}
+      {/* Search Modal */}
       <AnimatePresence>
         {searchOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-start justify-center pt-24 px-4"
+            className="fixed inset-0 z-[400] flex items-start justify-center bg-surface-deep/85 px-4 pt-24 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Search the codex"
           >
             <motion.div
-              initial={{ scale: 0.95, y: -20 }}
+              initial={{ scale: 0.98, y: -12 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: -20 }}
-              className="bg-[#161311] border border-primary/30 w-full max-w-3xl rounded-sm shadow-2xl p-6 md:p-8 relative"
+              exit={{ scale: 0.98, y: -12 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full max-w-2xl rounded-card border border-rule bg-surface-dark p-6 md:p-8 shadow-soft"
             >
               <button
+                type="button"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close search"
-                className="absolute top-6 right-6 text-primary hover:text-white transition-colors cursor-pointer"
+                className="absolute right-5 top-5 inline-flex h-9 w-9 items-center justify-center rounded-card text-text-secondary transition-colors hover:text-primary cursor-pointer"
               >
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
+
               <div className="mb-6">
-                <h2 className="text-[11px] font-display font-bold tracking-[0.3em] uppercase text-primary/70 mb-3">
-                  Search the Codex & Realm Archives
-                </h2>
-                <div className="relative border-b-2 border-primary/50 flex items-center">
-                  <Search className="w-5 h-5 text-primary/50 mr-3" />
+                <label
+                  htmlFor="realm-search"
+                  className="mb-3 block text-sm font-bold text-primary"
+                >
+                  Search the codex and realm archives
+                </label>
+                <div className="relative flex items-center border-b border-rule pb-2">
+                  <Search className="mr-3 h-5 w-5 text-text-muted" aria-hidden="true" />
                   <input
+                    id="realm-search"
                     type="text"
-                    placeholder="Search Dragon's Breath, Gesha, Cold Brew, Alchemist..."
+                    placeholder="Dragon's Breath, Gesha, cold brew, alchemist"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     autoFocus
-                    className="w-full py-3 bg-transparent text-lg md:text-xl font-display font-medium text-white focus:outline-none placeholder:text-gray-600"
+                    className="w-full bg-transparent py-2 font-body text-base text-text-dark placeholder:text-text-muted focus:outline-none"
                   />
                 </div>
               </div>
 
-              {/* Quick links & tags */}
               <div>
-                <p className="text-[10px] font-display font-bold tracking-[0.2em] uppercase text-gray-500 mb-3">
-                  Sacred Inquiries
-                </p>
+                <p className="mb-3 text-xs text-text-muted">Quick links</p>
                 <div className="flex flex-wrap gap-2">
                   {[
                     { label: "Dragon's Breath", href: "/codex/dragons-breath" },
@@ -422,7 +397,7 @@ export default function Navbar() {
                       key={term.label}
                       href={term.href}
                       onClick={() => setSearchOpen(false)}
-                      className="px-3.5 py-1.5 text-xs bg-[#1a1614] border border-primary/20 text-gray-300 hover:border-primary hover:text-primary transition-colors font-display tracking-wider rounded-xs"
+                      className="rounded-card border border-rule bg-bg-dark px-3.5 py-2 text-xs text-text-secondary transition-colors hover:border-primary hover:text-primary"
                     >
                       {term.label}
                     </Link>
@@ -434,56 +409,58 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* ── Mobile Navigation Drawer ── */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md lg:hidden flex justify-start"
+            className="fixed inset-0 z-[400] flex justify-start bg-surface-deep/85 backdrop-blur-sm lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
           >
             <motion.div
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className="bg-[#120F0D] border-r border-primary/25 w-4/5 max-w-sm h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto"
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="flex h-full w-4/5 max-w-sm flex-col justify-between overflow-y-auto border-r border-rule bg-bg-dark p-6"
             >
               <div>
-                <div className="flex items-center justify-between pb-6 border-b border-primary/20">
+                <div className="flex items-center justify-between border-b border-rule pb-5">
                   <div className="flex items-center gap-3">
                     <Image
                       src="/images/logo.svg"
-                      alt="Arcadia Crest"
-                      width={36}
-                      height={36}
+                      alt="Café Arcadia"
+                      width={32}
+                      height={32}
                       className="object-contain"
                     />
-                    <span className="font-display font-bold text-lg text-primary tracking-widest uppercase">
+                    <span className="font-display text-lg font-bold text-text-dark">
                       Café Arcadia
                     </span>
                   </div>
                   <button
+                    type="button"
                     onClick={() => setMobileOpen(false)}
-                    aria-label="Close menu"
-                    className="p-2 text-primary cursor-pointer"
+                    aria-label="Close navigation menu"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-card text-text-secondary transition-colors hover:text-primary cursor-pointer"
                   >
-                    <X className="w-6 h-6" />
+                    <X className="w-5 h-5" aria-hidden="true" />
                   </button>
                 </div>
 
-                <div className="mt-8 space-y-6">
+                <div className="mt-8 space-y-8">
                   <div>
-                    <h3 className="text-[10px] font-display font-bold tracking-[0.3em] uppercase text-primary/60 mb-3">
-                      The Armory
-                    </h3>
-                    <div className="flex flex-col space-y-3 pl-2 text-sm font-display tracking-wider">
+                    <p className="mb-3 text-xs font-bold text-primary">The Armory</p>
+                    <div className="flex flex-col space-y-3 text-sm">
                       <Link
                         href="/codex"
                         onClick={() => setMobileOpen(false)}
-                        className={`hover:text-primary transition-colors ${
-                          pathname?.startsWith("/codex") ? "text-primary font-bold" : "text-gray-300"
+                        className={`transition-colors hover:text-primary ${
+                          pathname?.startsWith("/codex") ? "font-bold text-primary" : "text-text-secondary"
                         }`}
                       >
                         The Codex (All Blends)
@@ -491,8 +468,8 @@ export default function Navbar() {
                       <Link
                         href="/codex/dragons-breath"
                         onClick={() => setMobileOpen(false)}
-                        className={`hover:text-primary transition-colors ${
-                          pathname === "/codex/dragons-breath" ? "text-primary font-bold" : "text-gray-300"
+                        className={`transition-colors hover:text-primary ${
+                          pathname === "/codex/dragons-breath" ? "font-bold text-primary" : "text-text-secondary"
                         }`}
                       >
                         Dragon&apos;s Breath Roast
@@ -500,8 +477,8 @@ export default function Navbar() {
                       <Link
                         href="/codex/golden-knight"
                         onClick={() => setMobileOpen(false)}
-                        className={`hover:text-primary transition-colors ${
-                          pathname === "/codex/golden-knight" ? "text-primary font-bold" : "text-gray-300"
+                        className={`transition-colors hover:text-primary ${
+                          pathname === "/codex/golden-knight" ? "font-bold text-primary" : "text-text-secondary"
                         }`}
                       >
                         Golden Knight Signature
@@ -509,7 +486,7 @@ export default function Navbar() {
                       <Link
                         href="/#menu"
                         onClick={() => setMobileOpen(false)}
-                        className="text-gray-300 hover:text-primary transition-colors"
+                        className="text-text-secondary transition-colors hover:text-primary"
                       >
                         Guild Menu Scroll
                       </Link>
@@ -517,15 +494,13 @@ export default function Navbar() {
                   </div>
 
                   <div>
-                    <h3 className="text-[10px] font-display font-bold tracking-[0.3em] uppercase text-primary/60 mb-3">
-                      The Sanctum & Lore
-                    </h3>
-                    <div className="flex flex-col space-y-3 pl-2 text-sm font-display tracking-wider">
+                    <p className="mb-3 text-xs font-bold text-primary">The Sanctum and Lore</p>
+                    <div className="flex flex-col space-y-3 text-sm">
                       <Link
                         href="/alchemist"
                         onClick={() => setMobileOpen(false)}
-                        className={`hover:text-primary transition-colors ${
-                          pathname === "/alchemist" ? "text-primary font-bold" : "text-gray-300"
+                        className={`transition-colors hover:text-primary ${
+                          pathname === "/alchemist" ? "font-bold text-primary" : "text-text-secondary"
                         }`}
                       >
                         The Alchemist (Custom Drink)
@@ -533,8 +508,8 @@ export default function Navbar() {
                       <Link
                         href="/oracle"
                         onClick={() => setMobileOpen(false)}
-                        className={`hover:text-primary transition-colors ${
-                          pathname === "/oracle" ? "text-primary font-bold" : "text-gray-300"
+                        className={`transition-colors hover:text-primary ${
+                          pathname === "/oracle" ? "font-bold text-primary" : "text-text-secondary"
                         }`}
                       >
                         The Oracle (AI Fate Quiz)
@@ -542,29 +517,29 @@ export default function Navbar() {
                       <Link
                         href="/cartography"
                         onClick={() => setMobileOpen(false)}
-                        className={`hover:text-primary transition-colors ${
-                          pathname === "/cartography" ? "text-primary font-bold" : "text-gray-300"
+                        className={`transition-colors hover:text-primary ${
+                          pathname === "/cartography" ? "font-bold text-primary" : "text-text-secondary"
                         }`}
                       >
                         The Realms (Interactive Map)
                       </Link>
                       <Link
-                        href="/#craft"
+                        href="/#craft-timeline"
                         onClick={() => setMobileOpen(false)}
-                        className="text-gray-300 hover:text-primary transition-colors"
+                        className="text-text-secondary transition-colors hover:text-primary"
                       >
-                        The Scribe&apos;s Chronicle
+                        The Dragon-Fire Ritual
                       </Link>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-primary/20 flex flex-col space-y-3">
+              <div className="border-t border-rule pt-6">
                 <Link
                   href="/#newsletter"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full py-3.5 text-center text-xs font-display font-bold uppercase tracking-[0.2em] bg-primary text-bg-dark hover:bg-white transition-colors rounded-xs"
+                  className="arcadia-btn-primary w-full"
                 >
                   Join Inner Circle
                 </Link>
